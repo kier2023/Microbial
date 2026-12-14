@@ -12,6 +12,7 @@ export class SpecimenInspector {
         this.name = document.getElementById("specimen-name");
         this.status = document.getElementById("specimen-status");
         this.closeButton = document.getElementById("specimen-close");
+        this.ancestryButton = document.getElementById("specimen-ancestry");
 
         this.canvas = document.getElementById("specimen-canvas");
         this.ctx = this.canvas.getContext("2d");

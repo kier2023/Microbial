@@ -1,6 +1,7 @@
 import { drawWorld } from "../rendering/Renderer.js";
 import { findOrganismAtPointer } from "./OrganismSelection.js";
 import { SpecimenInspector } from "./SpecimenInspector.js";
+import { AncestryExplorer } from "./AncestryExplorer.js";
 
 export class EcosystemView {
     constructor(simulation) {
@@ -10,6 +11,7 @@ export class EcosystemView {
         this.ctx = this.canvas.getContext("2d");
 
         this.inspector = new SpecimenInspector();
+        this.ancestry = new AncestryExplorer();
         this.selectedOrganism = null;
 
         this.canvas.width = this.simulation.world.width;
@@ -28,9 +30,22 @@ export class EcosystemView {
         this.inspector.closeButton.addEventListener("click", () => {
             this.clearSelection();
         });
+
+        this.inspector.ancestryButton.addEventListener("click", () => {
+            if (!this.selectedOrganism) {
+                return;
+            }
+
+            this.ancestry.open(
+                this.simulation.world.genealogy,
+                this.selectedOrganism.id
+            );
+        });
     }
 
     select(organism) {
+        this.ancestry.close();
+
         this.selectedOrganism = organism;
 
         this.inspector.select(organism);
@@ -42,6 +57,7 @@ export class EcosystemView {
 
     updateBiology() {
         this.inspector.updateBiology();
+        this.ancestry.update();
     }
 
     render() {

@@ -1,0 +1,426 @@
+.specimen-ancestry-button {
+    width: 100%;
+    padding: 10px 12px;
+    margin: 8px 0;
+    border: 1px solid #385747;
+    border-radius: 4px;
+    background: #1b2d23;
+    color: var(--accent);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.specimen-ancestry-button:hover {
+    background: #263e30;
+    border-color: var(--accent);
+}
+
+/* Dialog */
+
+.ancestry-explorer {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: min(880px, calc(100vw - 32px));
+    max-width: none;
+    height: min(820px, calc(100dvh - 48px));
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid #385747;
+    border-radius: 10px;
+    box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+}
+
+.ancestry-explorer[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.ancestry-explorer::backdrop {
+    background: rgb(4 10 7 / 76%);
+    backdrop-filter: blur(3px);
+}
+
+/* Header */
+
+.ancestry-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-shrink: 0;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.ancestry-header span {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.ancestry-header h2 {
+    margin: 6px 0 0;
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.ancestry-header form {
+    margin: 0;
+}
+
+.ancestry-header button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.ancestry-header button:hover {
+    color: var(--text);
+    background: var(--surface-elevated);
+    border-color: var(--border);
+}
+
+/* Scrollable content */
+
+.ancestry-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: #385747 var(--surface);
+    padding: 24px;
+}
+
+.ancestry-content h3 {
+    margin: 20px 0 8px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.ancestry-content p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#ancestry-specimen {
+    margin-top: 24px;
+    color: var(--accent);
+    font-size: 24px;
+}
+
+#ancestry-status {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#ancestry-status[data-alive="true"] {
+    color: var(--accent);
+}
+
+#ancestry-status[data-alive="false"] {
+    color: #cb8076;
+}
+
+/* Navigation */
+
+.ancestry-navigation,
+.ancestry-relationship-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ancestry-navigation button,
+.ancestry-relationship-options button {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface-elevated);
+    color: var(--muted);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.ancestry-navigation button:hover:not(:disabled),
+.ancestry-relationship-options button:hover {
+    border-color: #527561;
+    color: var(--text);
+}
+
+.ancestry-navigation button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.ancestry-relationship-options {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.ancestry-relationship-options button[aria-pressed="true"] {
+    background: #20382b;
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Historical profile */
+
+.ancestry-profile {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.ancestry-profile > div {
+    min-width: 0;
+    padding: 14px;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.ancestry-profile dt,
+.ancestry-mutation-values dt {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.ancestry-profile dd,
+.ancestry-mutation-values dd {
+    margin: 0;
+    color: var(--accent);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* Inherited genome */
+
+.ancestry-genome-disclosure {
+    margin-top: 24px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+}
+
+.ancestry-genome-disclosure summary {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.ancestry-genome-disclosure[open] summary {
+    margin-bottom: 14px;
+}
+
+/* Mutation analysis */
+
+.ancestry-mutations {
+    margin-top: 24px;
+}
+
+#ancestry-mutation-count {
+    color: #c5af76;
+    font-size: 11px;
+}
+
+#ancestry-mutation-list {
+    display: grid;
+    gap: 8px;
+}
+
+.ancestry-mutation {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-left: 2px solid #c5af76;
+    border-radius: 5px;
+    background: var(--surface-elevated);
+}
+
+.ancestry-mutation h4 {
+    margin: 0 0 12px;
+    color: #c5af76;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.ancestry-mutation-values {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+}
+
+.ancestry-mutation-values > div {
+    min-width: 0;
+}
+
+.ancestry-mutation-values dd {
+    font-size: 13px;
+}
+
+.ancestry-mutation-values > div:first-child dd {
+    color: var(--text);
+}
+
+/* Genealogical relationships */
+
+#ancestry-relationship-count {
+    color: var(--accent);
+    font-size: 11px;
+}
+
+#ancestry-chain {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ancestry-record {
+    min-width: 0;
+}
+
+.ancestry-record-button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px 38px 14px 14px;
+    text-align: left;
+    background: var(--surface-elevated);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--accent);
+    border-radius: 5px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.ancestry-record-button::after {
+    content: "\2192";
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    color: var(--muted);
+}
+
+.ancestry-record-button strong {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.ancestry-record-button span {
+    color: var(--accent);
+    font-size: 11px;
+}
+
+.ancestry-record[data-alive="false"] .ancestry-record-button {
+    border-left-color: #80554d;
+}
+
+.ancestry-record[data-alive="false"] .ancestry-record-button span {
+    color: #cb8076;
+}
+
+.ancestry-record-button:hover {
+    background: #1d2e24;
+    border-color: #527561;
+}
+
+.ancestry-content .ancestry-empty {
+    margin: 0;
+    padding: 18px;
+    background: var(--surface-elevated);
+    border: 1px dashed var(--border);
+    border-radius: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Keyboard accessibility */
+
+.ancestry-explorer button:focus-visible,
+.ancestry-explorer summary:focus-visible,
+.specimen-ancestry-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+#ancestry-specimen:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+    .ancestry-explorer {
+        width: calc(100vw - 24px);
+        height: calc(100dvh - 24px);
+    }
+
+    .ancestry-header {
+        padding: 16px;
+    }
+
+    .ancestry-content {
+        padding: 16px;
+    }
+
+    .ancestry-profile {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ancestry-relationship-options button {
+        flex: 1 1 calc(50% - 8px);
+    }
+}
+
+@media (max-width: 400px) {
+    .ancestry-mutation-values {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ancestry-profile > div {
+        padding: 10px;
+    }
+
+    .ancestry-profile dd {
+        font-size: 13px;
+    }
+}
