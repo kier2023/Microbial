@@ -4,6 +4,7 @@ import { WorldOverview } from "./ui/WorldOverview.js";
 import { SimulationControls } from "./ui/SimulationControls.js";
 import { ConfirmationDialog } from "./ui/ConfirmationDialog.js";
 import { EcosystemView } from "./ui/EcosystemView.js";
+import { Analytics } from "./ui/Analytics.js";
 
 mountApp();
 
@@ -15,6 +16,7 @@ const simulation = new SimulationController({
 
 const overview = new WorldOverview();
 const ecosystem = new EcosystemView(simulation);
+const analytics = new Analytics();
 
 const controls = new SimulationControls(simulation, {
     onChange: refresh,
@@ -37,6 +39,7 @@ dialog.onClose(confirmed => {
 function refresh() {
     overview.update(simulation);
     controls.update();
+    analytics.update(simulation.world.history);
 }
 
 function refreshAfterAdvance() {

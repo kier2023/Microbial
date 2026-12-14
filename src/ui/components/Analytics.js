@@ -47,7 +47,7 @@ export const analyticsMarkup = `
 
         <section class="panel chart-panel">
             <h3>Births and deaths</h3>
-            <p>Reproductive and mortality events over time.</p>
+            <p>Births and deaths since the previous observation.</p>
             <canvas id="mortality-chart"></canvas>
         </section>
 
