@@ -1,3 +1,4 @@
+import { analyticsMarkup } from "./components/Analytics.js";
 import { headerMarkup } from "./components/Header.js";
 import { ecosystemMarkup } from "./components/Ecosystem.js";
 import { worldOverviewMarkup } from "./components/WorldOverview.js";
@@ -23,6 +24,8 @@ export function mountApp() {
 
             ${footerMarkup}
         </div>
+
+        ${analyticsMarkup}
 
         ${restartDialogMarkup}
     `;

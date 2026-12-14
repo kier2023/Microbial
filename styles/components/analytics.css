@@ -1,0 +1,144 @@
+.analysis-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px 24px;
+    border-top: 1px solid var(--border);
+}
+
+.analysis-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.section-eyebrow {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.analysis-header h2 {
+    margin: 8px 0;
+    font-size: 26px;
+    font-weight: 400;
+}
+
+.analysis-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.analysis-status {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.analysis-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.analysis-summary .stat {
+    padding: 20px;
+    border: 1px solid var(--border);
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.chart-panel {
+    min-width: 0;
+}
+
+.chart-panel h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.chart-panel p {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.chart-panel canvas {
+    display: block;
+    width: 100%;
+    height: 240px;
+}
+
+.chart-wide {
+    grid-column: 1 / -1;
+}
+
+.chart-wide canvas {
+    height: 300px;
+}
+
+.trait-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.trait-options button {
+    padding: 8px 14px;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.trait-options button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.trait-options button[aria-pressed="true"] {
+    background: #20382b;
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.trait-options button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    .analysis-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .chart-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .analysis-workspace {
+        padding: 24px 16px;
+    }
+
+    .analysis-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
