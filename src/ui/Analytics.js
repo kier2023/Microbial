@@ -1,5 +1,6 @@
 import { CONFIG } from "../config.js";
 import { drawLineChart } from "../rendering/ChartRenderer.js";
+import { buildHistoricalSummary } from "./AnalyticsSummary.js";
 
 const GENETIC_TRAITS = Object.freeze({
     speed: "Mean inherited movement speed.",
@@ -92,6 +93,12 @@ export class Analytics {
         this.chartOptions = {};
         this.selectedTrait = "speed";
         this.frame = null;
+        this.summaryElements = {
+            peakPopulation: document.getElementById("analytics-peak"),
+            survivingLineages: document.getElementById("analytics-lineages"),
+            naturalBirths: document.getElementById("analytics-births"),
+            recordedDays: document.getElementById("analytics-days")
+        };
 
         const ids = [
             "population-chart",
@@ -151,7 +158,20 @@ export class Analytics {
             this.selectedTrait
         );
 
+        this.updateSummary();
+
         this.scheduleRedraw();
+    }
+
+    updateSummary() {
+        const summary = buildHistoricalSummary(
+            this.history.snapshots,
+            CONFIG.world.ticksPerDay
+        );
+
+        for (const [key, value] of Object.entries(summary)) {
+            this.summaryElements[key].textContent = value === null ? "-" : value.toLocaleString("en-GB", { maximumFractionDigits: 3 });
+        }
     }
 
     selectTrait(trait) {
