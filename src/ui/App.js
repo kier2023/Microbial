@@ -1,0 +1,29 @@
+import { headerMarkup } from "./components/Header.js";
+import { ecosystemMarkup } from "./components/Ecosystem.js";
+import { worldOverviewMarkup } from "./components/WorldOverview.js";
+import { simulationControlsMarkup } from "./components/SimulationControls.js";
+import { footerMarkup } from "./components/Footer.js";
+import { restartDialogMarkup } from "./components/RestartDialog.js";
+
+export function mountApp() {
+    const app = document.getElementById("app");
+
+    app.innerHTML = `
+        <div class="observation-screen">
+            ${headerMarkup}
+
+            <main class="workspace">
+                ${ecosystemMarkup}
+
+                <aside class="sidebar">
+                    ${worldOverviewMarkup}
+                    ${simulationControlsMarkup}
+                </aside>
+            </main>
+
+            ${footerMarkup}
+        </div>
+
+        ${restartDialogMarkup}
+    `;
+}

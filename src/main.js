@@ -3,6 +3,9 @@ import { World } from "./engine/World.js";
 import { drawWorld } from "./rendering/Renderer.js";
 import { findOrganismAtPointer } from "./ui/OrganismSelection.js";
 import { SpecimenInspector } from "./ui/SpecimenInspector.js";
+import { mountApp } from "./ui/App.js";
+
+mountApp();
 
 const canvas = document.getElementById("world");
 const ctx = canvas.getContext("2d");
