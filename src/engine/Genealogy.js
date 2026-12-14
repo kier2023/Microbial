@@ -77,6 +77,80 @@ export class Genealogy {
         return record ? this.get(record.lineageId) : null;
     }
 
+    getAllLineageStats() {
+        const lineages = new Map();
+
+        for (const record of this.#records.values()) {
+            if (!lineages.has(record.lineageId)) {
+                lineages.set(record.lineageId, {
+                    lineageId: record.lineageId,
+                    founderAlive: false,
+                    totalBorn: 0,
+                    totalDescendants: 0,
+                    living: 0,
+                    deceased: 0,
+                    livingDescendants: 0,
+                    directOffspring: 0,
+                    highestGeneration: 1,
+                    totalMutations: 0,
+                    extinct: false,
+                    extinctionTick: null
+                });
+            }
+
+            const stats = lineages.get(record.lineageId);
+
+            stats.totalBorn++;
+            stats.totalMutations += record.mutations.length;
+
+            stats.highestGeneration = Math.max(
+                stats.highestGeneration,
+                record.generation
+            );
+
+            if (record.parentId === null) {
+                stats.founderAlive = record.alive;
+            } else {
+                stats.totalDescendants++;
+
+                if (record.parentId === record.lineageId) {
+                    stats.directOffspring++;
+                }
+
+                if (record.alive) {
+                    stats.livingDescendants++;
+                }
+            }
+
+            if (record.alive) {
+                stats.living++;
+            } else {
+                stats.deceased++;
+
+                stats.extinctionTick = Math.max(
+                    stats.extinctionTick ?? 0,
+                    record.deathTick
+                );
+            }
+        }
+
+        return Array.from(lineages.values(), stats => {
+            stats.extinct = stats.living === 0;
+
+            if (!stats.extinct) {
+                stats.extinctionTick = null;
+            }
+
+            return Object.freeze(stats);
+        });
+    }
+
+    getLineageStats(lineageId) {
+        return this.getAllLineageStats().find(
+            stats => stats.lineageId === lineageId
+        ) ?? null;
+    }
+
     recordBirth(organism, tick, mutations = []) {
         if (!Number.isSafeInteger(organism.id) || organism.id < 1) {
             throw new Error("Invalid organism identifier.");
