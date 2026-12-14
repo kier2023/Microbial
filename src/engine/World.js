@@ -2,6 +2,7 @@ import { CONFIG } from "../config.js";
 import { Organism } from "./Organism.js";
 import { Food } from "./Food.js";
 import { WorldHistory } from "./WorldHistory.js";
+import { Genealogy } from "./Genealogy.js";
 
 export class World {
     constructor() {
@@ -19,6 +20,8 @@ export class World {
         this.totalMutations = 0;
 
         this.history = new WorldHistory();
+        this.genealogy = new Genealogy();
+
         this.initialise();
         this.history.record(this);
     }
@@ -48,6 +51,8 @@ export class World {
             x: position.x,
             y: position.y
         });
+
+        this.genealogy.recordBirth(organism, this.tick);
 
         this.organisms.push(organism);
         this.totalBirths++;
@@ -86,6 +91,12 @@ export class World {
             lineageId: parent.lineageId,
             energy: CONFIG.organism.reproductionCost
         });
+
+        this.genealogy.recordBirth(
+            offspring,
+            this.tick,
+            mutations
+        );
 
         parent.consumeEnergy(CONFIG.organism.reproductionCost);
         parent.offspringCount++;
@@ -153,6 +164,8 @@ export class World {
             organism.update(this);
 
             if (!organism.alive) {
+                this.genealogy.recordDeath(organism, this.tick);
+
                 this.totalDeaths++;
                 continue;
             }
