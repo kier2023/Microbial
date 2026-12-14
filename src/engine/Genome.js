@@ -1,0 +1,81 @@
+import { CONFIG } from "../config.js";
+
+export class Genome {
+    constructor(traits) {
+        this.traits = Object.freeze({ ...traits });
+    }
+
+    static random() {
+        const traits = {};
+
+        for (const [name, range] of Object.entries(CONFIG.genetics.traits)) {
+            if (range.integer) {
+                traits[name] = Math.floor(Math.random() * (range.max - range.min + 1)) + range.min;
+            } else {
+                traits[name] = range.min + Math.random() * (range.max - range.min);
+            }
+        }
+
+        traits.hue = Math.random() * 360;
+
+        return new Genome(traits);
+    }
+
+    reproduce() {
+        const traits = { ...this.traits };
+        const mutations = [];
+
+        for (const [name, range] of Object.entries(CONFIG.genetics.traits)) {
+            if (Math.random() >= CONFIG.genetics.mutationChance) {
+                continue;
+            }
+
+            const previous = traits[name];
+            let current;
+
+            if (range.integer) {
+                current = previous + (Math.random() < 0.5 ? -1 : 1);
+            } else {
+                const variation = (Math.random() * 2 - 1) * CONFIG.genetics.mutationStrength;
+
+                current = previous * (1 + variation);
+            }
+
+            traits[name] = Math.max(range.min, Math.min(range.max, current));
+
+            if (traits[name] !== previous) {
+                mutations.push({
+                    trait: name,
+                    previous,
+                    current: traits[name]
+                });
+            }
+        }
+
+        if (Math.random() < CONFIG.genetics.mutationChance) {
+            const previous = traits.hue;
+            const variation = (Math.random() * 2 - 1) * 15;
+
+            traits.hue = (previous + variation + 360) % 360;
+
+            mutations.push({
+                trait: "hue",
+                previous,
+                current: traits.hue
+            });
+        }
+
+        return {
+            genome: new Genome(traits),
+            mutations
+        };
+    }
+
+    get(trait) {
+        return this.traits[trait];
+    }
+
+    get colour() {
+        return `hsl(${this.traits.hue}, 65%, 60%)`;
+    }
+}

@@ -1,0 +1,183 @@
+import { CONFIG } from "../config.js";
+import { Organism } from "./Organism.js";
+import { Food } from "./Food.js";
+import { WorldHistory } from "./WorldHistory.js";
+
+export class World {
+    constructor() {
+        this.width = CONFIG.world.width;
+        this.height = CONFIG.world.height;
+
+        this.tick = 0;
+        this.nextOrganismId = 1;
+
+        this.organisms = [];
+        this.food = [];
+
+        this.totalBirths = 0;
+        this.totalDeaths = 0;
+        this.totalMutations = 0;
+
+        this.history = new WorldHistory();
+        this.initialise();
+        this.history.record(this);
+    }
+
+    initialise() {
+        for (let i = 0; i < CONFIG.population.initialCount; i++) {
+            this.spawnFounder();
+        }
+
+        for (let i = 0; i < CONFIG.food.initialCount; i++) {
+            this.spawnFood();
+        }
+    }
+
+    randomPosition() {
+        return {
+            x: Math.random() * this.width,
+            y: Math.random() * this.height
+        };
+    }
+
+    spawnFounder() {
+        const position = this.randomPosition();
+
+        const organism = new Organism({
+            id: this.nextOrganismId++,
+            x: position.x,
+            y: position.y
+        });
+
+        this.organisms.push(organism);
+        this.totalBirths++;
+
+        return organism;
+    }
+
+    spawnOffspring(parent) {
+        if (!parent.canReproduce) {
+            return null;
+        }
+
+        const { genome, mutations } = parent.genome.reproduce();
+
+        const angle = Math.random() * Math.PI * 2;
+        const size = genome.get("size");
+        const distance = parent.size + size + 2;
+
+        const x = Math.max(
+            size,
+            Math.min(this.width - size, parent.x + Math.cos(angle) * distance)
+        );
+
+        const y = Math.max(
+            size,
+            Math.min(this.height - size, parent.y + Math.sin(angle) * distance)
+        );
+
+        const offspring = new Organism({
+            id: this.nextOrganismId++,
+            x,
+            y,
+            genome,
+            parentId: parent.id,
+            generation: parent.generation + 1,
+            lineageId: parent.lineageId,
+            energy: CONFIG.organism.reproductionCost
+        });
+
+        parent.consumeEnergy(CONFIG.organism.reproductionCost);
+        parent.offspringCount++;
+
+        this.organisms.push(offspring);
+        this.totalBirths++;
+        this.totalMutations += mutations.length;
+
+        return offspring;
+    }
+
+    spawnFood() {
+        if (this.food.length >= CONFIG.food.maximumCount) {
+            return null;
+        }
+
+        const position = this.randomPosition();
+        const food = new Food(position.x, position.y);
+
+        this.food.push(food);
+
+        return food;
+    }
+
+    get day() {
+        return Math.floor(this.tick / CONFIG.world.ticksPerDay) + 1;
+    }
+
+    get population() {
+        return this.organisms.filter(organism => organism.alive).length;
+    }
+
+    get extinct() {
+        return this.population === 0;
+    }
+
+    get highestGeneration() {
+        return this.organisms.reduce(
+            (highest, organism) => Math.max(highest, organism.generation),
+            0
+        );
+    }
+
+    step() {
+        if (this.extinct) {
+            return;
+        }
+
+        const deathsBefore = this.totalDeaths;
+        this.tick++;
+
+        const population = [...this.organisms];
+
+        for (let i = population.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [population[i], population[j]] = [population[j], population[i]];
+        }
+
+        for (const organism of population) {
+            if (!organism.alive) {
+                continue;
+            }
+
+            organism.update(this);
+
+            if (!organism.alive) {
+                this.totalDeaths++;
+                continue;
+            }
+
+            if (
+                organism.canReproduce
+                && Math.random() < organism.reproductionProbability
+            ) {
+                this.spawnOffspring(organism);
+            }
+        }
+
+        if (this.tick % CONFIG.world.ticksPerSecond === 0) {
+            for (let i = 0; i < CONFIG.food.spawnRate; i++) {
+                this.spawnFood();
+            }
+        }
+
+        const dayCompleted = this.tick % CONFIG.world.ticksPerDay === 0;
+
+        const becameExtinct = this.totalDeaths > deathsBefore
+            && this.extinct;
+
+        if (dayCompleted || becameExtinct) {
+            this.history.record(this);
+        }
+    }
+}

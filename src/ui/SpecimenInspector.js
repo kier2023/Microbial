@@ -1,0 +1,254 @@
+import { drawOrganism } from "../rendering/Renderer.js";
+import { CONFIG } from "../config.js";
+
+export class SpecimenInspector {
+    constructor() {
+        this.organism = null;
+
+        this.overlay = document.getElementById("specimen-overlay");
+        this.panel = document.getElementById("specimen-inspector");
+        this.line = document.getElementById("specimen-line");
+
+        this.name = document.getElementById("specimen-name");
+        this.status = document.getElementById("specimen-status");
+        this.closeButton = document.getElementById("specimen-close");
+
+        this.canvas = document.getElementById("specimen-canvas");
+        this.ctx = this.canvas.getContext("2d");
+
+        this.biology = document.getElementById("specimen-biology");
+        this.genome = document.getElementById("specimen-genome");
+
+        this.biologyFields = this.createFields(this.biology, [
+            "Generation",
+            "Lineage",
+            "Parent",
+            "Age",
+            "Lifespan",
+            "Maturity",
+            "Offspring",
+            "Food consumed",
+            "Distance travelled",
+            "Energy"
+        ]);
+
+        this.genomeFields = this.createFields(this.genome, [
+            "Speed",
+            "Size",
+            "Metabolism",
+            "Perception",
+            "Fertility",
+            "Lifespan",
+            "Body ratio",
+            "Eye count",
+            "Spike count",
+            "Tail length",
+            "Hue"
+        ]);
+    }
+
+    select(organism) {
+        this.organism = organism;
+        this.overlay.hidden = !organism;
+
+        if (!organism) {
+            return;
+        }
+
+        this.name.textContent = `Organism #${organism.id}`;
+
+        this.updateStatus();
+        this.updateBiology();
+        this.updateGenome();
+    }
+
+    updateStatus() {
+        if (!this.organism) {
+            return;
+        }
+
+        this.status.textContent = this.organism.alive ? "Alive" : `Deceased - ${this.organism.deathCause}`;
+        this.status.dataset.alive = String(this.organism.alive);
+        this.line.dataset.alive = String(this.organism.alive);
+    }
+
+    renderPreview() {
+        if (!this.organism) {
+            return;
+        }
+
+        const organism = this.organism;
+        const ctx = this.ctx;
+
+        const width = this.canvas.width;
+        const height = this.canvas.height;
+
+        const scale = 7;
+        const tailLength = organism.genome.get("tailLength") * organism.size;
+
+        ctx.clearRect(0, 0, width, height);
+
+        ctx.save();
+
+        ctx.translate(
+            width / 2 + tailLength * scale / 2,
+            height / 2
+        );
+
+        ctx.scale(scale, scale);
+        ctx.rotate(-organism.direction);
+        ctx.translate(-organism.x, -organism.y);
+
+        drawOrganism(ctx, organism, organism.age);
+
+        ctx.restore();
+    }
+
+    follow(worldCanvas) {
+        if (!this.organism) {
+            return;
+        }
+
+        const bounds = worldCanvas.getBoundingClientRect();
+        const overlayBounds = this.overlay.getBoundingClientRect();
+
+        const scaleX = bounds.width / worldCanvas.width;
+        const scaleY = bounds.height / worldCanvas.height;
+
+        const x = bounds.left - overlayBounds.left
+            + this.organism.x * scaleX;
+
+        const y = bounds.top - overlayBounds.top
+            + this.organism.y * scaleY;
+
+        const width = this.panel.offsetWidth;
+        const height = this.panel.offsetHeight;
+
+        const gap = 48;
+        const padding = 12;
+
+        let left;
+        let top;
+
+        if (x + gap + width <= overlayBounds.width - padding) {
+            left = x + gap;
+            top = y - height / 2;
+        } else if (x - gap - width >= padding) {
+            left = x - gap - width;
+            top = y - height / 2;
+        } else {
+            left = x - width / 2;
+
+            top = y + gap + height <= overlayBounds.height - padding
+                ? y + gap
+                : y - gap - height;
+        }
+
+        left = Math.max(
+            padding,
+            Math.min(overlayBounds.width - width - padding, left)
+        );
+
+        top = Math.max(
+            padding,
+            Math.min(overlayBounds.height - height - padding, top)
+        );
+
+        this.panel.style.left = `${left}px`;
+        this.panel.style.top = `${top}px`;
+
+        const anchorX = Math.max(left, Math.min(x, left + width));
+        const anchorY = Math.max(top, Math.min(y, top + height));
+
+        const dx = anchorX - x;
+        const dy = anchorY - y;
+
+        this.line.style.left = `${x}px`;
+        this.line.style.top = `${y}px`;
+        this.line.style.width = `${Math.hypot(dx, dy)}px`;
+        this.line.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
+
+        this.updateStatus();
+    }
+
+    createFields(container, labels) {
+        const fields = new Map();
+
+        for (const label of labels) {
+            const field = document.createElement("div");
+            field.className = "specimen-stat";
+
+            const name = document.createElement("span");
+            name.textContent = label;
+
+            const value = document.createElement("strong");
+            value.textContent = "-";
+
+            field.append(name, value);
+            container.appendChild(field);
+
+            fields.set(label, value);
+        }
+
+        return fields;
+    }
+
+    updateBiology() {
+        if (!this.organism) {
+            return;
+        }
+
+        const organism = this.organism;
+        const ticksPerDay = CONFIG.world.ticksPerDay;
+
+        const values = {
+            "Generation": organism.generation,
+            "Lineage": `#${organism.lineageId}`,
+            "Parent": organism.parentId === null
+                ? "Founder"
+                : `#${organism.parentId}`,
+            "Age": `${(organism.age / ticksPerDay).toFixed(2)} days`,
+            "Lifespan": `${(organism.lifespan / ticksPerDay).toFixed(2)} days`,
+            "Maturity": organism.mature ? "Mature" : "Immature",
+            "Offspring": organism.offspringCount,
+            "Food consumed": organism.foodConsumed,
+            "Distance travelled": organism.distanceTravelled.toFixed(1),
+            "Energy": `${organism.energy.toFixed(1)} / ${organism.maximumEnergy.toFixed(1)}`
+        };
+
+        for (const [label, value] of Object.entries(values)) {
+            const field = this.biologyFields.get(label);
+            const text = String(value);
+
+            if (field.textContent !== text) {
+                field.textContent = text;
+            }
+        }
+    }
+
+    updateGenome() {
+        if (!this.organism) {
+            return;
+        }
+
+        const genome = this.organism.genome;
+
+        const values = {
+            "Speed": genome.get("speed").toFixed(3),
+            "Size": genome.get("size").toFixed(3),
+            "Metabolism": genome.get("metabolism").toFixed(3),
+            "Perception": genome.get("perception").toFixed(2),
+            "Fertility": genome.get("fertility").toFixed(3),
+            "Lifespan": `${Math.round(genome.get("lifespan"))} ticks`,
+            "Body ratio": genome.get("bodyRatio").toFixed(3),
+            "Eye count": genome.get("eyeCount"),
+            "Spike count": genome.get("spikeCount"),
+            "Tail length": genome.get("tailLength").toFixed(3),
+            "Hue": `${genome.get("hue").toFixed(1)}°`
+        };
+
+        for (const [label, value] of Object.entries(values)) {
+            this.genomeFields.get(label).textContent = String(value);
+        }
+    }
+}
