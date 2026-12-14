@@ -1,6 +1,15 @@
 import { CONFIG } from "../config.js";
 import { drawLineChart } from "../rendering/ChartRenderer.js";
 
+const GENETIC_TRAITS = Object.freeze({
+    speed: "Mean inherited movement speed.",
+    size: "Mean inherited body size.",
+    metabolism: "Mean baseline metabolic cost.",
+    perception: "Mean environmental detection range.",
+    fertility: "Mean reproductive probability multiplier.",
+    lifespan: "Mean inherited lifespan in ticks."
+});
+
 export function buildEcosystemCharts(snapshots) {
     const points = selector => snapshots.map((snapshot, index) => ({
         x: snapshot.tick / CONFIG.world.ticksPerDay,
@@ -55,23 +64,61 @@ export function buildEcosystemCharts(snapshots) {
     };
 }
 
+export function buildGeneticsChart(snapshots, trait = "speed") {
+    if (!Object.hasOwn(GENETIC_TRAITS, trait)) {
+        throw new RangeError(`Unsupported genetic trait: ${trait}`);
+    }
+
+    const bounds = CONFIG.genetics.traits[trait];
+
+    return {
+        yMin: bounds.min,
+        yMax: bounds.max,
+        series: [{
+            label: `Mean ${trait}`,
+            colour: "#80c9a3",
+            points: snapshots.map(snapshot => ({
+                x: snapshot.tick / CONFIG.world.ticksPerDay,
+                y: snapshot.averageTraits?.[trait] ?? null
+            }))
+        }]
+    };
+}
+
 export class Analytics {
     constructor() {
         this.history = null;
         this.snapshotCount = -1;
         this.chartOptions = {};
+        this.selectedTrait = "speed";
         this.frame = null;
 
         const ids = [
             "population-chart",
             "food-chart",
             "mortality-chart",
-            "lineage-chart"
+            "lineage-chart",
+            "genetics-chart"
         ];
 
         this.canvases = Object.fromEntries(
             ids.map(id => [id, document.getElementById(id)])
         );
+
+        this.traitButtons = document.querySelectorAll("[data-trait]");
+        this.traitDescription = document.getElementById(
+            "genetics-trait-description"
+        );
+
+        this.handleTraitClick = event => {
+            this.selectTrait(event.currentTarget.dataset.trait);
+        };
+
+        for (const button of this.traitButtons) {
+            button.addEventListener("click", this.handleTraitClick);
+        }
+
+        this.updateTraitSelection();
 
         this.handleResize = () => this.scheduleRedraw();
 
@@ -99,7 +146,44 @@ export class Analytics {
             history.snapshots
         );
 
+        this.chartOptions["genetics-chart"] = buildGeneticsChart(
+            history.snapshots,
+            this.selectedTrait
+        );
+
         this.scheduleRedraw();
+    }
+
+    selectTrait(trait) {
+        if (
+            !Object.hasOwn(GENETIC_TRAITS, trait)
+            || trait === this.selectedTrait
+        ) {
+            return;
+        }
+
+        this.selectedTrait = trait;
+
+        this.updateTraitSelection();
+
+        this.chartOptions["genetics-chart"] = buildGeneticsChart(
+            this.history?.snapshots ?? [],
+            this.selectedTrait
+        );
+
+        this.scheduleRedraw();
+    }
+
+    updateTraitSelection() {
+        for (const button of this.traitButtons) {
+            button.setAttribute(
+                "aria-pressed",
+                String(button.dataset.trait === this.selectedTrait)
+            );
+        }
+
+        this.traitDescription.textContent =
+            GENETIC_TRAITS[this.selectedTrait];
     }
 
     scheduleRedraw() {
@@ -121,6 +205,10 @@ export class Analytics {
 
     dispose() {
         this.resizeObserver.disconnect();
+
+        for (const button of this.traitButtons) {
+            button.removeEventListener("click", this.handleTraitClick);
+        }
 
         window.removeEventListener("resize", this.handleResize);
 

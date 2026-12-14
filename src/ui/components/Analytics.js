@@ -59,7 +59,7 @@ export const analyticsMarkup = `
 
         <section class="panel chart-panel chart-wide">
             <h3>Genetic evolution</h3>
-            <p>Mean inherited traits across the living population.</p>
+            <p id="genetics-trait-description">Mean inherited traits across the living population.</p>
 
             <div class="trait-options" role="group" aria-label="Genetic trait">
                 <button type="button" data-trait="speed" aria-pressed="true">Speed</button>
