@@ -5,6 +5,7 @@ import { worldOverviewMarkup } from "./components/WorldOverview.js";
 import { simulationControlsMarkup } from "./components/SimulationControls.js";
 import { footerMarkup } from "./components/Footer.js";
 import { restartDialogMarkup } from "./components/RestartDialog.js";
+import { lineagesMarkup } from "./components/Lineages.js";
 
 export function mountApp() {
     const app = document.getElementById("app");
@@ -26,6 +27,8 @@ export function mountApp() {
         </div>
 
         ${analyticsMarkup}
+
+        ${lineagesMarkup}
 
         ${restartDialogMarkup}
     `;

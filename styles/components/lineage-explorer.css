@@ -1,0 +1,338 @@
+/* Lineage workspace */
+
+.lineage-exploration {
+    min-width: 0;
+    padding: 24px;
+}
+
+.lineage-exploration-header h3 {
+    margin: 0 0 8px;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.lineage-exploration-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Archive controls */
+
+.lineage-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.lineage-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lineage-filters button {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface-elevated);
+    color: var(--muted);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.lineage-filters button:hover {
+    border-color: #527561;
+    color: var(--text);
+}
+
+.lineage-filters button[aria-pressed="true"] {
+    background: #20382b;
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.lineage-sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lineage-sort label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.lineage-sort select {
+    min-width: 170px;
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface-elevated);
+    color: var(--text);
+    color-scheme: dark;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#lineage-result-count {
+    margin: 16px 0;
+    color: var(--accent);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Scrollable lineage archive */
+
+#lineage-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+    max-height: 680px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: #385747 var(--surface);
+    scrollbar-gutter: stable;
+    padding: 4px 8px 4px 4px;
+}
+
+/* Individual lineage cards */
+
+.lineage-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--accent);
+    border-radius: 6px;
+    background: var(--surface-elevated);
+}
+
+.lineage-card[data-extinct="true"] {
+    border-top-color: #80554d;
+}
+
+.lineage-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.lineage-card-header h4 {
+    margin: 0;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.lineage-status {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.lineage-card[data-extinct="true"] .lineage-status {
+    color: #cb8076;
+}
+
+/* Primary statistics */
+
+.lineage-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 12px;
+    margin: 0 0 18px;
+}
+
+.lineage-statistics > div {
+    min-width: 0;
+}
+
+.lineage-statistics dt {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.lineage-statistics dd {
+    margin: 0;
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* Expansion controls */
+
+.lineage-expand-button,
+.lineage-founder-button {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #385747;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.lineage-expand-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+}
+
+.lineage-expand-button::after {
+    content: "\2304";
+    font-size: 16px;
+    line-height: 1;
+}
+
+.lineage-expand-button[aria-expanded="true"] {
+    background: #20382b;
+}
+
+.lineage-expand-button[aria-expanded="true"]::after {
+    transform: rotate(180deg);
+}
+
+.lineage-expand-button:hover,
+.lineage-founder-button:hover {
+    background: #263e30;
+    border-color: var(--accent);
+}
+
+/* Expanded historical profile */
+
+.lineage-profile {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.lineage-profile[hidden] {
+    display: none;
+}
+
+.lineage-profile-statistics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 16px;
+}
+
+.lineage-profile-statistics > div {
+    min-width: 0;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.lineage-profile-statistics dt {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.lineage-profile-statistics dd {
+    margin: 0;
+    color: var(--text);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.lineage-founder-button {
+    background: #20382b;
+}
+
+/* Empty archive states */
+
+.lineage-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 32px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    background: var(--surface-elevated);
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Keyboard accessibility */
+
+.lineage-workspace button:focus-visible,
+.lineage-workspace select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+    #lineage-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .lineage-exploration {
+        padding: 16px;
+    }
+
+    .lineage-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .lineage-filters button {
+        flex: 1;
+    }
+
+    .lineage-sort select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .lineage-card {
+        padding: 14px;
+    }
+
+    .lineage-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #lineage-list {
+        max-height: 560px;
+    }
+}
+
+@media (max-width: 380px) {
+    .lineage-profile-statistics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

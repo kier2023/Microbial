@@ -5,6 +5,7 @@ import { SimulationControls } from "./ui/SimulationControls.js";
 import { ConfirmationDialog } from "./ui/ConfirmationDialog.js";
 import { EcosystemView } from "./ui/EcosystemView.js";
 import { Analytics } from "./ui/Analytics.js";
+import { LineageExplorer } from "./ui/LineageExplorer.js";
 
 mountApp();
 
@@ -17,6 +18,7 @@ const simulation = new SimulationController({
 const overview = new WorldOverview();
 const ecosystem = new EcosystemView(simulation);
 const analytics = new Analytics();
+const lineages = new LineageExplorer(ecosystem.ancestry);
 
 const controls = new SimulationControls(simulation, {
     onChange: refresh,
@@ -40,6 +42,7 @@ function refresh() {
     overview.update(simulation);
     controls.update();
     analytics.update(simulation.world.history);
+    lineages.update(simulation.world);
 }
 
 function refreshAfterAdvance() {
