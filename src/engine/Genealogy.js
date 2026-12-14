@@ -1,5 +1,6 @@
 export class Genealogy {
     #records = new Map();
+    #children = new Map();
 
     get size() {
         return this.#records.size;
@@ -7,6 +8,73 @@ export class Genealogy {
 
     get(id) {
         return this.#records.get(id) ?? null;
+    }
+
+    getAll() {
+        return [...this.#records.values()];
+    }
+
+    getParent(id) {
+        const record = this.get(id);
+
+        if (!record || record.parentId === null) {
+            return null;
+        }
+
+        return this.get(record.parentId);
+    }
+
+    getChildren(id) {
+        const children = this.#children.get(id) ?? [];
+
+        return children.map(childId => this.get(childId));
+    }
+
+    getSiblings(id) {
+        const record = this.get(id);
+
+        if (!record || record.parentId === null) {
+            return [];
+        }
+
+        return this.getChildren(record.parentId)
+            .filter(sibling => sibling.id !== id);
+    }
+
+    getAncestors(id) {
+        const ancestors = [];
+
+        let current = this.getParent(id);
+
+        while (current !== null) {
+            ancestors.push(current);
+
+            current = this.getParent(current.id);
+        }
+
+        return ancestors;
+    }
+
+    getDescendants(id) {
+        const descendants = this.getChildren(id);
+
+        for (let index = 0; index < descendants.length; index++) {
+            const children = this.getChildren(
+                descendants[index].id
+            );
+
+            for (const child of children) {
+                descendants.push(child);
+            }
+        }
+
+        return descendants;
+    }
+
+    getFounder(id) {
+        const record = this.get(id);
+
+        return record ? this.get(record.lineageId) : null;
     }
 
     recordBirth(organism, tick, mutations = []) {
@@ -75,6 +143,14 @@ export class Genealogy {
         });
 
         this.#records.set(record.id, record);
+
+        if (record.parentId !== null) {
+            if (!this.#children.has(record.parentId)) {
+                this.#children.set(record.parentId, []);
+            }
+
+            this.#children.get(record.parentId).push(record.id);
+        }
 
         return record;
     }
