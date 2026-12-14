@@ -1,5 +1,4 @@
-import { CONFIG } from "./config.js";
-import { World } from "./engine/World.js";
+import { SimulationController } from "./simulation/SimulationController.js";
 import { drawWorld } from "./rendering/Renderer.js";
 import { findOrganismAtPointer } from "./ui/OrganismSelection.js";
 import { SpecimenInspector } from "./ui/SpecimenInspector.js";
@@ -10,13 +9,6 @@ mountApp();
 const canvas = document.getElementById("world");
 const ctx = canvas.getContext("2d");
 
-let world = new World();
-
-let selectedOrganism = null;
-let paused = false;
-let simulationSpeed = 1;
-let tickAccumulator = 0;
-
 const speedButtons = document.querySelectorAll("[data-speed]");
 const pauseButton = document.getElementById("pause-button");
 const stepButton = document.getElementById("step-button");
@@ -24,14 +16,20 @@ const restartButton = document.getElementById("restart-button");
 const restartDialog = document.getElementById("restart-dialog");
 const inspector = new SpecimenInspector();
 
-canvas.width = world.width;
-canvas.height = world.height;
+const simulation = new SimulationController({
+    isSuspended: () => restartDialog.open
+});
+
+let selectedOrganism = null;
+
+canvas.width = simulation.world.width;
+canvas.height = simulation.world.height;
 
 canvas.addEventListener("click", event => {
     selectedOrganism = findOrganismAtPointer(
         event,
         canvas,
-        world
+        simulation.world
     );
 
     inspector.select(selectedOrganism);
@@ -44,26 +42,19 @@ inspector.closeButton.addEventListener("click", () => {
 
 for (const button of speedButtons) {
     button.addEventListener("click", () => {
-        simulationSpeed = Number(button.dataset.speed);
-
-        tickAccumulator = 0;
+        simulation.setSpeed(Number(button.dataset.speed));
 
         for (const option of speedButtons) {
             option.setAttribute(
                 "aria-pressed",
-                String(Number(option.dataset.speed) === simulationSpeed)
+                String(Number(option.dataset.speed) === simulation.speed)
             );
         }
     });
 }
 
 pauseButton.addEventListener("click", () => {
-    if (world.extinct) {
-        return;
-    }
-
-    paused = !paused;
-
+    simulation.togglePause();
     updateStatistics();
 });
 
@@ -79,26 +70,21 @@ restartDialog.addEventListener("close", () => {
         selectedOrganism = null;
         inspector.select(null);
 
-        world = new World();
-        paused = false;
-        tickAccumulator = 0;
+        simulation.restart();
     }
 
     updateStatistics();
 });
 
 stepButton.addEventListener("click", () => {
-    if (!paused || world.extinct || restartDialog.open) {
-        return;
+    if (simulation.advanceOneTick()) {
+        refreshAfterAdvance();
     }
-
-    world.step();
-
-    updateStatistics();
-    inspector.updateBiology();
 });
 
 function updateStatistics() {
+    const world = simulation.world;
+
     document.getElementById("day").textContent = world.day;
     document.getElementById("population").textContent = world.population;
     document.getElementById("generation").textContent = world.highestGeneration;
@@ -110,7 +96,11 @@ function updateStatistics() {
 
     const status = document.getElementById("world-status");
 
-    const state = world.extinct ? "extinct" : paused || restartDialog.open ? "paused" : "active";
+    const state = world.extinct
+        ? "extinct"
+        : simulation.paused || simulation.suspended
+            ? "paused"
+            : "active";
 
     const labels = {
         active: "Ecosystem active",
@@ -121,13 +111,21 @@ function updateStatistics() {
     status.textContent = labels[state];
     status.parentElement.dataset.state = state;
 
-    pauseButton.textContent = paused ? "Resume simulation" : "Pause simulation";
+    pauseButton.textContent = simulation.paused
+        ? "Resume simulation"
+        : "Pause simulation";
+
     pauseButton.disabled = world.extinct;
-    stepButton.disabled = !paused || world.extinct || restartDialog.open;
+    stepButton.disabled = !simulation.canAdvance;
+}
+
+function refreshAfterAdvance() {
+    updateStatistics();
+    inspector.updateBiology();
 }
 
 function render() {
-    drawWorld(ctx, world, selectedOrganism);
+    drawWorld(ctx, simulation.world, selectedOrganism);
 
     inspector.renderPreview();
     inspector.follow(canvas);
@@ -135,32 +133,7 @@ function render() {
     requestAnimationFrame(render);
 }
 
-setInterval(() => {
-    if (paused || world.extinct || restartDialog.open) {
-        return;
-    }
-
-    tickAccumulator += simulationSpeed;
-
-    const steps = Math.floor(tickAccumulator);
-
-    tickAccumulator -= steps;
-
-    if (steps === 0) {
-        return;
-    }
-
-    for (let i = 0; i < steps; i++) {
-        if (world.extinct) {
-            break;
-        }
-
-        world.step();
-    }
-
-    updateStatistics();
-    inspector.updateBiology();
-}, 1000 / CONFIG.world.ticksPerSecond);
+simulation.start(refreshAfterAdvance);
 
 updateStatistics();
 render();
