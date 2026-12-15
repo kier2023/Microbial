@@ -1,0 +1,15 @@
+MICROBIAL — RESERVED BRANDING ASSETS
+
+Project creator and maintainer: Kieron Skelton
+Year: 2026
+
+The graphical branding assets in this directory are excluded from
+Microbial's MIT software licensing grant.
+
+Permitted uses and applicable reservations are described in the
+BRANDING.md file located in the repository root.
+
+All rights capable of being reserved are reserved by their respective
+rights holders.
+
+The Microbial software remains available under the MIT License.

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="260" viewBox="0 0 960 260" role="img" aria-labelledby="title desc">
+  <title id="title">Microbial — an evolving culture</title>
+  <desc id="desc">Stylised green and gold organisms drift through a dark microscopic field. Decorative animation, not live simulation data.</desc>
+  <defs>
+    <radialGradient id="field" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#1b352b"/>
+      <stop offset="1" stop-color="#0d1915"/>
+    </radialGradient>
+    <linearGradient id="cell" x2="0.8" y2="1">
+      <stop stop-color="#a0e0b6" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#426e58" stop-opacity=".7"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#80c9a3" stroke-opacity=".06"/>
+    </pattern>
+    <clipPath id="bounds"><rect width="960" height="260" rx="18"/></clipPath>
+    <g id="microbe">
+      <path d="M-22 0Q-39-13-48 2T-72 5" fill="none" stroke="#80c9a3" stroke-width="2" stroke-linecap="round">
+        <animate attributeName="d" values="M-22 0Q-39-13-48 2T-72 5;M-22 0Q-39 13-48-2T-72-5;M-22 0Q-39-13-48 2T-72 5" dur="2.8s" repeatCount="indefinite"/>
+      </path>
+      <ellipse rx="28" ry="15" fill="url(#cell)" stroke="#a0e0b6" stroke-width="1.5"/>
+      <ellipse cx="-4" cy="0" rx="8" ry="6" fill="#244536" opacity=".8"/>
+      <circle cx="12" cy="-4" r="3" fill="#d6f3d9"/>
+      <circle cx="16" cy="4" r="2" fill="#d6f3d9"/>
+    </g>
+    <g id="spore">
+      <circle r="13" fill="#705e36" stroke="#c5af76" stroke-width="1.5"/>
+      <path d="M0-20V-13M0 13V20M-20 0H-13M13 0H20M-14-14L-9-9M9 9L14 14M14-14L9-9M-9 9L-14 14" stroke="#c5af76" stroke-width="2" stroke-linecap="round"/>
+      <circle r="5" fill="#c5af76" opacity=".8"/>
+    </g>
+  </defs>
+  <g clip-path="url(#bounds)">
+    <rect width="960" height="260" fill="url(#field)"/>
+    <rect width="960" height="260" fill="url(#grid)"/>
+    <g fill="none" stroke="#80c9a3" opacity=".13">
+      <circle cx="480" cy="130" r="98"/><circle cx="480" cy="130" r="115"/><circle cx="480" cy="130" r="143"/>
+    </g>
+    <g fill="#c5af76" opacity=".7">
+      <circle cx="80" cy="98" r="3"/><circle cx="166" cy="195" r="2"/><circle cx="256" cy="34" r="3"/><circle cx="355" cy="166" r="2"/><circle cx="425" cy="50" r="3"/><circle cx="553" cy="203" r="3"/><circle cx="635" cy="75" r="2"/><circle cx="747" cy="191" r="3"/><circle cx="873" cy="58" r="2"/><circle cx="904" cy="152" r="3"/>
+      <animate attributeName="opacity" values=".7;.3;.7" dur="7s" repeatCount="indefinite"/>
+    </g>
+    <g transform="translate(170 84)"><g><animateTransform attributeName="transform" type="translate" values="0 0;25 15;0 0" dur="8s" repeatCount="indefinite"/><use href="#microbe" transform="rotate(-24)"/></g></g>
+    <g transform="translate(315 190)"><g><animateTransform attributeName="transform" type="translate" values="0 0;-18 -20;0 0" dur="11s" repeatCount="indefinite"/><use href="#microbe" transform="rotate(145) scale(.8)"/></g></g>
+    <g transform="translate(480 130)"><g><animateTransform attributeName="transform" type="rotate" values="-12;12;-12" dur="9s" repeatCount="indefinite"/><use href="#microbe" transform="scale(1.35) rotate(-35)"/></g></g>
+    <g transform="translate(657 157)"><g><animateTransform attributeName="transform" type="translate" values="0 0;24 -19;0 0" dur="10s" repeatCount="indefinite"/><use href="#microbe" transform="rotate(22)"/></g></g>
+    <g transform="translate(807 76)"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="32s" repeatCount="indefinite"/><use href="#spore"/></g></g>
+    <g transform="translate(115 185)"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/><use href="#spore" transform="scale(.7)"/></g></g>
+    <path d="M22 29V18H33M927 18H938V29M22 231V242H33M927 242H938V231" stroke="#80c9a3" stroke-opacity=".6" fill="none" stroke-width="1.5"/>
+    <text x="40" y="34" font-family="monospace" font-size="10" letter-spacing="2" fill="#a0e0b6">MICROBIAL / CULTURE FIELD</text>
+    <text x="920" y="238" text-anchor="end" font-family="monospace" font-size="10" letter-spacing="1.4" fill="#c5af76">ILLUSTRATIVE · NOT LIVE DATA</text>
+  </g>
+  <rect x=".5" y=".5" width="959" height="259" rx="18" fill="none" stroke="#395b4d"/>
+</svg>

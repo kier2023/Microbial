@@ -1,0 +1,459 @@
+<div align="center">
+
+  <img src="./assets/branding/logo.png" alt="Microbial logo" width="120">
+
+  <h1>Changelog</h1>
+
+  <p><em>The evolution of Microbial itself.</em></p>
+
+  <img src="./assets/branding/divider.svg" alt="" width="100%">
+
+</div>
+
+## About this changelog
+
+This document records significant changes to official Microbial releases.
+
+Microbial follows Semantic Versioning (SemVer), with release numbers structured as `MAJOR.MINOR.PATCH`.
+
+| Version component | Purpose |
+| --- | --- |
+| Major | Significant architectural changes, incompatible changes or fundamental revisions to the biological model |
+| Minor | New functionality and backwards-compatible improvements |
+| Patch | Bug fixes, minor corrections and compatible maintenance improvements |
+
+The biological implications of a change may be documented separately from its software compatibility implications.
+
+Changes that alter evolutionary behaviour will be explicitly identified where appropriate.
+
+## Unreleased
+
+No changes currently scheduled beyond the initial release.
+
+## [1.0.0] — Initial public release
+
+**Release designation:** Genesis
+
+Microbial's first public release establishes the foundation of an autonomous artificial life and evolutionary simulation.
+
+Originally developed under the name Afterlife, Microbial has evolved into a browser-based environment for observing biological competition, inherited variation, genealogical history and emergent evolutionary outcomes.
+
+This release introduces the complete foundational biological engine, observation interface, historical workspaces and associated project documentation.
+
+### Added — Biological engine
+
+- Autonomous two-dimensional ecosystem.
+- Randomly generated founding population.
+- Independent organism identities and biological state.
+- Environmental food generation and replenishment.
+- Resource competition and consumption.
+- Environmental perception and nearest-food detection.
+- Autonomous organism movement.
+- Environmental boundary handling.
+- Biological ageing.
+- Energy accumulation and expenditure.
+- Size-dependent maximum energy capacity.
+- Genetic influences on metabolic expenditure.
+- Biological maturity.
+- Probabilistic asexual reproduction.
+- Reproductive energy expenditure.
+- Offspring placement and identity allocation.
+- Randomised living population processing.
+- Starvation mortality.
+- Old-age mortality.
+- Permanent biological death.
+- Complete ecosystem extinction.
+
+### Added — Genetics and inheritance
+
+Introduced eleven inherited genetic characteristics:
+
+| Genetic trait | Classification |
+| --- | --- |
+| Speed | Functional |
+| Size | Functional |
+| Metabolism | Functional |
+| Perception | Functional |
+| Fertility | Functional |
+| Lifespan | Functional |
+| Body ratio | Morphological |
+| Eye count | Morphological |
+| Spike count | Morphological |
+| Tail length | Morphological |
+| Hue | Morphological |
+
+Additional genetic functionality includes:
+
+- Immutable organism genomes.
+- Random founding genome generation.
+- Parent-to-offspring genetic inheritance.
+- Independent probabilistic mutation assessments.
+- Configurable genetic trait boundaries.
+- Integer-valued morphological characteristics.
+- Circular pigmentation values.
+- Historical records of actual inherited mutations.
+
+### Added — Ecosystem visualisation
+
+- HTML5 Canvas ecosystem rendering.
+- Visually distinct inherited organism morphology.
+- Genetically determined pigmentation.
+- Organism eyes, spikes and body proportions.
+- Animated flagellum representation.
+- Environmental food visualisation.
+- Pointer-based living organism selection.
+- Selected organism identification markers.
+- Deceased specimen selection representation.
+
+### Added — World overview
+
+Introduced a continuously updated overview of the ecosystem's current biological condition.
+
+Displayed information includes:
+
+- Biological day.
+- Current population.
+- Highest recorded generation.
+- Available food.
+- Total births.
+- Total deaths.
+- Total mutations.
+- Current biological tick.
+- Ecosystem execution and extinction status.
+
+### Added — Simulation controls
+
+- Adjustable biological execution speed.
+- Simulation pause and resume.
+- Individual tick advancement.
+- Restart confirmation.
+- Temporary execution suspension.
+- Prevention of biological advancement after extinction.
+- Independent biological scheduling and graphical rendering.
+
+Observation controls do not introduce direct manipulation of individual genomes, environmental resources or population survival.
+
+### Added — Specimen Inspector
+
+- Interactive inspection of selected living organisms.
+- Current biological statistics.
+- Inherited genetic characteristics.
+- Enlarged organism preview.
+- Inspection panel positioning relative to the selected organism.
+- Visual connector between the organism and its inspection panel.
+- Reproductive and feeding statistics.
+- Accumulated movement statistics.
+- Preservation of final selected specimen statistics following death.
+- Navigation into archived genealogical information.
+
+### Added — Genealogical archive
+
+- Permanent historical identity records.
+- Biological parent-child relationships.
+- Founding lineage identifiers.
+- Generational progression.
+- Archived inherited genomes.
+- Recorded genetic mutations.
+- Birth and death timestamps.
+- Cause of death.
+- Age at death.
+- Immutable historical record representations.
+- Validation of biological registration and genealogical consistency.
+- Indexed parent-child relationships.
+
+Deceased organisms are removed from active biological processing without discarding their genealogical histories.
+
+### Added — Ancestry Explorer
+
+- Historical specimen profiles.
+- Direct ancestral chains.
+- Direct offspring exploration.
+- Biological sibling exploration.
+- Complete descendant exploration.
+- Archived genome inspection.
+- Historical mutation inspection.
+- Genealogical navigation history.
+- Return to the originally inspected specimen.
+- Inspection of deceased historical organisms.
+
+### Added — Lineage Explorer
+
+- Founding lineage statistics.
+- Living and deceased lineage membership.
+- Historical descendant counts.
+- Direct founder offspring counts.
+- Highest recorded lineage generation.
+- Recorded lineage mutation totals.
+- Founder survival status.
+- Permanent lineage extinction status.
+- Expandable lineage profiles.
+- Surviving and extinct lineage filtering.
+- Multiple statistical sorting options.
+- Navigation into founding specimen archives.
+
+### Added — Historical Analytics
+
+Introduced five historical chart workspaces:
+
+1. Population.
+2. Food availability.
+3. Births and deaths.
+4. Surviving lineages.
+5. Mean functional genetic characteristics.
+
+Additional analytical functionality includes:
+
+- Historical snapshot recording.
+- Genesis observations.
+- Regular biological day observations.
+- Terminal extinction observations.
+- Selectable genetic characteristics.
+- Peak recorded population.
+- Surviving lineage summaries.
+- Natural birth totals.
+- Recorded biological duration.
+- Representation of unavailable genetic averages following extinction.
+
+### Added — Evolutionary Chronicle
+
+Introduced an autonomous historical event registry.
+
+Recorded event categories include:
+
+| Event | Description |
+| --- | --- |
+| Genesis | Establishment of a new ecosystem |
+| First reproduction | Initial successful biological reproduction |
+| First mutation | Initial recorded inherited variation |
+| First death | Initial biological mortality |
+| Lineage extinction | Permanent disappearance of a founding lineage |
+| Lineage milestone | Significant reduction in surviving founding lineages |
+| Generation milestone | Significant generational progression |
+| Population milestone | Significant population record |
+| Day milestone | Significant elapsed biological duration |
+| Complete extinction | Termination of the living ecosystem |
+
+Additional chronicle functionality includes:
+
+- Immutable historical event records.
+- Chronological event registration.
+- Unique historical event keys.
+- Duplicate milestone prevention.
+- Incremental living lineage accounting.
+- Historical event filtering.
+- Chronological and reverse-chronological sorting.
+- Human-readable event descriptions.
+- Historical summary statistics.
+
+<div align="center">
+  <img src="./assets/branding/divider.svg" alt="" width="100%">
+</div>
+
+### Improved — Biological engine performance
+
+The initial release incorporates substantial engine optimisation completed during development.
+
+Improvements include:
+
+- Separation of active organisms from historical genealogical records.
+- Removal of deceased organisms from ordinary biological processing.
+- Living-only population shuffling.
+- Incremental population and generation statistics.
+- Single-pass historical statistical aggregation.
+- Efficient food collision rejection using axis-aligned distance prechecks.
+- Incremental immutable lineage summaries.
+- Indexed statistical retrieval.
+
+The transition to living-only population shuffling intentionally changes random-number consumption relative to earlier development implementations.
+
+Subsequent engine optimisation was verified against a revised living-only biological reference.
+
+### Improved — Interface performance
+
+Interface optimisations include:
+
+- Conditional world overview updates.
+- Conditional simulation control updates.
+- Reuse of unchanged lineage cards.
+- Reuse of unchanged historical event cards.
+- DOM reconciliation during historical sorting.
+- Conditional specimen panel positioning writes.
+- Conditional specimen preview rendering.
+- Finalisation of deceased specimen biological statistics.
+- Conditional ecosystem canvas redraws.
+- Cached ancestry relationship queries.
+- Selective genealogical presentation updates.
+- Consolidated historical chart redraw requests.
+- Individual genetics chart invalidation.
+
+### Performance highlights
+
+| Benchmark | Observed improvement |
+| --- | ---: |
+| Biological engine execution | 8.71× faster |
+| Food collision workload | 2.82× faster |
+| Genealogical registration and querying | 17.26× faster |
+| Active ecosystem rendering | 3.23× faster |
+| Evolving historical archive | 9.20× faster |
+| Historical sorting | 31.91× faster |
+| Overview and controls DOM mutations | 90.59% reduction |
+| Combined canvas redraw operations | 83.33% reduction |
+
+These measurements represent independent development benchmarks against their respective earlier implementations.
+
+Full methodology, limitations and verification results are available in the [Performance and Verification documentation](./docs/PERFORMANCE.md).
+
+### Added — Application architecture
+
+- Native JavaScript ES module architecture.
+- Independent biological engine.
+- Dedicated simulation controller.
+- Separate historical data systems.
+- Independent canvas rendering modules.
+- Component-based interface structure.
+- Centralised biological configuration.
+- Explicit application state ownership.
+- Immutable historical data structures.
+- Zero third-party runtime dependencies.
+- Static browser application deployment architecture.
+
+### Added — Verification and development evidence
+
+Development verification investigated:
+
+- Active organism lifecycle integrity.
+- Biological population accounting.
+- Genetic inheritance.
+- Mutation records.
+- Environmental resource consumption.
+- Food collision boundaries.
+- Genealogical relationship integrity.
+- Incremental lineage statistics.
+- Historical snapshot consistency.
+- Evolutionary milestone registration.
+- Lineage extinction accounting.
+- Complete ecosystem extinction.
+- Conditional interface updates.
+- Historical card reconciliation.
+- Canvas redraw behaviour.
+- Deterministic biological output comparisons.
+
+Completed verification activities and known gaps are documented separately.
+
+The initial release does not claim exhaustive cross-browser compatibility, scientific validation or completion of every proposed stress-testing activity.
+
+### Changed — Project identity
+
+The application was renamed from **Afterlife** to **Microbial** before its initial public release.
+
+The rebrand introduced:
+
+- Microbial application identity.
+- Updated application header.
+- Updated browser title.
+- Application favicon.
+- Project branding assets.
+- Scientific documentation presentation.
+- Animated SVG microbial ecosystem artwork.
+- Animated SVG DNA dividers.
+
+The existing Git development history was preserved.
+
+The project's established tagline remains unchanged:
+
+**Life finds its own way.**
+
+### Added — Project documentation
+
+The initial public documentation includes:
+
+- [Project overview](./README.md)
+- [Biological model](./docs/BIOLOGY.md)
+- [Technical architecture](./docs/ARCHITECTURE.md)
+- [Performance and verification](./docs/PERFORMANCE.md)
+- [The Observer's Guide](./docs/OBSERVATION.md)
+- [Contribution guidelines](./CONTRIBUTING.md)
+- Release history and changelog.
+
+### Added — Open contribution model
+
+Microbial welcomes contributions from anyone interested in artificial life, software engineering, computational biology or emergent evolutionary behaviour.
+
+Contribution acceptance and inclusion in official releases remain subject to maintainer review, technical quality, biological integrity and compatibility with the project's direction.
+
+### Known limitations
+
+The initial release does not currently implement:
+
+- Persistent ecosystem storage.
+- Simulation save and restore.
+- User-configurable deterministic random seeds.
+- Historical dataset export.
+- Shared or multiplayer ecosystems.
+- Spatial resource indexing.
+- Web Worker-based biological execution.
+- Sexual reproduction or genetic recombination.
+- Predation, parasitism or direct organism combat.
+- Real molecular genetics or cellular biochemistry.
+- Comprehensive repository-based automated regression tooling.
+
+Historical archives continue accumulating throughout the lifetime of an ecosystem.
+
+Biological execution and interface rendering currently share the browser's main JavaScript thread.
+
+Microbial is a computational artificial life model rather than a scientifically validated microbiological simulator.
+
+<div align="center">
+  <img src="./assets/branding/divider.svg" alt="" width="100%">
+</div>
+
+## Development history
+
+Before its initial public release, Microbial underwent a series of foundational development and optimisation stages.
+
+Selected milestones are retained below for historical traceability.
+
+| Commit | Milestone |
+| --- | --- |
+| `7e560d2` | Historical and genealogical development milestone |
+| `01b69d8` | Evolutionary chronicle development milestone |
+| `507a0de` | Active organism lifecycle optimisation |
+| `df68ffb` | Population calculations and historical statistical aggregation |
+| `45991fd` | Food collision detection optimisation |
+| `7087313` | Immutable incremental lineage statistics |
+| `5fcef73` | Interface rendering and historical workspace optimisation |
+| `df991ec` | Rebranding from Afterlife to Microbial |
+
+These commits represent development milestones rather than independently published software releases.
+
+The complete development history remains available through the repository's Git commit history.
+
+## Future releases
+
+Future official releases may explore additional biological mechanisms, expanded observational functionality, ecosystem persistence, historical data analysis and further architectural improvements.
+
+Potential development directions do not constitute release commitments or guaranteed functionality.
+
+Each official release will document its significant changes, compatibility implications, biological consequences and known limitations.
+
+## Release governance
+
+Official Microbial releases are approved by the project maintainer.
+
+Community contributions, experimental features and development changes may be considered for inclusion following appropriate review.
+
+A merged contribution does not automatically guarantee inclusion in a particular official release.
+
+Independent forks and experimental distributions should distinguish themselves from official Microbial releases.
+
+<div align="center">
+
+  <img src="./assets/branding/divider.svg" alt="" width="100%">
+
+  <img src="./assets/branding/logo.png" alt="Microbial" width="80">
+
+  <h3>Life finds its own way.</h3>
+
+  <p><em>Every release is another generation.</em></p>
+
+</div>
