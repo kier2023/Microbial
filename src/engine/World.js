@@ -6,6 +6,8 @@ import { Genealogy } from "./Genealogy.js";
 import { WorldChronicle } from "./WorldChronicle.js";
 
 export class World {
+    #highestGeneration = 0;
+
     constructor() {
         this.width = CONFIG.world.width;
         this.height = CONFIG.world.height;
@@ -72,6 +74,11 @@ export class World {
         this.organisms.push(organism);
         this.totalBirths++;
 
+        this.#highestGeneration = Math.max(
+            this.#highestGeneration,
+            organism.generation
+        );
+
         return organism;
     }
 
@@ -120,6 +127,11 @@ export class World {
         this.totalBirths++;
         this.totalMutations += mutations.length;
 
+        this.#highestGeneration = Math.max(
+            this.#highestGeneration,
+            offspring.generation
+        );
+
         this.chronicle.observeBirth(birthRecord);
 
         return offspring;
@@ -151,10 +163,7 @@ export class World {
     }
 
     get highestGeneration() {
-        return this.organisms.reduce(
-            (highest, organism) => Math.max(highest, organism.generation),
-            0
-        );
+        return this.#highestGeneration;
     }
 
     step() {
@@ -199,6 +208,12 @@ export class World {
             ) {
                 this.spawnOffspring(organism);
             }
+        }
+
+        if (this.totalDeaths > deathsBefore) {
+            this.organisms = this.organisms.filter(
+                organism => organism.alive
+            );
         }
 
         if (this.tick % CONFIG.world.ticksPerSecond === 0) {
