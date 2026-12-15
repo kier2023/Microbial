@@ -14,6 +14,10 @@ export const CONFIG = {
         initialNutrients: 10000
     },
 
+    environment: {
+        cellSize: 20
+    },
+
     food: {
         initialCount: 250,
         maximumCount: 500,

@@ -6,6 +6,7 @@ import { Genealogy } from "./Genealogy.js";
 import { WorldChronicle } from "./WorldChronicle.js";
 import { CultureMedium } from "./CultureMedium.js";
 import { Necromass } from "./Necromass.js";
+import { Environment } from "./Environment.js";
 
 export class World {
     #highestGeneration = 0;
@@ -21,13 +22,13 @@ export class World {
         this.food = [];
         this.necromass = [];
         this.cultureMedium = new CultureMedium();
+        this.environment = new Environment(this.width, this.height);
 
         this.totalBirths = 0;
         this.totalDeaths = 0;
         this.totalMutations = 0;
 
         this.totalConsumedSubstrate = 0;
-        this.wasteSubstrate = 0;
         this.totalMetabolicWaste = 0;
 
         this.totalRecycledSubstrate = 0;
@@ -196,7 +197,7 @@ export class World {
                     this.cultureMedium.recover(recovered);
                 }
 
-                this.wasteSubstrate += waste;
+                this.environment.depositWaste(remains.x, remains.y, waste);
 
                 this.totalRecycledSubstrate += recovered;
                 this.totalDecompositionWaste += waste;
@@ -214,6 +215,10 @@ export class World {
 
             this.totalDecomposed += completed;
         }
+    }
+
+    get wasteSubstrate() {
+        return this.environment.totalWaste;
     }
 
     get necromassSubstrate() {

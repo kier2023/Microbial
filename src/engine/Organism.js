@@ -231,7 +231,7 @@ export class Organism {
         this.substrateExcreted += excreted;
 
         world.totalConsumedSubstrate += mass;
-        world.wasteSubstrate += excreted;
+        world.environment.depositWaste(this.x, this.y, excreted);
     }
 
     eat(amount) {
@@ -275,7 +275,7 @@ export class Organism {
 
         const waste = previousFuel - this.fuelSubstrate;
 
-        world.wasteSubstrate += waste;
+        world.environment.depositWaste(this.x, this.y, waste);
         world.totalMetabolicWaste += waste;
     }
 }
