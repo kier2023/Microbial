@@ -42,6 +42,13 @@ export const CONFIG = {
         recoveryEfficiency: 0.6
     },
 
+    toxicology: {
+        exposureThreshold: 0.01,
+        damageRate: 0.1,
+        recoveryRate: 0.0005,
+        maximumDamage: 1
+    },
+
     organism: {
         initialEnergy: 100,
         maximumEnergy: 200,

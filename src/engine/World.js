@@ -26,6 +26,7 @@ export class World {
 
         this.totalBirths = 0;
         this.totalDeaths = 0;
+        this.totalToxicityDeaths = 0;
         this.totalMutations = 0;
 
         this.totalConsumedSubstrate = 0;
@@ -314,6 +315,10 @@ export class World {
                 );
 
                 this.totalDeaths++;
+
+                if (organism.deathCause === "toxicity") {
+                    this.totalToxicityDeaths++;
+                }
 
                 this.chronicle.observeDeath(deathRecord);
 

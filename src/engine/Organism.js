@@ -27,6 +27,7 @@ export class Organism {
 
         this.alive = true;
         this.deathCause = null;
+        this.cellularDamage = 0;
 
         this.offspringCount = 0;
         this.foodConsumed = 0;
@@ -187,6 +188,32 @@ export class Organism {
         }
     }
 
+    applyToxinExposure(concentration) {
+        if (!this.alive) {
+            return;
+        }
+
+        const {
+            exposureThreshold,
+            damageRate,
+            recoveryRate,
+            maximumDamage
+        } = CONFIG.toxicology;
+
+        if (concentration > exposureThreshold) {
+            const exposure = concentration - exposureThreshold;
+            const damage = exposure * damageRate;
+
+            this.cellularDamage = Math.min(maximumDamage, this.cellularDamage + damage);
+        } else {
+            this.cellularDamage = Math.max(0, this.cellularDamage - recoveryRate);
+        }
+
+        if (this.cellularDamage >= maximumDamage) {
+            this.die("toxicity");
+        }
+    }
+
     update(world) {
         if (!this.alive) {
             return;
@@ -200,6 +227,13 @@ export class Organism {
         }
 
         this.move(world);
+
+        this.applyToxinExposure(world.environment.getToxinsAt(this.x, this.y));
+
+        if (!this.alive) {
+            return;
+        }
+
         this.feed(world);
 
         const sizeCost = this.size / 5.5;

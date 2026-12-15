@@ -44,6 +44,7 @@ export class WorldHistory {
             food: world.food.length,
             births: world.totalBirths,
             deaths: world.totalDeaths,
+            toxicityDeaths: world.totalToxicityDeaths,
             mutations: world.totalMutations,
             highestGeneration: world.highestGeneration,
             lineages: lineages.size,
