@@ -93,6 +93,7 @@ export class Analytics {
         this.chartOptions = {};
         this.selectedTrait = "speed";
         this.frame = null;
+        this.pendingCharts = new Set();
         this.summaryElements = {
             peakPopulation: document.getElementById("analytics-peak"),
             survivingLineages: document.getElementById("analytics-lineages"),
@@ -170,7 +171,15 @@ export class Analytics {
         );
 
         for (const [key, value] of Object.entries(summary)) {
-            this.summaryElements[key].textContent = value === null ? "-" : value.toLocaleString("en-GB", { maximumFractionDigits: 3 });
+            const text = value === null ? "-" : value.toLocaleString("en-GB", {
+                maximumFractionDigits: 3
+            });
+
+            const element = this.summaryElements[key];
+
+            if (element.textContent !== text) {
+                element.textContent = text;
+            }
         }
     }
 
@@ -191,35 +200,54 @@ export class Analytics {
             this.selectedTrait
         );
 
-        this.scheduleRedraw();
+        this.scheduleRedraw(["genetics-chart"]);
     }
 
     updateTraitSelection() {
         for (const button of this.traitButtons) {
-            button.setAttribute(
-                "aria-pressed",
-                String(button.dataset.trait === this.selectedTrait)
+            const pressed = String(
+                button.dataset.trait === this.selectedTrait
             );
+
+            if (button.getAttribute("aria-pressed") !== pressed) {
+                button.setAttribute("aria-pressed", pressed);
+            }
         }
 
-        this.traitDescription.textContent =
-            GENETIC_TRAITS[this.selectedTrait];
+        const description = GENETIC_TRAITS[this.selectedTrait];
+
+        if (this.traitDescription.textContent !== description) {
+            this.traitDescription.textContent = description;
+        }
     }
 
-    scheduleRedraw() {
-        if (this.frame !== null) {
+    scheduleRedraw(ids = Object.keys(this.chartOptions)) {
+        for (const id of ids) {
+            this.pendingCharts.add(id);
+        }
+
+        if (this.frame !== null || this.pendingCharts.size === 0) {
             return;
         }
 
         this.frame = requestAnimationFrame(() => {
             this.frame = null;
-            this.render();
+
+            const pending = [...this.pendingCharts];
+
+            this.pendingCharts.clear();
+
+            this.render(pending);
         });
     }
 
-    render() {
-        for (const [id, options] of Object.entries(this.chartOptions)) {
-            drawLineChart(this.canvases[id], options);
+    render(ids = Object.keys(this.chartOptions)) {
+        for (const id of ids) {
+            const options = this.chartOptions[id];
+
+            if (options) {
+                drawLineChart(this.canvases[id], options);
+            }
         }
     }
 
@@ -236,5 +264,7 @@ export class Analytics {
             cancelAnimationFrame(this.frame);
             this.frame = null;
         }
+
+        this.pendingCharts.clear();
     }
 }

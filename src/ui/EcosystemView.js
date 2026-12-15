@@ -13,6 +13,7 @@ export class EcosystemView {
         this.inspector = new SpecimenInspector();
         this.ancestry = new AncestryExplorer();
         this.selectedOrganism = null;
+        this.worldRenderState = null;
 
         this.canvas.width = this.simulation.world.width;
         this.canvas.height = this.simulation.world.height;
@@ -57,15 +58,35 @@ export class EcosystemView {
 
     updateBiology() {
         this.inspector.updateBiology();
-        this.ancestry.update();
+        this.ancestry.update(this.simulation.world);
+    }
+
+    renderWorld() {
+        const world = this.simulation.world;
+
+        const state = [
+            world,
+            world.tick,
+            this.selectedOrganism,
+            this.canvas.width,
+            this.canvas.height
+        ];
+
+        if (this.worldRenderState && state.every((value, index) => value === this.worldRenderState[index])) {
+            return;
+        }
+
+        drawWorld(
+            this.ctx,
+            world,
+            this.selectedOrganism
+        );
+
+        this.worldRenderState = state;
     }
 
     render() {
-        drawWorld(
-            this.ctx,
-            this.simulation.world,
-            this.selectedOrganism
-        );
+        this.renderWorld();
 
         this.inspector.renderPreview();
         this.inspector.follow(this.canvas);

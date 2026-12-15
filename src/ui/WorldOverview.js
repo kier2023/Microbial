@@ -21,20 +21,27 @@ export class WorldOverview {
     update(simulation) {
         const world = simulation.world;
 
-        this.elements.day.textContent = world.day;
-        this.elements.population.textContent = world.population;
-        this.elements.generation.textContent = world.highestGeneration;
-        this.elements.food.textContent = world.food.length;
-        this.elements.births.textContent = world.totalBirths;
-        this.elements.deaths.textContent = world.totalDeaths;
-        this.elements.mutations.textContent = world.totalMutations;
-        this.elements.tick.textContent = world.tick.toLocaleString("en-GB");
+        const values = {
+            day: world.day,
+            population: world.population,
+            generation: world.highestGeneration,
+            food: world.food.length,
+            births: world.totalBirths,
+            deaths: world.totalDeaths,
+            mutations: world.totalMutations,
+            tick: world.tick.toLocaleString("en-GB")
+        };
 
-        const state = world.extinct
-            ? "extinct"
-            : simulation.paused || simulation.suspended
-                ? "paused"
-                : "active";
+        for (const [key, value] of Object.entries(values)) {
+            const element = this.elements[key];
+            const text = String(value);
+
+            if (element.textContent !== text) {
+                element.textContent = text;
+            }
+        }
+
+        const state = world.extinct ? "extinct" : simulation.paused || simulation.suspended ? "paused" : "active";
 
         const labels = {
             active: "Ecosystem active",
@@ -42,7 +49,12 @@ export class WorldOverview {
             extinct: "Extinction"
         };
 
-        this.status.textContent = labels[state];
-        this.status.parentElement.dataset.state = state;
+        if (this.status.textContent !== labels[state]) {
+            this.status.textContent = labels[state];
+        }
+
+        if (this.status.parentElement.dataset.state !== state) {
+            this.status.parentElement.dataset.state = state;
+        }
     }
 }

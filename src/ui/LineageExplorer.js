@@ -25,6 +25,7 @@ export class LineageExplorer {
         this.filter = "all";
         this.sort = "living";
         this.expandedLineages = new Set();
+        this.lineageCards = new Map();
 
         this.summary = {
             total: document.getElementById("lineages-total"),
@@ -113,6 +114,7 @@ export class LineageExplorer {
 
         if (this.genealogy !== world.genealogy) {
             this.expandedLineages.clear();
+            this.lineageCards.clear();
         }
 
         this.genealogy = world.genealogy;
@@ -148,7 +150,12 @@ export class LineageExplorer {
         };
 
         for (const [key, value] of Object.entries(values)) {
-            this.summary[key].textContent = value.toLocaleString("en-GB");
+            const text = value.toLocaleString("en-GB");
+            const element = this.summary[key];
+
+            if (element.textContent !== text) {
+                element.textContent = text;
+            }
         }
     }
 
@@ -156,37 +163,76 @@ export class LineageExplorer {
         const lineages = this.getVisibleLineages();
 
         const focusedElement = this.list.contains(document.activeElement) ? document.activeElement : null;
-
         const focusedLineage = focusedElement?.dataset.lineageProfile;
         const focusedFounder = focusedElement?.dataset.lineageFounder;
 
-        this.resultCount.textContent = `${lineages.length} of ${this.lineages.length} lineages`;
+        const resultText = `${lineages.length} of ${this.lineages.length} lineages`;
 
-        const fragment = document.createDocumentFragment();
+        if (this.resultCount.textContent !== resultText) {
+            this.resultCount.textContent = resultText;
+        }
+
+        const nextCards = new Map();
+        const desiredNodes = [];
 
         if (lineages.length === 0) {
-            const message = document.createElement("p");
-
-            message.className = "lineage-empty";
-
             const messages = {
                 all: "No founding lineages have been recorded.",
                 surviving: "No founding lineages remain alive.",
                 extinct: "No founding lineages have become extinct."
             };
 
-            message.textContent = messages[this.filter];
+            const existing = this.list.firstElementChild;
 
-            fragment.appendChild(message);
+            const message = existing?.classList.contains("lineage-empty") ? existing : document.createElement("p");
+
+            if (message.className !== "lineage-empty") {
+                message.className = "lineage-empty";
+            }
+
+            if (message.textContent !== messages[this.filter]) {
+                message.textContent = messages[this.filter];
+            }
+
+            desiredNodes.push(message);
         }
 
         for (const lineage of lineages) {
-            fragment.appendChild(
-                this.createLineageCard(lineage)
+            const existing = this.lineageCards.get(
+                lineage.lineageId
             );
+
+            const entry = existing?.summary === lineage ? existing : {
+                summary: lineage,
+                card: this.createLineageCard(lineage)
+            };
+
+            nextCards.set(lineage.lineageId, entry);
+            desiredNodes.push(entry.card);
         }
 
-        this.list.replaceChildren(fragment);
+        const desiredSet = new Set(desiredNodes);
+
+        for (const node of [...this.list.childNodes]) {
+            if (!desiredSet.has(node)) {
+                node.remove();
+            }
+        }
+
+        for (let i = 0; i < desiredNodes.length; i++) {
+            const desired = desiredNodes[i];
+            const current = this.list.children[i] ?? null;
+
+            if (current !== desired) {
+                this.list.insertBefore(desired, current);
+            }
+        }
+
+        this.lineageCards = nextCards;
+
+        if (focusedElement && document.activeElement === focusedElement && this.list.contains(focusedElement)) {
+            return;
+        }
 
         if (focusedLineage || focusedFounder) {
             const selector = focusedFounder ? `[data-lineage-founder="${focusedFounder}"]` : `[data-lineage-profile="${focusedLineage}"]`;

@@ -4,7 +4,9 @@ import { CONFIG } from "../config.js";
 export class SpecimenInspector {
     constructor() {
         this.organism = null;
-
+        this.followState = null;
+        this.previewState = null;
+        this.biologyFinalised = false;
         this.overlay = document.getElementById("specimen-overlay");
         this.panel = document.getElementById("specimen-inspector");
         this.line = document.getElementById("specimen-line");
@@ -50,7 +52,10 @@ export class SpecimenInspector {
 
     select(organism) {
         this.organism = organism;
+        this.followState = null;
         this.overlay.hidden = !organism;
+        this.previewState = null;
+        this.biologyFinalised = false;
 
         if (!organism) {
             return;
@@ -68,9 +73,21 @@ export class SpecimenInspector {
             return;
         }
 
-        this.status.textContent = this.organism.alive ? "Alive" : `Deceased - ${this.organism.deathCause}`;
-        this.status.dataset.alive = String(this.organism.alive);
-        this.line.dataset.alive = String(this.organism.alive);
+        const alive = String(this.organism.alive);
+
+        const text = this.organism.alive ? "Alive" : `Deceased - ${this.organism.deathCause}`;
+
+        if (this.status.textContent !== text) {
+            this.status.textContent = text;
+        }
+
+        if (this.status.dataset.alive !== alive) {
+            this.status.dataset.alive = alive;
+        }
+
+        if (this.line.dataset.alive !== alive) {
+            this.line.dataset.alive = alive;
+        }
     }
 
     renderPreview() {
@@ -83,6 +100,21 @@ export class SpecimenInspector {
 
         const width = this.canvas.width;
         const height = this.canvas.height;
+
+        const state = [
+            organism,
+            organism.genome,
+            organism.age,
+            organism.x,
+            organism.y,
+            organism.direction,
+            width,
+            height
+        ];
+
+        if (this.previewState && state.every((value, index) => value === this.previewState[index])) {
+            return;
+        }
 
         const scale = 7;
         const tailLength = organism.genome.get("tailLength") * organism.size;
@@ -103,6 +135,8 @@ export class SpecimenInspector {
         drawOrganism(ctx, organism, organism.age);
 
         ctx.restore();
+
+        this.previewState = state;
     }
 
     follow(worldCanvas) {
@@ -110,20 +144,32 @@ export class SpecimenInspector {
             return;
         }
 
+        this.updateStatus();
+
         const bounds = worldCanvas.getBoundingClientRect();
         const overlayBounds = this.overlay.getBoundingClientRect();
 
         const scaleX = bounds.width / worldCanvas.width;
         const scaleY = bounds.height / worldCanvas.height;
 
-        const x = bounds.left - overlayBounds.left
-            + this.organism.x * scaleX;
-
-        const y = bounds.top - overlayBounds.top
-            + this.organism.y * scaleY;
+        const x = bounds.left - overlayBounds.left + this.organism.x * scaleX;
+        const y = bounds.top - overlayBounds.top + this.organism.y * scaleY;
 
         const width = this.panel.offsetWidth;
         const height = this.panel.offsetHeight;
+
+        const state = [
+            x,
+            y,
+            width,
+            height,
+            overlayBounds.width,
+            overlayBounds.height
+        ];
+
+        if (this.followState && state.every((value, index) => value === this.followState[index])) {
+            return;
+        }
 
         const gap = 48;
         const padding = 12;
@@ -140,9 +186,7 @@ export class SpecimenInspector {
         } else {
             left = x - width / 2;
 
-            top = y + gap + height <= overlayBounds.height - padding
-                ? y + gap
-                : y - gap - height;
+            top = y + gap + height <= overlayBounds.height - padding ? y + gap : y - gap - height;
         }
 
         left = Math.max(
@@ -169,7 +213,7 @@ export class SpecimenInspector {
         this.line.style.width = `${Math.hypot(dx, dy)}px`;
         this.line.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
 
-        this.updateStatus();
+        this.followState = state;
     }
 
     createFields(container, labels) {
@@ -195,7 +239,7 @@ export class SpecimenInspector {
     }
 
     updateBiology() {
-        if (!this.organism) {
+        if (!this.organism || this.biologyFinalised) {
             return;
         }
 
@@ -225,6 +269,8 @@ export class SpecimenInspector {
                 field.textContent = text;
             }
         }
+
+        this.biologyFinalised = !organism.alive;
     }
 
     updateGenome() {

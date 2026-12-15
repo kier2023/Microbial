@@ -51,6 +51,8 @@ export class AncestryExplorer {
         this.originalId = null;
         this.navigationHistory = [];
         this.previousRecords = [];
+        this.previousRelationship = null;
+        this.archiveState = null;
         this.relationship = "ancestors";
 
         this.dialog = document.getElementById("ancestry-explorer");
@@ -157,6 +159,8 @@ export class AncestryExplorer {
         this.originalId = null;
         this.navigationHistory = [];
         this.previousRecords = [];
+        this.previousRelationship = null;
+        this.archiveState = null;
         this.relationship = "ancestors";
     }
 
@@ -166,7 +170,6 @@ export class AncestryExplorer {
         }
 
         this.relationship = relationship;
-        this.previousRecords = [];
 
         this.updateRelationshipControls();
         this.update();
@@ -221,8 +224,20 @@ export class AncestryExplorer {
         this.specimen.focus();
     }
 
-    update() {
+    update(world = null) {
         if (!this.isOpen || !this.genealogy) {
+            return;
+        }
+
+        const state = world?.genealogy === this.genealogy ? [
+            world,
+            world.totalBirths,
+            world.totalDeaths,
+            this.specimenId,
+            this.relationship
+        ] : null;
+
+        if (state && this.archiveState && state.every((value, index) => value === this.archiveState[index])) {
             return;
         }
 
@@ -233,9 +248,16 @@ export class AncestryExplorer {
             return;
         }
 
-        this.backButton.disabled = this.navigationHistory.length === 0;
+        const backDisabled = this.navigationHistory.length === 0;
+        const originalDisabled = this.specimenId === this.originalId;
 
-        this.originalButton.disabled = this.specimenId === this.originalId;
+        if (this.backButton.disabled !== backDisabled) {
+            this.backButton.disabled = backDisabled;
+        }
+
+        if (this.originalButton.disabled !== originalDisabled) {
+            this.originalButton.disabled = originalDisabled;
+        }
 
         const relationship = RELATIONSHIPS[this.relationship];
 
@@ -244,36 +266,39 @@ export class AncestryExplorer {
             record.id
         );
 
-        const records = [record, ...relatives];
-
-        const unchanged = records.length === this.previousRecords.length && records.every((entry, index) => entry === this.previousRecords[index]);
-
-        if (unchanged) {
-            return;
-        }
-
         const previousRecord = this.previousRecords[0];
-
+        const specimenChanged = previousRecord !== record;
         const geneticsChanged = previousRecord?.genome !== record.genome || previousRecord?.mutations !== record.mutations;
 
-        this.previousRecords = records;
+        const relationshipsChanged = this.previousRelationship !== this.relationship || relatives.length !== this.previousRecords.length - 1 || relatives.some(
+            (relative, index) => relative !== this.previousRecords[index + 1]
+        );
 
-        this.specimen.textContent = `Organism #${record.id}`;
-
-        this.status.textContent = record.alive ? "Alive" : `Deceased — ${record.deathCause}`;
-
-        this.status.dataset.alive = String(record.alive);
-
-        this.relationshipCount.textContent = `${relatives.length} ${relatives.length === 1 ? "record" : "records"}`;
-
-        this.renderProfile(record);
+        if (specimenChanged) {
+            this.specimen.textContent = `Organism #${record.id}`;
+            this.status.textContent = record.alive ? "Alive" : `Deceased — ${record.deathCause}`;
+            this.status.dataset.alive = String(record.alive);
+            this.renderProfile(record);
+        }
 
         if (geneticsChanged) {
             this.renderGenome(record);
             this.renderMutations(record);
         }
 
-        this.renderRelationships(relatives);
+        if (relationshipsChanged) {
+            const countText = `${relatives.length} ${relatives.length === 1 ? "record" : "records"}`;
+
+            if (this.relationshipCount.textContent !== countText) {
+                this.relationshipCount.textContent = countText;
+            }
+
+            this.renderRelationships(relatives);
+        }
+
+        this.previousRecords = [record, ...relatives];
+        this.previousRelationship = this.relationship;
+        this.archiveState = state;
     }
 
     formatDay(tick) {

@@ -32,19 +32,32 @@ export class SimulationControls {
 
     updateSpeed() {
         for (const button of this.speedButtons) {
-            button.setAttribute(
-                "aria-pressed",
-                String(Number(button.dataset.speed) === this.simulation.speed)
+            const pressed = String(
+                Number(button.dataset.speed) === this.simulation.speed
             );
+
+            if (button.getAttribute("aria-pressed") !== pressed) {
+                button.setAttribute("aria-pressed", pressed);
+            }
         }
     }
 
     update() {
-        this.pauseButton.textContent = this.simulation.paused
-            ? "Resume simulation"
-            : "Pause simulation";
+        const pauseText = this.simulation.paused ? "Resume simulation" : "Pause simulation";
 
-        this.pauseButton.disabled = this.simulation.world.extinct;
-        this.stepButton.disabled = !this.simulation.canAdvance;
+        const pauseDisabled = this.simulation.world.extinct;
+        const stepDisabled = !this.simulation.canAdvance;
+
+        if (this.pauseButton.textContent !== pauseText) {
+            this.pauseButton.textContent = pauseText;
+        }
+
+        if (this.pauseButton.disabled !== pauseDisabled) {
+            this.pauseButton.disabled = pauseDisabled;
+        }
+
+        if (this.stepButton.disabled !== stepDisabled) {
+            this.stepButton.disabled = stepDisabled;
+        }
     }
 }

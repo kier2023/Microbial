@@ -33,6 +33,7 @@ export class Chronicle {
         this.chronicle = null;
         this.eventCount = -1;
         this.events = [];
+        this.eventCards = new Map();
 
         this.filter = "highlights";
         this.sort = "newest";
@@ -78,6 +79,10 @@ export class Chronicle {
             return;
         }
 
+        if (this.chronicle !== chronicle) {
+            this.eventCards.clear();
+        }
+
         this.chronicle = chronicle;
         this.eventCount = chronicle.length;
         this.events = chronicle.getAll();
@@ -110,13 +115,18 @@ export class Chronicle {
 
     updateControls() {
         for (const button of this.filterButtons) {
-            button.setAttribute(
-                "aria-pressed",
-                String(button.dataset.chronicleFilter === this.filter)
+            const pressed = String(
+                button.dataset.chronicleFilter === this.filter
             );
+
+            if (button.getAttribute("aria-pressed") !== pressed) {
+                button.setAttribute("aria-pressed", pressed);
+            }
         }
 
-        this.sortSelect.value = this.sort;
+        if (this.sortSelect.value !== this.sort) {
+            this.sortSelect.value = this.sort;
+        }
     }
 
     renderSummary() {
@@ -130,13 +140,20 @@ export class Chronicle {
 
         const latest = this.events.at(-1);
 
-        this.summary.total.textContent = this.events.length.toLocaleString("en-GB");
+        const values = {
+            total: this.events.length.toLocaleString("en-GB"),
+            extinctions: extinctions.toLocaleString("en-GB"),
+            generations: generations.toLocaleString("en-GB"),
+            latestDay: latest ? (latest.tick / CONFIG.world.ticksPerDay).toFixed(3) : "-"
+        };
 
-        this.summary.extinctions.textContent = extinctions.toLocaleString("en-GB");
+        for (const [key, value] of Object.entries(values)) {
+            const element = this.summary[key];
 
-        this.summary.generations.textContent = generations.toLocaleString("en-GB");
-
-        this.summary.latestDay.textContent = latest ? (latest.tick / CONFIG.world.ticksPerDay).toFixed(3) : "-";
+            if (element.textContent !== value) {
+                element.textContent = value;
+            }
+        }
     }
 
     getVisibleEvents() {
@@ -150,26 +167,63 @@ export class Chronicle {
     renderTimeline() {
         const events = this.getVisibleEvents();
 
-        this.resultCount.textContent = `${events.length} of ${this.events.length} events`;
+        const resultText = `${events.length} of ${this.events.length} events`;
 
-        const fragment = document.createDocumentFragment();
+        if (this.resultCount.textContent !== resultText) {
+            this.resultCount.textContent = resultText;
+        }
+
+        const nextCards = new Map();
+        const desiredNodes = [];
 
         if (events.length === 0) {
-            const message = document.createElement("p");
+            const existing = this.timeline.firstElementChild;
 
-            message.className = "chronicle-empty";
-            message.textContent = "No historical events match the selected filter.";
+            const message = existing?.classList.contains("chronicle-empty") ? existing : document.createElement("p");
 
-            fragment.appendChild(message);
+            const text = "No historical events match the selected filter.";
+
+            if (message.className !== "chronicle-empty") {
+                message.className = "chronicle-empty";
+            }
+
+            if (message.textContent !== text) {
+                message.textContent = text;
+            }
+
+            desiredNodes.push(message);
         }
 
         for (const event of events) {
-            fragment.appendChild(
-                this.createEventCard(event)
-            );
+            const existing = this.eventCards.get(event.id);
+
+            const entry = existing?.event === event ? existing : {
+                event,
+                card: this.createEventCard(event)
+            };
+
+            nextCards.set(event.id, entry);
+            desiredNodes.push(entry.card);
         }
 
-        this.timeline.replaceChildren(fragment);
+        const desiredSet = new Set(desiredNodes);
+
+        for (const node of [...this.timeline.childNodes]) {
+            if (!desiredSet.has(node)) {
+                node.remove();
+            }
+        }
+
+        for (let i = 0; i < desiredNodes.length; i++) {
+            const desired = desiredNodes[i];
+            const current = this.timeline.children[i] ?? null;
+
+            if (current !== desired) {
+                this.timeline.insertBefore(desired, current);
+            }
+        }
+
+        this.eventCards = nextCards;
     }
 
     createEventCard(event) {
