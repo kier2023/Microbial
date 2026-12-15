@@ -34,6 +34,7 @@ export class World {
         this.totalRecycledSubstrate = 0;
         this.totalDecompositionWaste = 0;
         this.totalToxinsProduced = 0;
+        this.totalToxinsDegraded = 0;
         this.totalDecomposed = 0;
 
         this.history = new WorldHistory();
@@ -335,6 +336,10 @@ export class World {
         if (this.tick % CONFIG.environment.diffusionInterval === 0) {
             this.cultureMedium.diffuse();
             this.environment.diffuse();
+
+            this.totalToxinsDegraded += this.environment.degradeToxins(
+                CONFIG.environment.diffusionInterval
+            );
         }
 
         if (this.tick % CONFIG.world.ticksPerSecond === 0) {

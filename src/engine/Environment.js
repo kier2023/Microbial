@@ -7,6 +7,7 @@ export class Environment {
     #totalWaste = 0;
 
     #toxins;
+    #toxinBuffer;
     #totalToxins = 0;
 
     constructor(width, height) {
@@ -22,6 +23,7 @@ export class Environment {
         this.#wasteBuffer = new Float64Array(this.cellCount);
 
         this.#toxins = new Float64Array(this.cellCount);
+        this.#toxinBuffer = new Float64Array(this.cellCount);
     }
 
     indexAt(x, y) {
@@ -97,9 +99,52 @@ export class Environment {
             CONFIG.environment.wasteDiffusionRate
         );
 
-        const previous = this.#waste;
+        const previousWaste = this.#waste;
 
         this.#waste = this.#wasteBuffer;
-        this.#wasteBuffer = previous;
+        this.#wasteBuffer = previousWaste;
+
+        diffuseGrid(
+            this.#toxins,
+            this.#toxinBuffer,
+            this.columns,
+            this.rows,
+            CONFIG.environment.toxinDiffusionRate
+        );
+
+        const previousToxins = this.#toxins;
+
+        this.#toxins = this.#toxinBuffer;
+        this.#toxinBuffer = previousToxins;
+    }
+
+    degradeToxins(ticks) {
+        if (!Number.isFinite(ticks) || ticks <= 0) {
+            throw new RangeError("Invalid toxin degradation interval.");
+        }
+
+        const halfLifeTicks = CONFIG.environment.toxinHalfLifeDays * CONFIG.world.ticksPerDay;
+
+        const remainingFraction = Math.pow(0.5, ticks / halfLifeTicks);
+
+        let totalDegraded = 0;
+        let remainingToxins = 0;
+
+        for (let index = 0; index < this.cellCount; index++) {
+            const previous = this.#toxins[index];
+            const remaining = previous * remainingFraction;
+            const degraded = previous - remaining;
+
+            this.#toxins[index] = remaining;
+            this.#waste[index] += degraded;
+
+            totalDegraded += degraded;
+            remainingToxins += remaining;
+        }
+
+        this.#totalToxins = remainingToxins;
+        this.#totalWaste += totalDegraded;
+
+        return totalDegraded;
     }
 }

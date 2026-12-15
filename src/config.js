@@ -18,7 +18,9 @@ export const CONFIG = {
         cellSize: 20,
         diffusionInterval: 10,
         nutrientDiffusionRate: 0.12,
-        wasteDiffusionRate: 0.06
+        wasteDiffusionRate: 0.06,
+        toxinDiffusionRate: 0.04,
+        toxinHalfLifeDays: 3
     },
 
     food: {
