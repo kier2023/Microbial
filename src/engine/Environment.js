@@ -1,7 +1,9 @@
 import { CONFIG } from "../config.js";
+import { diffuseGrid } from "./Diffusion.js";
 
 export class Environment {
     #waste;
+    #wasteBuffer;
     #totalWaste = 0;
 
     constructor(width, height) {
@@ -14,6 +16,7 @@ export class Environment {
         this.cellCount = this.columns * this.rows;
 
         this.#waste = new Float64Array(this.cellCount);
+        this.#wasteBuffer = new Float64Array(this.cellCount);
     }
 
     indexAt(x, y) {
@@ -55,5 +58,20 @@ export class Environment {
 
         this.#waste[index] += amount;
         this.#totalWaste += amount;
+    }
+
+    diffuse() {
+        diffuseGrid(
+            this.#waste,
+            this.#wasteBuffer,
+            this.columns,
+            this.rows,
+            CONFIG.environment.wasteDiffusionRate
+        );
+
+        const previous = this.#waste;
+
+        this.#waste = this.#wasteBuffer;
+        this.#wasteBuffer = previous;
     }
 }

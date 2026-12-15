@@ -314,6 +314,11 @@ export class World {
 
         this.updateNecromass();
 
+        if (this.tick % CONFIG.environment.diffusionInterval === 0) {
+            this.cultureMedium.diffuse();
+            this.environment.diffuse();
+        }
+
         if (this.tick % CONFIG.world.ticksPerSecond === 0) {
             for (let i = 0; i < CONFIG.food.spawnRate; i++) {
                 this.spawnFood();

@@ -15,7 +15,10 @@ export const CONFIG = {
     },
 
     environment: {
-        cellSize: 20
+        cellSize: 20,
+        diffusionInterval: 10,
+        nutrientDiffusionRate: 0.12,
+        wasteDiffusionRate: 0.06
     },
 
     food: {

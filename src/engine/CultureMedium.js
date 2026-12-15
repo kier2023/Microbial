@@ -1,8 +1,10 @@
 import { CONFIG } from "../config.js";
+import { diffuseGrid } from "./Diffusion.js";
 
 export class CultureMedium {
     #environment;
     #nutrients;
+    #nutrientBuffer;
     #totalNutrients;
 
     constructor(environment) {
@@ -10,7 +12,7 @@ export class CultureMedium {
         this.#totalNutrients = CONFIG.culture.initialNutrients;
 
         this.#nutrients = new Float64Array(environment.cellCount);
-
+        this.#nutrientBuffer = new Float64Array(environment.cellCount);
         this.#nutrients.fill(this.#totalNutrients / environment.cellCount);
     }
 
@@ -52,6 +54,21 @@ export class CultureMedium {
 
         this.#nutrients[index] += amount;
         this.#totalNutrients += amount;
+    }
+
+    diffuse() {
+        diffuseGrid(
+            this.#nutrients,
+            this.#nutrientBuffer,
+            this.#environment.columns,
+            this.#environment.rows,
+            CONFIG.environment.nutrientDiffusionRate
+        );
+
+        const previous = this.#nutrients;
+
+        this.#nutrients = this.#nutrientBuffer;
+        this.#nutrientBuffer = previous;
     }
 
     findAvailablePosition(amount) {
