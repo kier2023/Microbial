@@ -7,6 +7,7 @@ import { footerMarkup } from "./components/Footer.js";
 import { restartDialogMarkup } from "./components/RestartDialog.js";
 import { lineagesMarkup } from "./components/Lineages.js";
 import { chronicleMarkup } from "./components/Chronicle.js";
+import { environmentControlsMarkup } from "./components/EnvironmentControls.js";
 
 export function mountApp() {
     const app = document.getElementById("app");
@@ -20,6 +21,7 @@ export function mountApp() {
 
                 <aside class="sidebar">
                     ${worldOverviewMarkup}
+                    ${environmentControlsMarkup}
                     ${simulationControlsMarkup}
                 </aside>
             </main>

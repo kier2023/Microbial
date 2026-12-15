@@ -191,9 +191,25 @@ export function drawSelection(ctx, organism) {
     ctx.restore();
 }
 
-export function drawWorld(ctx, world, selectedOrganism = null) {
+export function drawWorld(ctx, world, selectedOrganism = null, environmentalLayer = null) {
     ctx.fillStyle = "#08120e";
     ctx.fillRect(0, 0, world.width, world.height);
+
+    if (environmentalLayer) {
+        ctx.save();
+
+        ctx.imageSmoothingEnabled = false;
+
+        ctx.drawImage(
+            environmentalLayer,
+            0,
+            0,
+            world.width,
+            world.height
+        );
+
+        ctx.restore();
+    }
 
     for (const food of world.food) {
         drawFood(ctx, food);
