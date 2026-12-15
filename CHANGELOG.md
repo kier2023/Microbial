@@ -30,7 +30,7 @@ Changes that alter evolutionary behaviour will be explicitly identified where ap
 
 No changes currently scheduled beyond the initial release.
 
-## [1.0.0] — Initial public release
+## [1.0.0] — 2026-12-15
 
 **Release designation:** Genesis
 

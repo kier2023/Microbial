@@ -44,6 +44,18 @@ As generations pass, successful genetic characteristics may become more prevalen
 
 **Microbial is not a game about controlling life. It is an experiment in observing it.**
 
+<br>
+<br>
+
+<p align="center">
+  <a href="https://kier2023.github.io/Microbial/">
+    <img src="https://img.shields.io/badge/LAUNCH_MICROBIAL-Explore_the_ecosystem-395b4d?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Launch Microbial">
+  </a>
+</p>
+
+<br>
+<br>
+
 <div align="center">
   <img src="./assets/branding/divider.svg" alt="" width="100%">
 </div>
@@ -268,6 +280,14 @@ Evolution is an emergent consequence of reproduction, inheritance, mutation and 
 - A local static HTTP server when running from source.
 
 Microbial requires no package manager, build process, backend service, database or third-party JavaScript library.
+
+### Launch online
+
+[Launch Microbial](https://kier2023.github.io/Microbial/)
+
+No installation, registration or configuration is required.
+Open the application in a modern browser and begin observing
+your own autonomous ecosystem.
 
 ### Run locally
 
