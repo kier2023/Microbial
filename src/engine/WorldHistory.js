@@ -13,30 +13,42 @@ export class WorldHistory {
     }
 
     record(world) {
-        const living = world.organisms.filter(
-            organism => organism.alive
-        );
+        const living = world.organisms;
+        const population = living.length;
 
         const averageTraits = {};
+        const lineages = new Set();
 
         for (const trait of BIOLOGICAL_TRAITS) {
-            averageTraits[trait] = living.length ? living.reduce((sum, organism) => sum + organism.genome.get(trait), 0) / living.length : null;
+            averageTraits[trait] = 0;
+        }
+
+        for (const organism of living) {
+            lineages.add(organism.lineageId);
+
+            for (const trait of BIOLOGICAL_TRAITS) {
+                averageTraits[trait] += organism.genome.get(trait);
+            }
+        }
+
+        for (const trait of BIOLOGICAL_TRAITS) {
+            averageTraits[trait] = population
+                ? averageTraits[trait] / population
+                : null;
         }
 
         const snapshot = Object.freeze({
             tick: world.tick,
             day: world.day,
-            population: living.length,
+            population,
             food: world.food.length,
             births: world.totalBirths,
             deaths: world.totalDeaths,
             mutations: world.totalMutations,
             highestGeneration: world.highestGeneration,
-            lineages: new Set(
-                living.map(organism => organism.lineageId)
-            ).size,
+            lineages: lineages.size,
             averageTraits: Object.freeze(averageTraits),
-            extinct: living.length === 0
+            extinct: population === 0
         });
 
         this.snapshots.push(snapshot);

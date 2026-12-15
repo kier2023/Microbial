@@ -155,7 +155,7 @@ export class World {
     }
 
     get population() {
-        return this.organisms.filter(organism => organism.alive).length;
+        return this.organisms.length;
     }
 
     get extinct() {
