@@ -22,6 +22,7 @@ export class EcosystemView {
         this.environmentLegends = document.getElementById("environment-legends");
         this.nutrientLegend = document.getElementById("nutrient-legend");
         this.wasteLegend = document.getElementById("waste-legend");
+        this.toxinLegend = document.getElementById("toxin-legend");
 
         this.environmentMode = this.environmentModeControl.value;
 
@@ -85,6 +86,7 @@ export class EcosystemView {
         this.environmentLegends.hidden = mode === "ecosystem";
         this.nutrientLegend.hidden = mode !== "nutrients" && mode !== "combined";
         this.wasteLegend.hidden = mode !== "waste" && mode !== "combined";
+        this.toxinLegend.hidden = mode !== "toxins" && mode !== "combined";
     }
 
     renderWorld() {

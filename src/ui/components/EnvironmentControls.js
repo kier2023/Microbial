@@ -6,6 +6,7 @@ export const environmentControlsMarkup = `
             <option value="ecosystem">Ecosystem</option>
             <option value="nutrients">Nutrient distribution</option>
             <option value="waste">Waste distribution</option>
+            <option value="toxins">Toxicity distribution</option>
             <option value="combined">Combined environment</option>
         </select>
     </div>
@@ -34,6 +35,18 @@ export const environmentLegendMarkup = `
                 <span>0</span>
                 <span>${HEATMAP_SCALES.waste / 2}</span>
                 <span>${HEATMAP_SCALES.waste}+</span>
+            </div>
+        </div>
+
+        <div id="toxin-legend" class="environment-legend" hidden>
+            <span>Toxicity concentration</span>
+
+            <div class="legend-gradient toxin-gradient"></div>
+
+            <div class="legend-scale">
+                <span>0</span>
+                <span>${HEATMAP_SCALES.toxins.threshold} threshold</span>
+                <span>${HEATMAP_SCALES.toxins.maximum}+</span>
             </div>
         </div>
 

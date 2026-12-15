@@ -72,6 +72,15 @@
     );
 }
 
+.toxin-gradient {
+    background: linear-gradient(
+        to right,
+        #08120e,
+        #372945 50%,
+        #c56feb
+    );
+}
+
 .legend-scale {
     display: flex;
     justify-content: space-between;

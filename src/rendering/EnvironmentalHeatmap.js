@@ -1,10 +1,16 @@
+import { CONFIG } from "../config.js";
+
 export const HEATMAP_SCALES = Object.freeze({
     nutrients: Object.freeze({
         minimum: 1.5,
         baseline: 2.5,
         maximum: 3.5
     }),
-    waste: 0.5
+    waste: 0.5,
+    toxins: Object.freeze({
+        threshold: CONFIG.toxicology.exposureThreshold,
+        maximum: CONFIG.toxicology.exposureThreshold * 10
+    })
 });
 
 export class EnvironmentalHeatmap {
@@ -44,6 +50,9 @@ export class EnvironmentalHeatmap {
 
         const showNutrients = mode === "nutrients" || mode === "combined";
         const showWaste = mode === "waste" || mode === "combined";
+        const showToxins = mode === "toxins" || mode === "combined";
+
+        const toxinScale = HEATMAP_SCALES.toxins;
 
         for (let row = 0; row < environment.rows; row++) {
             for (let column = 0; column < environment.columns; column++) {
@@ -60,11 +69,21 @@ export class EnvironmentalHeatmap {
 
                 const waste = showWaste ? Math.min(1, environment.getWasteAt(x, y) / HEATMAP_SCALES.waste) : 0;
 
+                const concentration = showToxins ? environment.getToxinsAt(x, y) : 0;
+
+                const toxinIntensity = concentration <= toxinScale.threshold ? concentration / toxinScale.threshold * 0.25 : 0.25 + Math.min(
+                    1, (concentration - toxinScale.threshold) / (toxinScale.maximum - toxinScale.threshold)
+                ) * 0.75;
+
                 const index = (row * environment.columns + column) * 4;
 
-                pixels[index] = 8 + depletion * 63 + enrichment * 93 + waste * 135;
-                pixels[index + 1] = 18 + depletion * 100 + enrichment * 164 + waste * 50;
-                pixels[index + 2] = 14 + depletion * 176 + enrichment * 125 + waste * 9;
+                const red = 8 + depletion * 63 + enrichment * 93 + waste * 135;
+                const green = 18 + depletion * 100 + enrichment * 164 + waste * 50;
+                const blue = 14 + depletion * 176 + enrichment * 125 + waste * 9;
+
+                pixels[index] = red + (197 - red) * toxinIntensity;
+                pixels[index + 1] = green + (111 - green) * toxinIntensity;
+                pixels[index + 2] = blue + (235 - blue) * toxinIntensity;
                 pixels[index + 3] = 255;
             }
         }
