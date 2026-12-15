@@ -143,11 +143,27 @@ export class Organism {
             return;
         }
 
+        const x = this.x;
+        const y = this.y;
+        const size = this.size;
+
         for (let i = 0; i < world.food.length; i++) {
             const food = world.food[i];
-            const distance = Math.hypot(food.x - this.x, food.y - this.y);
+            const reach = size + food.radius;
 
-            if (distance <= this.size + food.radius) {
+            const dx = food.x - x;
+
+            if (Math.abs(dx) > reach) {
+                continue;
+            }
+
+            const dy = food.y - y;
+
+            if (Math.abs(dy) > reach) {
+                continue;
+            }
+
+            if (Math.hypot(dx, dy) <= reach) {
                 this.eat(food.energy);
                 world.food.splice(i, 1);
                 return;
