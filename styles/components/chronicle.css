@@ -1,0 +1,308 @@
+/* Chronicle workspace */
+
+.chronicle-archive {
+    min-width: 0;
+    padding: 24px;
+}
+
+.chronicle-archive-header h3 {
+    margin: 0 0 8px;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.chronicle-archive-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Historical archive controls */
+
+.chronicle-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.chronicle-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chronicle-filters button {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface-elevated);
+    color: var(--muted);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.chronicle-filters button:hover {
+    border-color: #527561;
+    color: var(--text);
+}
+
+.chronicle-filters button[aria-pressed="true"] {
+    background: #20382b;
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.chronicle-sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chronicle-sort label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.chronicle-sort select {
+    min-width: 150px;
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface-elevated);
+    color: var(--text);
+    color-scheme: dark;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#chronicle-result-count {
+    margin: 16px 0;
+    color: var(--accent);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Scrollable historical timeline */
+
+#chronicle-timeline {
+    max-height: 720px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: #385747 var(--surface);
+    scrollbar-gutter: stable;
+    padding: 4px 12px 4px 4px;
+}
+
+/* Individual historical events */
+
+.chronicle-event {
+    --event-colour: var(--accent);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+    padding-bottom: 16px;
+}
+
+.chronicle-event:last-child {
+    padding-bottom: 0;
+}
+
+.chronicle-event:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 25px;
+    bottom: -25px;
+    left: 11px;
+    width: 2px;
+    background: var(--border);
+}
+
+/* Event classifications */
+
+.chronicle-event[data-event-type="first-death"],
+.chronicle-event[data-event-type="lineage-extinction"],
+.chronicle-event[data-event-type="complete-extinction"] {
+    --event-colour: #cb8076;
+}
+
+.chronicle-event[data-event-type="lineage-milestone"],
+.chronicle-event[data-event-type="population-record"] {
+    --event-colour: #c5af76;
+}
+
+/* Chronological markers */
+
+.chronicle-event-marker {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    display: block;
+    width: 14px;
+    height: 14px;
+    margin: 18px auto 0;
+    border: 2px solid var(--event-colour);
+    border-radius: 50%;
+    background: var(--surface);
+}
+
+.chronicle-event[data-event-type="genesis"]
+.chronicle-event-marker,
+.chronicle-event[data-event-type="complete-extinction"]
+.chronicle-event-marker {
+    background: var(--event-colour);
+}
+
+/* Event content */
+
+.chronicle-event-content {
+    min-width: 0;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--event-colour);
+    border-radius: 6px;
+    background: var(--surface-elevated);
+}
+
+.chronicle-event-metadata {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.chronicle-event-day {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+}
+
+.chronicle-event-category {
+    color: var(--event-colour);
+    font-size: 10px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.chronicle-event-title {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.chronicle-event-description {
+    margin: 0 0 14px;
+    color: #a4b6ab;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.chronicle-event-tick {
+    color: var(--muted);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Terminal historical event */
+
+.chronicle-event[data-event-type="complete-extinction"]
+.chronicle-event-content {
+    background: #241b19;
+    border-color: #80554d;
+}
+
+.chronicle-event[data-event-type="complete-extinction"]
+.chronicle-event-title {
+    color: #dfa097;
+}
+
+/* Empty archive states */
+
+.chronicle-empty {
+    margin: 0;
+    padding: 32px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    background: var(--surface-elevated);
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Keyboard accessibility */
+
+.chronicle-workspace button:focus-visible,
+.chronicle-workspace select:focus-visible,
+#chronicle-timeline:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    .chronicle-archive {
+        padding: 16px;
+    }
+
+    .chronicle-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .chronicle-filters button {
+        flex: 1;
+    }
+
+    .chronicle-sort select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    #chronicle-timeline {
+        max-height: 560px;
+        padding-right: 8px;
+    }
+
+    .chronicle-event {
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .chronicle-event:not(:last-child)::before {
+        left: 8px;
+    }
+
+    .chronicle-event-content {
+        padding: 14px;
+    }
+
+    .chronicle-event-title {
+        font-size: 15px;
+    }
+
+    .chronicle-event-description {
+        font-size: 12px;
+    }
+}

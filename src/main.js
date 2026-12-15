@@ -6,6 +6,7 @@ import { ConfirmationDialog } from "./ui/ConfirmationDialog.js";
 import { EcosystemView } from "./ui/EcosystemView.js";
 import { Analytics } from "./ui/Analytics.js";
 import { LineageExplorer } from "./ui/LineageExplorer.js";
+import { Chronicle } from "./ui/Chronicle.js";
 
 mountApp();
 
@@ -19,6 +20,7 @@ const overview = new WorldOverview();
 const ecosystem = new EcosystemView(simulation);
 const analytics = new Analytics();
 const lineages = new LineageExplorer(ecosystem.ancestry);
+const chronicle = new Chronicle();
 
 const controls = new SimulationControls(simulation, {
     onChange: refresh,
@@ -43,6 +45,7 @@ function refresh() {
     controls.update();
     analytics.update(simulation.world.history);
     lineages.update(simulation.world);
+    chronicle.update(simulation.world.chronicle);
 }
 
 function refreshAfterAdvance() {

@@ -6,6 +6,7 @@ import { simulationControlsMarkup } from "./components/SimulationControls.js";
 import { footerMarkup } from "./components/Footer.js";
 import { restartDialogMarkup } from "./components/RestartDialog.js";
 import { lineagesMarkup } from "./components/Lineages.js";
+import { chronicleMarkup } from "./components/Chronicle.js";
 
 export function mountApp() {
     const app = document.getElementById("app");
@@ -27,9 +28,8 @@ export function mountApp() {
         </div>
 
         ${analyticsMarkup}
-
         ${lineagesMarkup}
-
+        ${chronicleMarkup}
         ${restartDialogMarkup}
     `;
 }

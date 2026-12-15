@@ -3,6 +3,7 @@ import { Organism } from "./Organism.js";
 import { Food } from "./Food.js";
 import { WorldHistory } from "./WorldHistory.js";
 import { Genealogy } from "./Genealogy.js";
+import { WorldChronicle } from "./WorldChronicle.js";
 
 export class World {
     constructor() {
@@ -21,9 +22,23 @@ export class World {
 
         this.history = new WorldHistory();
         this.genealogy = new Genealogy();
+        this.chronicle = new WorldChronicle();
 
         this.initialise();
         this.history.record(this);
+
+        this.chronicle.record({
+            type: "genesis",
+            tick: this.tick,
+            data: {
+                founders: this.totalBirths,
+                food: this.food.length
+            }
+        });
+
+        this.chronicle.initialiseLineages(
+            this.genealogy.getAll()
+        );
     }
 
     initialise() {
@@ -92,7 +107,7 @@ export class World {
             energy: CONFIG.organism.reproductionCost
         });
 
-        this.genealogy.recordBirth(
+        const birthRecord = this.genealogy.recordBirth(
             offspring,
             this.tick,
             mutations
@@ -104,6 +119,8 @@ export class World {
         this.organisms.push(offspring);
         this.totalBirths++;
         this.totalMutations += mutations.length;
+
+        this.chronicle.observeBirth(birthRecord);
 
         return offspring;
     }
@@ -164,9 +181,15 @@ export class World {
             organism.update(this);
 
             if (!organism.alive) {
-                this.genealogy.recordDeath(organism, this.tick);
+                const deathRecord = this.genealogy.recordDeath(
+                    organism,
+                    this.tick
+                );
 
                 this.totalDeaths++;
+
+                this.chronicle.observeDeath(deathRecord);
+
                 continue;
             }
 
@@ -183,6 +206,15 @@ export class World {
                 this.spawnFood();
             }
         }
+
+        this.chronicle.observeLineageMilestones(this.tick);
+
+        this.chronicle.observeWorld(
+            this.tick,
+            this.totalBirths,
+            this.totalDeaths,
+            this.totalMutations
+        );
 
         const dayCompleted = this.tick % CONFIG.world.ticksPerDay === 0;
 
