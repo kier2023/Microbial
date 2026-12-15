@@ -118,7 +118,13 @@ export function drawOrganism(ctx, organism, tick = 0, deceased = false) {
 }
 
 export function drawNecromass(ctx, remains) {
+    ctx.save();
+
+    ctx.globalAlpha *= 1 - remains.decompositionProgress;
+
     drawOrganism(ctx, remains, remains.deathTick, true);
+
+    ctx.restore();
 }
 
 export function drawFood(ctx, food) {

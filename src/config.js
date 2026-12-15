@@ -28,6 +28,11 @@ export const CONFIG = {
         fuelFraction: 0.25
     },
 
+    decomposition: {
+        duration: 900,
+        recoveryEfficiency: 0.6
+    },
+
     organism: {
         initialEnergy: 100,
         maximumEnergy: 200,

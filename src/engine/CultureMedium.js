@@ -28,4 +28,13 @@ export class CultureMedium {
 
         return true;
     }
+
+    recover(amount) {
+        if (!Number.isFinite(amount) || amount <= 0) {
+            throw new RangeError("Nutrient recovery must be a positive finite amount.");
+        }
+
+        this.#nutrients += amount;
+    }
+
 }

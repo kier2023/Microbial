@@ -30,6 +30,10 @@ export class World {
         this.wasteSubstrate = 0;
         this.totalMetabolicWaste = 0;
 
+        this.totalRecycledSubstrate = 0;
+        this.totalDecompositionWaste = 0;
+        this.totalDecomposed = 0;
+
         this.history = new WorldHistory();
         this.genealogy = new Genealogy();
         this.chronicle = new WorldChronicle();
@@ -173,6 +177,45 @@ export class World {
         return food;
     }
 
+    updateNecromass() {
+        if (this.necromass.length === 0) {
+            return;
+        }
+
+        let completed = 0;
+
+        for (const remains of this.necromass) {
+            const released = remains.decompose(this.tick);
+
+            if (released > 0) {
+                const recovered = released * CONFIG.decomposition.recoveryEfficiency;
+
+                const waste = released - recovered;
+
+                if (recovered > 0) {
+                    this.cultureMedium.recover(recovered);
+                }
+
+                this.wasteSubstrate += waste;
+
+                this.totalRecycledSubstrate += recovered;
+                this.totalDecompositionWaste += waste;
+            }
+
+            if (remains.decomposed) {
+                completed++;
+            }
+        }
+
+        if (completed > 0) {
+            this.necromass = this.necromass.filter(
+                remains => !remains.decomposed
+            );
+
+            this.totalDecomposed += completed;
+        }
+    }
+
     get necromassSubstrate() {
         return this.necromass.reduce(
             (sum, remains) => sum + remains.mass,
@@ -245,6 +288,8 @@ export class World {
                 organism => organism.alive
             );
         }
+
+        this.updateNecromass();
 
         if (this.tick % CONFIG.world.ticksPerSecond === 0) {
             for (let i = 0; i < CONFIG.food.spawnRate; i++) {
