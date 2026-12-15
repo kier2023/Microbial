@@ -1,6 +1,7 @@
 export class Genealogy {
     #records = new Map();
     #children = new Map();
+    #lineageStats = new Map();
 
     get size() {
         return this.#records.size;
@@ -78,77 +79,89 @@ export class Genealogy {
     }
 
     getAllLineageStats() {
-        const lineages = new Map();
+        return Array.from(
+            this.#lineageStats.values(),
+            entry => entry.summary
+        );
+    }
 
-        for (const record of this.#records.values()) {
-            if (!lineages.has(record.lineageId)) {
-                lineages.set(record.lineageId, {
+    getLineageStats(lineageId) {
+        return this.#lineageStats.get(lineageId)?.summary ?? null;
+    }
+
+    #updateLineageBirth(record) {
+        if (record.parentId === null) {
+            this.#lineageStats.set(record.lineageId, {
+                lastDeathTick: null,
+
+                summary: Object.freeze({
                     lineageId: record.lineageId,
-                    founderAlive: false,
-                    totalBorn: 0,
+                    founderAlive: true,
+                    totalBorn: 1,
                     totalDescendants: 0,
-                    living: 0,
+                    living: 1,
                     deceased: 0,
                     livingDescendants: 0,
                     directOffspring: 0,
                     highestGeneration: 1,
-                    totalMutations: 0,
+                    totalMutations: record.mutations.length,
                     extinct: false,
                     extinctionTick: null
-                });
-            }
+                })
+            });
 
-            const stats = lineages.get(record.lineageId);
-
-            stats.totalBorn++;
-            stats.totalMutations += record.mutations.length;
-
-            stats.highestGeneration = Math.max(
-                stats.highestGeneration,
-                record.generation
-            );
-
-            if (record.parentId === null) {
-                stats.founderAlive = record.alive;
-            } else {
-                stats.totalDescendants++;
-
-                if (record.parentId === record.lineageId) {
-                    stats.directOffspring++;
-                }
-
-                if (record.alive) {
-                    stats.livingDescendants++;
-                }
-            }
-
-            if (record.alive) {
-                stats.living++;
-            } else {
-                stats.deceased++;
-
-                stats.extinctionTick = Math.max(
-                    stats.extinctionTick ?? 0,
-                    record.deathTick
-                );
-            }
+            return;
         }
 
-        return Array.from(lineages.values(), stats => {
-            stats.extinct = stats.living === 0;
+        const entry = this.#lineageStats.get(record.lineageId);
+        const previous = entry.summary;
 
-            if (!stats.extinct) {
-                stats.extinctionTick = null;
-            }
-
-            return Object.freeze(stats);
+        entry.summary = Object.freeze({
+            ...previous,
+            totalBorn: previous.totalBorn + 1,
+            totalDescendants: previous.totalDescendants + 1,
+            living: previous.living + 1,
+            livingDescendants: previous.livingDescendants + 1,
+            directOffspring: previous.directOffspring
+                + Number(record.parentId === record.lineageId),
+            highestGeneration: Math.max(
+                previous.highestGeneration,
+                record.generation
+            ),
+            totalMutations: previous.totalMutations
+                + record.mutations.length,
+            extinct: false,
+            extinctionTick: null
         });
     }
 
-    getLineageStats(lineageId) {
-        return this.getAllLineageStats().find(
-            stats => stats.lineageId === lineageId
-        ) ?? null;
+    #updateLineageDeath(record) {
+        const entry = this.#lineageStats.get(record.lineageId);
+        const previous = entry.summary;
+
+        const living = previous.living - 1;
+        const extinct = living === 0;
+        const isFounder = record.parentId === null;
+
+        entry.lastDeathTick = Math.max(
+            entry.lastDeathTick ?? 0,
+            record.deathTick
+        );
+
+        entry.summary = Object.freeze({
+            ...previous,
+            founderAlive: isFounder
+                ? false
+                : previous.founderAlive,
+            living,
+            deceased: previous.deceased + 1,
+            livingDescendants: previous.livingDescendants
+                - Number(!isFounder),
+            extinct,
+            extinctionTick: extinct
+                ? entry.lastDeathTick
+                : null
+        });
     }
 
     recordBirth(organism, tick, mutations = []) {
@@ -226,6 +239,8 @@ export class Genealogy {
             this.#children.get(record.parentId).push(record.id);
         }
 
+        this.#updateLineageBirth(record);
+
         return record;
     }
 
@@ -257,6 +272,8 @@ export class Genealogy {
         });
 
         this.#records.set(record.id, record);
+
+        this.#updateLineageDeath(record);
 
         return record;
     }
