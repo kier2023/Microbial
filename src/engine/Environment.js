@@ -16,7 +16,7 @@ export class Environment {
         this.#waste = new Float64Array(this.cellCount);
     }
 
-    #indexAt(x, y) {
+    indexAt(x, y) {
         if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x > this.width || y > this.height) {
             throw new RangeError("Invalid environmental coordinates.");
         }
@@ -39,7 +39,7 @@ export class Environment {
     }
 
     getWasteAt(x, y) {
-        return this.#waste[this.#indexAt(x, y)];
+        return this.#waste[this.indexAt(x, y)];
     }
 
     depositWaste(x, y, amount) {
@@ -51,7 +51,7 @@ export class Environment {
             return;
         }
 
-        const index = this.#indexAt(x, y);
+        const index = this.indexAt(x, y);
 
         this.#waste[index] += amount;
         this.#totalWaste += amount;

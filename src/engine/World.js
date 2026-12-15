@@ -21,8 +21,8 @@ export class World {
         this.organisms = [];
         this.food = [];
         this.necromass = [];
-        this.cultureMedium = new CultureMedium();
         this.environment = new Environment(this.width, this.height);
+        this.cultureMedium = new CultureMedium(this.environment);
 
         this.totalBirths = 0;
         this.totalDeaths = 0;
@@ -82,8 +82,19 @@ export class World {
             y: position.y
         });
 
-        if (!this.cultureMedium.release(organism.biomass + organism.fuelSubstrate)) {
-            throw new Error("Insufficient substrate for founding population.");
+        const requiredSubstrate = organism.biomass + organism.fuelSubstrate;
+
+        if (!this.cultureMedium.release(organism.x, organism.y, requiredSubstrate)) {
+            const availablePosition = this.cultureMedium.findAvailablePosition(
+                requiredSubstrate
+            );
+
+            if (!availablePosition || !this.cultureMedium.release(availablePosition.x, availablePosition.y, requiredSubstrate)) {
+                throw new Error("Insufficient substrate for founding population.");
+            }
+
+            organism.x = availablePosition.x;
+            organism.y = availablePosition.y;
         }
 
         this.genealogy.recordBirth(organism, this.tick);
@@ -166,11 +177,18 @@ export class World {
             return null;
         }
 
-        if (!this.cultureMedium.release(CONFIG.food.substrateMass)) {
+        const mass = CONFIG.food.substrateMass;
+
+        const position = this.cultureMedium.findAvailablePosition(mass);
+
+        if (!position) {
             return null;
         }
 
-        const position = this.randomPosition();
+        if (!this.cultureMedium.release(position.x, position.y, mass)) {
+            return null;
+        }
+
         const food = new Food(position.x, position.y);
 
         this.food.push(food);
@@ -194,7 +212,7 @@ export class World {
                 const waste = released - recovered;
 
                 if (recovered > 0) {
-                    this.cultureMedium.recover(recovered);
+                    this.cultureMedium.recover(remains.x, remains.y, recovered);
                 }
 
                 this.environment.depositWaste(remains.x, remains.y, waste);
