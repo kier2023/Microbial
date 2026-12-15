@@ -30,6 +30,9 @@ export class Organism {
 
         this.offspringCount = 0;
         this.foodConsumed = 0;
+        this.substrateConsumed = 0;
+        this.assimilatedSubstrate = 0;
+        this.substrateExcreted = 0;
         this.distanceTravelled = 0;
     }
 
@@ -70,7 +73,11 @@ export class Organism {
     }
 
     get canReproduce() {
-        return this.alive && this.mature && this.energy >= CONFIG.organism.reproductionEnergy;
+        const minimumBiomass = Organism.biomassForSize(
+            CONFIG.genetics.traits.size.min
+        );
+
+        return this.alive && this.mature && this.energy >= CONFIG.organism.reproductionEnergy && this.assimilatedSubstrate >= minimumBiomass;
     }
 
     get reproductionProbability() {
@@ -165,7 +172,10 @@ export class Organism {
 
             if (Math.hypot(dx, dy) <= reach) {
                 this.eat(food.energy);
+                this.assimilate(food.mass, world);
+
                 world.food.splice(i, 1);
+
                 return;
             }
         }
@@ -209,6 +219,18 @@ export class Organism {
         }
     }
 
+    assimilate(mass, world) {
+        const assimilated = mass * CONFIG.metabolism.assimilationEfficiency;
+        const excreted = mass - assimilated;
+
+        this.substrateConsumed += mass;
+        this.assimilatedSubstrate += assimilated;
+        this.substrateExcreted += excreted;
+
+        world.totalConsumedSubstrate += mass;
+        world.wasteSubstrate += excreted;
+    }
+
     eat(amount) {
         if (!this.alive) {
             return;
@@ -225,5 +247,13 @@ export class Organism {
 
         this.alive = false;
         this.deathCause = cause;
+    }
+
+    static biomassForSize(size) {
+        return CONFIG.metabolism.referenceBiomass * (size / 5.5);
+    }
+
+    get biomass() {
+        return Organism.biomassForSize(this.size);
     }
 }

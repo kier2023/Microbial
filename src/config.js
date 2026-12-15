@@ -10,11 +10,21 @@ export const CONFIG = {
         initialCount: 50
     },
 
+    culture: {
+        initialNutrients: 10000
+    },
+
     food: {
         initialCount: 250,
         maximumCount: 500,
         spawnRate: 5,
-        energyValue: 25
+        energyValue: 25,
+        substrateMass: 1
+    },
+
+    metabolism: {
+        assimilationEfficiency: 0.75,
+        referenceBiomass: 1
     },
 
     organism: {

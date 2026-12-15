@@ -4,6 +4,7 @@ import { Food } from "./Food.js";
 import { WorldHistory } from "./WorldHistory.js";
 import { Genealogy } from "./Genealogy.js";
 import { WorldChronicle } from "./WorldChronicle.js";
+import { CultureMedium } from "./CultureMedium.js";
 
 export class World {
     #highestGeneration = 0;
@@ -17,10 +18,15 @@ export class World {
 
         this.organisms = [];
         this.food = [];
+        this.cultureMedium = new CultureMedium();
 
         this.totalBirths = 0;
         this.totalDeaths = 0;
         this.totalMutations = 0;
+
+        this.totalConsumedSubstrate = 0;
+        this.wasteSubstrate = 0;
+        this.necromassSubstrate = 0;
 
         this.history = new WorldHistory();
         this.genealogy = new Genealogy();
@@ -69,6 +75,10 @@ export class World {
             y: position.y
         });
 
+        if (!this.cultureMedium.release(organism.biomass)) {
+            throw new Error("Insufficient substrate for founding population.");
+        }
+
         this.genealogy.recordBirth(organism, this.tick);
 
         this.organisms.push(organism);
@@ -88,6 +98,12 @@ export class World {
         }
 
         const { genome, mutations } = parent.genome.reproduce();
+
+        const offspringBiomass = Organism.biomassForSize(genome.get("size"));
+
+        if (parent.assimilatedSubstrate < offspringBiomass) {
+            return null;
+        }
 
         const angle = Math.random() * Math.PI * 2;
         const size = genome.get("size");
@@ -121,6 +137,7 @@ export class World {
         );
 
         parent.consumeEnergy(CONFIG.organism.reproductionCost);
+        parent.assimilatedSubstrate -= offspringBiomass;
         parent.offspringCount++;
 
         this.organisms.push(offspring);
@@ -139,6 +156,10 @@ export class World {
 
     spawnFood() {
         if (this.food.length >= CONFIG.food.maximumCount) {
+            return null;
+        }
+
+        if (!this.cultureMedium.release(CONFIG.food.substrateMass)) {
             return null;
         }
 
@@ -190,6 +211,9 @@ export class World {
             organism.update(this);
 
             if (!organism.alive) {
+                this.necromassSubstrate += organism.biomass + organism.assimilatedSubstrate;
+                organism.assimilatedSubstrate = 0;
+
                 const deathRecord = this.genealogy.recordDeath(
                     organism,
                     this.tick
@@ -202,10 +226,7 @@ export class World {
                 continue;
             }
 
-            if (
-                organism.canReproduce
-                && Math.random() < organism.reproductionProbability
-            ) {
+            if (organism.canReproduce && Math.random() < organism.reproductionProbability) {
                 this.spawnOffspring(organism);
             }
         }
