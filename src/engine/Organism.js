@@ -60,6 +60,10 @@ export class Organism {
         return this.genome.get("lifespan");
     }
 
+    get toxicity() {
+        return this.genome.get("toxicity");
+    }
+
     get colour() {
         return this.genome.colour;
     }

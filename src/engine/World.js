@@ -33,6 +33,7 @@ export class World {
 
         this.totalRecycledSubstrate = 0;
         this.totalDecompositionWaste = 0;
+        this.totalToxinsProduced = 0;
         this.totalDecomposed = 0;
 
         this.history = new WorldHistory();
@@ -210,15 +211,28 @@ export class World {
                 const recovered = released * CONFIG.decomposition.recoveryEfficiency;
 
                 const waste = released - recovered;
+                const toxins = waste * remains.toxicity;
+                const ordinaryWaste = waste - toxins;
 
                 if (recovered > 0) {
                     this.cultureMedium.recover(remains.x, remains.y, recovered);
                 }
 
-                this.environment.depositWaste(remains.x, remains.y, waste);
+                this.environment.depositWaste(
+                    remains.x,
+                    remains.y,
+                    ordinaryWaste
+                );
+
+                this.environment.depositToxins(
+                    remains.x,
+                    remains.y,
+                    toxins
+                );
 
                 this.totalRecycledSubstrate += recovered;
                 this.totalDecompositionWaste += waste;
+                this.totalToxinsProduced += toxins;
             }
 
             if (remains.decomposed) {
@@ -237,6 +251,10 @@ export class World {
 
     get wasteSubstrate() {
         return this.environment.totalWaste;
+    }
+
+    get toxinSubstrate() {
+        return this.environment.totalToxins;
     }
 
     get necromassSubstrate() {

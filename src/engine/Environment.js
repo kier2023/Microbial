@@ -6,6 +6,9 @@ export class Environment {
     #wasteBuffer;
     #totalWaste = 0;
 
+    #toxins;
+    #totalToxins = 0;
+
     constructor(width, height) {
         this.width = width;
         this.height = height;
@@ -17,6 +20,8 @@ export class Environment {
 
         this.#waste = new Float64Array(this.cellCount);
         this.#wasteBuffer = new Float64Array(this.cellCount);
+
+        this.#toxins = new Float64Array(this.cellCount);
     }
 
     indexAt(x, y) {
@@ -58,6 +63,29 @@ export class Environment {
 
         this.#waste[index] += amount;
         this.#totalWaste += amount;
+    }
+
+    get totalToxins() {
+        return this.#totalToxins;
+    }
+
+    getToxinsAt(x, y) {
+        return this.#toxins[this.indexAt(x, y)];
+    }
+
+    depositToxins(x, y, amount) {
+        if (!Number.isFinite(amount) || amount < 0) {
+            throw new RangeError("Invalid toxic substrate amount.");
+        }
+
+        if (amount === 0) {
+            return;
+        }
+
+        const index = this.indexAt(x, y);
+
+        this.#toxins[index] += amount;
+        this.#totalToxins += amount;
     }
 
     diffuse() {

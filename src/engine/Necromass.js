@@ -28,6 +28,10 @@ export class Necromass {
         return this.genome.colour;
     }
 
+    get toxicity() {
+        return this.genome.get("toxicity");
+    }
+
     get decomposed() {
         return this.decompositionProgress >= 1;
     }
