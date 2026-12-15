@@ -171,8 +171,10 @@ export class Organism {
             }
 
             if (Math.hypot(dx, dy) <= reach) {
+                const previousEnergy = this.energy;
+
                 this.eat(food.energy);
-                this.assimilate(food.mass, world);
+                this.assimilate(food.mass, this.energy - previousEnergy, world);
 
                 world.food.splice(i, 1);
 
@@ -199,12 +201,9 @@ export class Organism {
         const sizeCost = this.size / 5.5;
         const movementCost = this.speed ** 2 * 0.015;
         const perceptionCost = this.perception * 0.0003;
+        const energyCost = this.metabolism * sizeCost + movementCost + perceptionCost;
 
-        const energyCost = this.metabolism * sizeCost
-            + movementCost
-            + perceptionCost;
-
-        this.consumeEnergy(energyCost);
+        this.metabolise(energyCost, world);
     }
 
     consumeEnergy(amount) {
@@ -219,12 +218,16 @@ export class Organism {
         }
     }
 
-    assimilate(mass, world) {
+    assimilate(mass, energyGained, world) {
         const assimilated = mass * CONFIG.metabolism.assimilationEfficiency;
-        const excreted = mass - assimilated;
+        const fuel = mass * CONFIG.metabolism.fuelFraction;
+        const retainedFuel = Organism.fuelSubstrateForEnergy(energyGained);
+
+        const retained = assimilated - fuel;
+        const excreted = mass - retained - retainedFuel;
 
         this.substrateConsumed += mass;
-        this.assimilatedSubstrate += assimilated;
+        this.assimilatedSubstrate += retained;
         this.substrateExcreted += excreted;
 
         world.totalConsumedSubstrate += mass;
@@ -255,5 +258,24 @@ export class Organism {
 
     get biomass() {
         return Organism.biomassForSize(this.size);
+    }
+
+    static fuelSubstrateForEnergy(energy) {
+        return energy / CONFIG.food.energyValue * CONFIG.food.substrateMass * CONFIG.metabolism.fuelFraction;
+    }
+
+    get fuelSubstrate() {
+        return Organism.fuelSubstrateForEnergy(this.energy);
+    }
+
+    metabolise(amount, world) {
+        const previousFuel = this.fuelSubstrate;
+
+        this.consumeEnergy(amount);
+
+        const waste = previousFuel - this.fuelSubstrate;
+
+        world.wasteSubstrate += waste;
+        world.totalMetabolicWaste += waste;
     }
 }

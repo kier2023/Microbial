@@ -24,7 +24,8 @@ export const CONFIG = {
 
     metabolism: {
         assimilationEfficiency: 0.75,
-        referenceBiomass: 1
+        referenceBiomass: 1,
+        fuelFraction: 0.25
     },
 
     organism: {

@@ -27,6 +27,7 @@ export class World {
         this.totalConsumedSubstrate = 0;
         this.wasteSubstrate = 0;
         this.necromassSubstrate = 0;
+        this.totalMetabolicWaste = 0;
 
         this.history = new WorldHistory();
         this.genealogy = new Genealogy();
@@ -75,7 +76,7 @@ export class World {
             y: position.y
         });
 
-        if (!this.cultureMedium.release(organism.biomass)) {
+        if (!this.cultureMedium.release(organism.biomass + organism.fuelSubstrate)) {
             throw new Error("Insufficient substrate for founding population.");
         }
 
@@ -211,7 +212,7 @@ export class World {
             organism.update(this);
 
             if (!organism.alive) {
-                this.necromassSubstrate += organism.biomass + organism.assimilatedSubstrate;
+                this.necromassSubstrate += organism.biomass + organism.assimilatedSubstrate + organism.fuelSubstrate;
                 organism.assimilatedSubstrate = 0;
 
                 const deathRecord = this.genealogy.recordDeath(
