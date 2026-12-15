@@ -1,6 +1,6 @@
 export const headerMarkup = `<header class="header">
     <div class="brand">
-        <h1>Afterlife</h1>
+        <h1>Microbial</h1>
         <p>Life finds its own way.</p>
     </div>
 
