@@ -1,8 +1,9 @@
-export function drawOrganism(ctx, organism, tick = 0) {
+export function drawOrganism(ctx, organism, tick = 0, deceased = false) {
     const genome = organism.genome;
 
     const size = organism.size;
     const hue = genome.get("hue");
+    const saturation = deceased ? 15 : 65;
     const eyeCount = genome.get("eyeCount");
     const spikeCount = genome.get("spikeCount");
     const tailLength = genome.get("tailLength") * size;
@@ -12,11 +13,16 @@ export function drawOrganism(ctx, organism, tick = 0) {
 
     ctx.save();
 
+    if (deceased) {
+        ctx.globalAlpha *= 0.75;
+    }
+
     ctx.translate(organism.x, organism.y);
     ctx.rotate(organism.direction);
 
     // Flagellum
-    const wave = Math.sin(tick * 0.2 + organism.id) * size;
+    const organismId = deceased ? organism.organismId : organism.id;
+    const wave = Math.sin(tick * 0.2 + organismId) * size;
 
     ctx.beginPath();
     ctx.moveTo(-radiusX, 0);
@@ -27,13 +33,13 @@ export function drawOrganism(ctx, organism, tick = 0) {
         -wave * 0.5
     );
 
-    ctx.strokeStyle = `hsla(${hue}, 65%, 60%, 0.7)`;
+    ctx.strokeStyle = `hsla(${hue}, ${saturation}%, 60%, 0.7)`;
     ctx.lineWidth = size * 0.18;
     ctx.lineCap = "round";
     ctx.stroke();
 
     // Exterior spikes
-    ctx.fillStyle = `hsla(${hue}, 65%, 60%, 0.7)`;
+    ctx.fillStyle = `hsla(${hue}, ${saturation}%, 60%, 0.7)`;
 
     for (let i = 0; i < spikeCount; i++) {
         const angle = i * Math.PI * 2 / spikeCount;
@@ -59,10 +65,11 @@ export function drawOrganism(ctx, organism, tick = 0) {
     ctx.beginPath();
     ctx.ellipse(0, 0, radiusX, radiusY, 0, 0, Math.PI * 2);
 
-    ctx.fillStyle = `hsla(${hue}, 65%, 45%, 0.45)`;
+    ctx.fillStyle = `hsla(${hue}, ${saturation}%, 45%, 0.45)`;
     ctx.fill();
 
-    ctx.strokeStyle = organism.colour;
+    // Cell Membrane
+    ctx.strokeStyle = deceased ? `hsl(${hue}, 15%, 60%)` : organism.colour;
     ctx.lineWidth = Math.max(0.5, size * 0.1);
     ctx.stroke();
 
@@ -78,7 +85,7 @@ export function drawOrganism(ctx, organism, tick = 0) {
         Math.PI * 2
     );
 
-    ctx.fillStyle = `hsla(${hue}, 75%, 65%, 0.4)`;
+    ctx.fillStyle = `hsla(${hue}, ${deceased ? 15 : 75}%, 65%, 0.4)`;
     ctx.fill();
 
     // Eyes
@@ -91,7 +98,7 @@ export function drawOrganism(ctx, organism, tick = 0) {
 
         ctx.beginPath();
         ctx.arc(eyeX, eyeY, eyeRadius, 0, Math.PI * 2);
-        ctx.fillStyle = "#e4f2e9";
+        ctx.fillStyle = deceased ? "#747c75" : "#e4f2e9";
         ctx.fill();
 
         ctx.beginPath();
@@ -108,6 +115,10 @@ export function drawOrganism(ctx, organism, tick = 0) {
     }
 
     ctx.restore();
+}
+
+export function drawNecromass(ctx, remains) {
+    drawOrganism(ctx, remains, remains.deathTick, true);
 }
 
 export function drawFood(ctx, food) {
@@ -180,6 +191,10 @@ export function drawWorld(ctx, world, selectedOrganism = null) {
 
     for (const food of world.food) {
         drawFood(ctx, food);
+    }
+
+    for (const remains of world.necromass) {
+        drawNecromass(ctx, remains);
     }
 
     for (const organism of world.organisms) {

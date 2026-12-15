@@ -5,6 +5,7 @@ import { WorldHistory } from "./WorldHistory.js";
 import { Genealogy } from "./Genealogy.js";
 import { WorldChronicle } from "./WorldChronicle.js";
 import { CultureMedium } from "./CultureMedium.js";
+import { Necromass } from "./Necromass.js";
 
 export class World {
     #highestGeneration = 0;
@@ -18,6 +19,7 @@ export class World {
 
         this.organisms = [];
         this.food = [];
+        this.necromass = [];
         this.cultureMedium = new CultureMedium();
 
         this.totalBirths = 0;
@@ -26,7 +28,6 @@ export class World {
 
         this.totalConsumedSubstrate = 0;
         this.wasteSubstrate = 0;
-        this.necromassSubstrate = 0;
         this.totalMetabolicWaste = 0;
 
         this.history = new WorldHistory();
@@ -172,6 +173,13 @@ export class World {
         return food;
     }
 
+    get necromassSubstrate() {
+        return this.necromass.reduce(
+            (sum, remains) => sum + remains.mass,
+            0
+        );
+    }
+
     get day() {
         return Math.floor(this.tick / CONFIG.world.ticksPerDay) + 1;
     }
@@ -212,7 +220,7 @@ export class World {
             organism.update(this);
 
             if (!organism.alive) {
-                this.necromassSubstrate += organism.biomass + organism.assimilatedSubstrate + organism.fuelSubstrate;
+                this.necromass.push(new Necromass(organism, this.tick));
                 organism.assimilatedSubstrate = 0;
 
                 const deathRecord = this.genealogy.recordDeath(
