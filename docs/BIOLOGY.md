@@ -551,6 +551,13 @@ Each living organism samples its local toxin concentration after movement and be
 
 Inherited toxicity determines toxin yield, not susceptibility. All organisms currently share the same damage and recovery parameters. Resistance, immunity and detoxification are deferred.
 
+<div align="center">
+  <img src="../assets/screenshots/combined-environment.png" alt="Combined heatmap showing local toxin hotspots around visible remains" width="100%">
+  <p><em>Spatial environmental consequences of decomposition: the combined view blends toxin concentration with ordinary waste and nutrient availability.</em></p>
+</div>
+
+For interpretation of the concentration scales, physiological readings and historical charts, see the [observation guide](./OBSERVATION.md#31-environmental-viewing-modes).
+
 ## 11. Biological lifecycle
 
 ```mermaid

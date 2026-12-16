@@ -328,6 +328,8 @@ CultureMedium owns nutrient reserves in double-buffered Float64Array grids. Envi
 
 Necromass snapshots position, genome and retained material at death, independently of the genealogy archive. World transfers released matter into the culture medium and the two waste layers, then schedules diffusion and chemical degradation. Fully decomposed remains are removed. Living Organism instances sample toxin concentration before feeding, preserving their latest sampled exposure and accumulating or recovering cellular damage.
 
+The [environmental viewing modes](./OBSERVATION.md#31-environmental-viewing-modes) show how the grid layers are exposed to observers, and the [ecology workspace](./OBSERVATION.md#97-environmental-ecology) illustrates the historical snapshot output. These visualisations read engine state rather than modify it.
+
 ## 7. Biological execution lifecycle
 
 A biological tick represents a single advancement of the ecosystem.

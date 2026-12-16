@@ -49,6 +49,7 @@ Pending maintainer acceptance and browser verification.
 - Genetic toxicity in the inspector, ancestry archive and historical genetics.
 - Toxicity mortality series and nine environmental ecology charts.
 - Immutable historical substrate, exposure and physiology snapshots.
+- Updated README gallery and observation documentation featuring actual Adaptation screenshots, with Genesis imagery retained for historical reference.
 
 ### Verification and limitations
 

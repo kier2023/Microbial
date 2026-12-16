@@ -78,22 +78,50 @@ Life finds its own way, or it doesn't.
 
 <div align="center">
 
-  <img src="./assets/screenshots/ecosystem-overview.png" alt="Microbial ecosystem at biological day 100" width="100%">
+  <img src="./assets/screenshots/combined-environment.png" alt="Adaptation combined environmental view showing purple toxin hotspots, blue nutrient depletion and amber waste" width="100%">
 
-  <p><em>One hundred biological days. 342 recorded organisms. 19 generations. An evolutionary history that emerged without intervention.</em></p>
+  <p><em>Adaptation, biological day 4. Thirty-nine living organisms share an environment shaped by resource consumption, decomposition and diffusing toxins.</em></p>
 
 </div>
+
+### An evolving environment
+
+<div align="center">
+  <img src="./assets/screenshots/mature-ecosystem-overview.png" alt="Living organisms and fading necromass in the normal ecosystem view on day 25" width="100%">
+  <p><em>Biological day 25: 116 recorded lives, 97 deaths, 19 survivors and six generations. Remains gradually decompose within the ecosystem.</em></p>
+</div>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="./assets/screenshots/nutrient-distribution.png"><img src="./assets/screenshots/nutrient-distribution.png" alt="Blue nutrient depletion across the ecosystem at day 28" width="100%"></a>
+      <br>
+      <strong>Nutrient distribution</strong>
+      <br>
+      <sub>Observe local nutrient depletion and recovery.</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="./assets/screenshots/waste-distribution.png"><img src="./assets/screenshots/waste-distribution.png" alt="Amber waste deposits at day 2, before the first death" width="100%"></a>
+      <br>
+      <strong>Waste distribution</strong>
+      <br>
+      <sub>Trace ordinary waste released by living organisms.</sub>
+    </td>
+  </tr>
+</table>
+
+The combined view above also reveals purple toxin hotspots produced by decomposition. Individual environmental modes use fixed concentration scales; combined colours provide a qualitative overview.
 
 ### Observation workspaces
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="./assets/screenshots/specimen-inspection.png" alt="Specimen inspector" width="65%">
+      <img src="./assets/screenshots/toxicity-specimen-inspector.png" alt="Specimen inspector showing organism 65 recovering from cellular damage" width="65%">
       <br>
       <strong>Specimen Inspector</strong>
       <br>
-      <sub>Investigate individual biological characteristics.</sub>
+      <sub>Inspect inherited toxicity, local exposure and cellular damage alongside biological characteristics.</sub>
     </td>
     <td align="center" width="50%">
       <img src="./assets/screenshots/ancestory-explorer.png" alt="Ancestry explorer" width="100%">
@@ -110,6 +138,33 @@ Life finds its own way, or it doesn't.
       <strong>Historical Analytics</strong>
       <br>
       <sub>Observe population dynamics, resource competition and evolutionary trends.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="./assets/screenshots/environmental-ecology.png" alt="Environmental ecology summary, nutrient reserves, ordinary waste and biological substrate stocks" width="100%">
+      <br>
+      <strong>Environmental Ecology</strong>
+      <br>
+      <sub>Track the finite substrate budget and the distribution of matter through the ecosystem.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="./assets/screenshots/substrate-charts.png" alt="Toxin lifecycle, decomposition, nutrient recycling, harmful coverage and peak toxicity charts" width="100%">
+      <br>
+      <strong>Environmental Chemistry</strong>
+      <br>
+      <sub>Investigate toxin generation, degradation and harmful environmental coverage.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="./assets/screenshots/physiology-and-substrate-charts.png" alt="Population physiology and substrate conservation error charts" width="100%">
+      <br>
+      <strong>Physiology and Conservation</strong>
+      <br>
+      <sub>Observe population health and the floating-point accuracy of substrate accounting.</sub>
     </td>
   </tr>
   <tr>
@@ -132,7 +187,20 @@ Life finds its own way, or it doesn't.
   </tr>
 </table>
 
-<sub>Actual application screenshots captured at different stages of ecosystem development.</sub>
+<sub>Actual application screenshots from different stages of development. The environmental views and new ecology charts are Adaptation captures; the ancestry, historical analytics, lineage and chronicle images are retained from Genesis. Screenshots are not necessarily from the same ecosystem or tick.</sub>
+
+<details>
+  <summary>Genesis — original ecosystem and specimen inspection</summary>
+
+  <p align="center">
+    <img src="./assets/screenshots/ecosystem-overview.png" alt="Genesis ecosystem at biological day 100" width="100%">
+    <br>
+    <em>One hundred biological days, 342 recorded organisms and 19 generations in the original release.</em>
+  </p>
+  <p align="center">
+    <img src="./assets/screenshots/specimen-inspection.png" alt="Original Genesis specimen inspector" width="40%">
+  </p>
+</details>
 
 <div align="center">
   <img src="./assets/branding/divider.svg" alt="" width="100%">

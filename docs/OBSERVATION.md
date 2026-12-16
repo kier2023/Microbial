@@ -56,7 +56,7 @@ An ecosystem may experience significant events earlier, later or not at all.
 ## 3. Understanding the interface
 
 <div align="center">
-  <img src="../assets/screenshots/ecosystem-overview.png" alt="Microbial ecosystem overview" width="100%">
+  <img src="../assets/screenshots/mature-ecosystem-overview.png" alt="Adaptation ecosystem at day 25 with living organisms, fading remains and observation controls" width="100%">
 </div>
 
 Microbial provides several complementary observation workspaces.
@@ -89,6 +89,23 @@ Use the dropdown between the World Overview and Simulation Controls to switch be
 Nutrient colours run from depleted blue (1.5 or less) through the dark baseline (2.5) to enriched green (3.5 or more). Ordinary waste uses amber, saturating at 0.5 substrate units per cell. Toxicity uses a non-linear purple scale with a harmful threshold of 0.01 and saturation at 0.1. The midpoint of its legend is the threshold, not half the maximum concentration. Combined colours blend the three layers and should not be used for quantitative readings.
 
 Dead organisms fade as they decompose; toxins can remain after the body is gone. Trace toxins below the threshold are not harmful under the current model.
+
+<div align="center">
+  <img src="../assets/screenshots/nutrient-distribution.png" alt="Nutrient heatmap at day 28 showing blue depletion and darker regions" width="100%">
+  <p><em>Nutrient distribution: the fixed blue-to-green scale reveals the consumption and redistribution of local reserves.</em></p>
+</div>
+
+<div align="center">
+  <img src="../assets/screenshots/waste-distribution.png" alt="Waste heatmap with amber deposits and zero recorded deaths" width="100%">
+  <p><em>Waste distribution: ordinary metabolic and feeding waste can accumulate even before the first organism dies.</em></p>
+</div>
+
+<div align="center">
+  <img src="../assets/screenshots/combined-environment.png" alt="Combined environmental heatmap with three floating concentration legends" width="100%">
+  <p><em>Combined environment: purple toxin hotspots coexist with depleted nutrient cells and ordinary waste.</em></p>
+</div>
+
+These captures were taken at different biological ticks. To compare layers directly, pause your own ecosystem and switch modes without advancing time.
 
 ## 4. Controlling biological time
 
@@ -186,6 +203,11 @@ Biological success depends on whether energy acquisition can sustain those costs
 Genetic toxicity is the fraction of unrecovered decomposition substrate that becomes toxins; it is not a measure of current damage or immunity. Local exposure reflects the current environmental cell for living organisms. After death, the last actual sampled exposure is retained, or shown as not sampled. Cellular damage rises during harmful exposure and recovers in cleaner cells. A full damage bar represents fatal damage, not full health.
 
 The inspector freezes final physiological values when its selected organism dies. The permanent genealogical archive retains inherited toxicity and death cause but does not store a full lifetime physiological history.
+
+<div align="center">
+  <img src="../assets/screenshots/toxicity-specimen-inspector.png" alt="Living organism 65 with genetic toxicity 0.6209, local exposure 0.000864 and cellular damage 0.54 percent" width="38%">
+  <p><em>Organism #65 is recovering: local exposure is below the harmful threshold despite its inherited toxin production potential of 0.6209.</em></p>
+</div>
 
 ### 5.3 Following a specimen until death
 
@@ -445,11 +467,28 @@ Use the specimen and ancestry explorers alongside historical averages to investi
 
 ### 9.7 Environmental ecology
 
-The Environmental Ecology workspace displays the latest historical sample and nine charts. Stocks (nutrients, food, biomass, retained substrate, fuel, necromass, waste and active toxins) are current quantities at the sample. Production, degradation and recycling are cumulative flows, which must not be added to current stocks.
+The Environmental Ecology workspace displays the latest historical sample and nine charts.
+
+<div align="center">
+  <img src="../assets/screenshots/environmental-ecology.png" alt="Environmental ecology summary and three substrate stock charts over five elapsed days" width="100%">
+  <p><em>The fifth elapsed-day sample reports 9,447.0029 available nutrient units, 12.6398 active toxin units and 10,000 accounted substrate units.</em></p>
+</div>
+
+ Stocks (nutrients, food, biomass, retained substrate, fuel, necromass, waste and active toxins) are current quantities at the sample. Production, degradation and recycling are cumulative flows, which must not be added to current stocks.
 
 The substrate conservation chart reports the absolute difference between the measured spatial budget and the initial 10,000 units. Small floating-point errors are expected. Harmful coverage counts only cells exceeding the exposure threshold. Peak toxin concentration reports the most contaminated cell, not the average.
 
+<div align="center">
+  <img src="../assets/screenshots/substrate-charts.png" alt="Four charts showing toxin production and degradation, recycling, harmful coverage and peak local toxicity" width="100%">
+  <p><em>The first five elapsed days illustrate how toxins and unrecovered decomposition material accumulate while peak concentrations can rise above the harmful threshold.</em></p>
+</div>
+
 Population physiology reports average damage and shares of damaged organisms and organisms currently in harmful cells. These are sampled states, not continuous exposure histories. Empty populations produce gaps. Toxicity deaths in the births/deaths chart are a subset of total mortality between observations.
+
+<div align="center">
+  <img src="../assets/screenshots/physiology-and-substrate-charts.png" alt="Population health chart and conservation chart with scientific-notation axis" width="100%">
+  <p><em>Population damage and exposure are distinct from genetic toxicity. The illustrated conservation error at the latest sample is 3.64 × 10⁻¹² substrate units.</em></p>
+</div>
 
 ## 10. The evolutionary chronicle
 
