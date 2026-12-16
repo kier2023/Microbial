@@ -1,50 +1,63 @@
 <div align="center">
   <img src="./assets/branding/logo.png" alt="Microbial" width="100">
-  <h1>Microbial — Development roadmap</h1>
+  <h1>Microbial — Open development roadmap</h1>
   <p><em>Life finds its own way.</em></p>
 </div>
 
 ![Combined environmental view](./assets/screenshots/combined-environment.png)
 
-## Direction
+## An evolving project
 
-I want Microbial to be a collaborative artificial life experiment where evolutionary outcomes emerge rather than being prescribed. This roadmap describes opportunities, not promised features, release dates or predetermined evolutionary results.
+I started Microbial out of curiosity, and I want its development to reflect the same spirit of exploration as the simulation itself.
 
-## Current foundation
+There is no fixed development schedule, predetermined feature backlog or promised sequence of releases. I develop ideas as they arise, investigate interesting problems and follow the directions that make the project worth exploring.
+
+I would love the community to help shape those directions. This roadmap is an open invitation to experiment, not a list of commitments.
+
+## Where we are today
 
 | Release | Focus |
 | --- | --- |
 | [Genesis — 1.0.0](./CHANGELOG.md#100--2026-12-15) | Autonomous organisms, inheritance, mutation, competition, genealogy and historical observation |
 | [Adaptation — 1.1.0](./CHANGELOG.md#110--2026-12-16) | Finite substrate, spatial nutrient cycling, decomposition, environmental toxicology and ecology analytics |
 
-## Start contributing
+The [changelog](./CHANGELOG.md) records what has actually been developed and released.
 
-| Proposed work | Scope |
-| --- | --- |
-| [#2 — Accessible heatmap legends](https://github.com/kier2023/Microbial/issues/2) | Beginner |
-| [#3 — Narrow-screen observation controls](https://github.com/kier2023/Microbial/issues/3) | Beginner |
-| [#4 — Document an observational experiment](https://github.com/kier2023/Microbial/issues/4) | Beginner, no coding required |
-| [#5 — Historical CSV export](https://github.com/kier2023/Microbial/issues/5) | Intermediate |
-| [#6 — Reproducible engine regression tests](https://github.com/kier2023/Microbial/issues/6) | Intermediate |
-| [#7 — Optional deterministic seeds](https://github.com/kier2023/Microbial/issues/7) | Advanced design proposal |
-| [#8 — Evolutionary toxin resistance and immunity](https://github.com/kier2023/Microbial/issues/8) | Advanced research proposal |
-| [#9 — Explicit environmental energy budget](https://github.com/kier2023/Microbial/issues/9) | Advanced research proposal |
+## Ideas worth exploring
 
-These are initial opportunities. Check the live issue status and discuss scope before beginning work.
+The following are conversation starters. They have no assigned priority, owner, deadline or target release. They are not approved implementation tasks, and the list is neither exhaustive nor prescriptive.
 
-## Longer-term possibilities
+### Biological and ecological possibilities
 
-- Persistent ecosystems and historical dataset export.
-- Spatial resource indexing and longer-duration performance studies.
-- Heritable environmental sensing and avoidance.
-- Specialised metabolisms, ecological niches and resource exchange.
-- Predation, parasitism and symbiosis.
-- Genetic recombination and alternative reproductive strategies.
+- Could inherited toxin resistance emerge with meaningful biological trade-offs?
+- Could a more explicit environmental energy model complement substrate conservation?
+- Could organisms evolve specialised metabolisms or environmental sensing?
+- What might predation, parasitism, symbiosis or genetic recombination introduce?
+- Could distinct ecological niches emerge from interactions between simple biological rules?
 
-New biological mechanisms should be investigated in terms of costs, constraints, conservation, inheritance and emergent consequences. These ideas are exploratory and are not assigned to a release.
+### Observation and engineering possibilities
 
-## How decisions are made
+- More accessible heatmaps and improved small-screen layouts.
+- Exporting historical observations and preserving ecosystems between sessions.
+- Optional deterministic seeds and reproducible biological experiments.
+- Automated regression checks for biological and historical integrity.
+- Evidence-led performance investigations, including spatial resource indexing.
+- Community observation journals and experimental findings.
 
-Bring proposals to [Discussions](https://github.com/kier2023/Microbial/discussions), or open an issue for a scoped change. I review designs for biological integrity, technical feasibility, observation value and computational cost. Research issues do not authorise a biological implementation until its design has been agreed.
+These ideas may change, be abandoned or lead somewhere entirely unexpected. Contributions do not need to fit into any of these categories.
 
-[Contribution guidelines](./CONTRIBUTING.md) · [Open issues](https://github.com/kier2023/Microbial/issues) · [Live simulation](https://kier2023.github.io/Microbial/)
+## Help shape what comes next
+
+The best place to begin is [GitHub Discussions](https://github.com/kier2023/Microbial/discussions). Share an observation, ask a question, challenge a biological assumption or propose something nobody has considered yet.
+
+If you identify a concrete defect or a focused improvement, you are welcome to open an [issue](https://github.com/kier2023/Microbial/issues). For substantial changes, discussing the idea first helps us establish its scope and understand its consequences.
+
+You don't need to write code to influence Microbial's development. Experiments, documentation, scientific reasoning, accessibility feedback and unexpected findings are all welcome.
+
+I will continue developing ideas independently as well as collaborating with contributors. I review proposed changes for biological integrity, technical quality and compatibility with Microbial's purpose, without promising that any particular suggestion will be implemented.
+
+Microbial is an independent open-source experiment, not a product with a committed delivery schedule.
+
+[Join the discussion](https://github.com/kier2023/Microbial/discussions) · [Contribution guidelines](./CONTRIBUTING.md) · [Live simulation](https://kier2023.github.io/Microbial/)
+
+**Let's see where it evolves.**

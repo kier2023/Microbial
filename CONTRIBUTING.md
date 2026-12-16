@@ -42,7 +42,7 @@ Small, thoughtful improvements are just as welcome as substantial technical cont
 
 ### 2.1 Finding a contribution
 
-Start with [good first issues](https://github.com/kier2023/Microbial/labels/good%20first%20issue), [help wanted](https://github.com/kier2023/Microbial/labels/help%20wanted), or the [roadmap](./ROADMAP.md). For observations, questions and speculative ideas, use [GitHub Discussions](https://github.com/kier2023/Microbial/discussions). For actionable work, use Issues.
+Start with [GitHub Discussions](https://github.com/kier2023/Microbial/discussions) or the [open development roadmap](./ROADMAP.md). Bring your own ideas, observations and questions; you don't need to choose from a predefined backlog. If any [good first issues](https://github.com/kier2023/Microbial/labels/good%20first%20issue) or [help wanted](https://github.com/kier2023/Microbial/labels/help%20wanted) issues are available, those are also useful starting points. Open an issue for a concrete defect or focused improvement. Roadmap ideas are suggestions, not approved work or release commitments.
 
 Comment on an issue before starting substantial work so we can agree its scope and avoid duplication. An unassigned issue is not an exclusive reservation. Small fixes are welcome without a lengthy approval process.
 

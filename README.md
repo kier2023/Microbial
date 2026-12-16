@@ -64,7 +64,7 @@ As generations pass, successful genetic characteristics may become more prevalen
 
 I'm opening Microbial to contributors interested in artificial life, JavaScript, evolutionary systems, visualisation and computational experiments. You don't need a scientific background or previous open-source experience.
 
-[Find a good first issue](https://github.com/kier2023/Microbial/labels/good%20first%20issue) · [Explore open issues](https://github.com/kier2023/Microbial/issues) · [Join the discussion](https://github.com/kier2023/Microbial/discussions) · [Development roadmap](./ROADMAP.md)
+[Join the discussion](https://github.com/kier2023/Microbial/discussions) · [Suggest an improvement](https://github.com/kier2023/Microbial/issues) · [Open development roadmap](./ROADMAP.md)
 
 You can also contribute by running an experiment, sharing observations or proposing a biological mechanism. I'm interested in what emerges, including unexpected or unsuccessful outcomes.
 
