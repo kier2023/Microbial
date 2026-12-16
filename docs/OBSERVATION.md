@@ -69,6 +69,7 @@ Microbial provides several complementary observation workspaces.
 | Lineage Explorer | Which founding families have survived and reproduced |
 | Ancestry Explorer | How individual organisms are genealogically related |
 | Historical Analytics | How the ecosystem has changed over time |
+| Environmental Ecology | Substrate stocks, nutrient recycling, toxin exposure and population health |
 | Evolutionary Chronicle | Which significant biological events have occurred |
 
 Each workspace offers a different perspective.
@@ -80,6 +81,14 @@ Understanding an ecosystem requires considering these perspectives together.
 <div align="center">
   <img src="../assets/branding/divider.svg" alt="" width="100%">
 </div>
+
+### 3.1 Environmental viewing modes
+
+Use the dropdown between the World Overview and Simulation Controls to switch between Ecosystem, Nutrient distribution, Waste distribution, Toxicity distribution and Combined environment. Legends are displayed on the world, not in the sidebar.
+
+Nutrient colours run from depleted blue (1.5 or less) through the dark baseline (2.5) to enriched green (3.5 or more). Ordinary waste uses amber, saturating at 0.5 substrate units per cell. Toxicity uses a non-linear purple scale with a harmful threshold of 0.01 and saturation at 0.1. The midpoint of its legend is the threshold, not half the maximum concentration. Combined colours blend the three layers and should not be used for quantitative readings.
+
+Dead organisms fade as they decompose; toxins can remain after the body is gone. Trace toxins below the threshold are not harmful under the current model.
 
 ## 4. Controlling biological time
 
@@ -171,6 +180,12 @@ Consider the relationship between its movement speed, perception range, metaboli
 An organism with impressive movement capabilities may face greater energetic costs than a slower organism.
 
 Biological success depends on whether energy acquisition can sustain those costs.
+
+### 5.2.1 Specimen toxicology
+
+Genetic toxicity is the fraction of unrecovered decomposition substrate that becomes toxins; it is not a measure of current damage or immunity. Local exposure reflects the current environmental cell for living organisms. After death, the last actual sampled exposure is retained, or shown as not sampled. Cellular damage rises during harmful exposure and recovers in cleaner cells. A full damage bar represents fatal damage, not full health.
+
+The inspector freezes final physiological values when its selected organism dies. The permanent genealogical archive retains inherited toxicity and death cause but does not store a full lifetime physiological history.
 
 ### 5.3 Following a specimen until death
 
@@ -406,6 +421,7 @@ Available characteristics include:
 - Perception.
 - Fertility.
 - Lifespan.
+- Toxicity.
 
 Changes in these mean values may reveal population-level evolutionary trends.
 
@@ -426,6 +442,14 @@ Use the specimen and ancestry explorers alongside historical averages to investi
 <div align="center">
   <img src="../assets/branding/divider.svg" alt="" width="100%">
 </div>
+
+### 9.7 Environmental ecology
+
+The Environmental Ecology workspace displays the latest historical sample and nine charts. Stocks (nutrients, food, biomass, retained substrate, fuel, necromass, waste and active toxins) are current quantities at the sample. Production, degradation and recycling are cumulative flows, which must not be added to current stocks.
+
+The substrate conservation chart reports the absolute difference between the measured spatial budget and the initial 10,000 units. Small floating-point errors are expected. Harmful coverage counts only cells exceeding the exposure threshold. Peak toxin concentration reports the most contaminated cell, not the average.
+
+Population physiology reports average damage and shares of damaged organisms and organisms currently in harmful cells. These are sampled states, not continuous exposure histories. Empty populations produce gaps. Toxicity deaths in the births/deaths chart are a subset of total mortality between observations.
 
 ## 10. The evolutionary chronicle
 

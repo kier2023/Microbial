@@ -148,13 +148,13 @@ Life finds its own way, or it doesn't.
 - Biological maturity and reproduction.
 - Inherited genetic characteristics.
 - Random genetic mutations.
-- Death through starvation or old age.
+- Death through starvation, old age or accumulated cellular damage.
 - Permanent lineage extinction.
 - Complete ecosystem extinction.
 
 ### Genetic inheritance
 
-Every organism possesses eleven inherited genetic traits.
+Every organism possesses twelve inherited genetic traits.
 
 | Trait | Biological influence |
 | --- | --- |
@@ -164,6 +164,7 @@ Every organism possesses eleven inherited genetic traits.
 | Perception | Environmental detection range |
 | Fertility | Probability of reproduction |
 | Lifespan | Maximum biological lifespan |
+| Toxicity | Fraction of decomposition waste released as toxic substrate |
 | Body ratio | Physical body proportions |
 | Eye count | Visual morphology |
 | Spike count | Visual morphology |
@@ -171,6 +172,17 @@ Every organism possesses eleven inherited genetic traits.
 | Hue | Inherited pigmentation |
 
 Mutations introduce variation during reproduction, allowing populations to develop distinct biological and morphological characteristics over time.
+
+### Environmental ecology
+
+- Finite spatial nutrient reserves, with food formation drawing from local substrate.
+- Biomass and fuel accounting, nutrient assimilation and metabolic waste.
+- Visible necromass, gradual decomposition and nutrient recycling.
+- Inherited toxicity, toxin diffusion and chemical degradation.
+- Cellular damage, recovery and environmental mortality.
+- Nutrient, waste, toxicity and combined heatmaps with fixed colour scales.
+
+The environment is not a source of unlimited matter. Substrate is transferred among environmental reserves, food, living organisms, remains, ordinary waste and toxins.
 
 ### Specimen inspection
 
@@ -184,6 +196,7 @@ Select individual organisms to observe their biological characteristics, includi
 - Food consumption.
 - Distance travelled.
 - Inherited genetic traits.
+- Genetic toxicity, local toxin exposure and cellular damage.
 
 Deceased specimens remain inspectable after death, preserving their final biological statistics.
 
@@ -206,7 +219,7 @@ Historical records remain available throughout the current simulation, even afte
 
 ### Historical analytics
 
-Observe evolutionary trends through five historical charts:
+Observe evolutionary trends through the five foundational historical charts:
 
 - Population.
 - Food availability.
@@ -214,7 +227,7 @@ Observe evolutionary trends through five historical charts:
 - Surviving lineages.
 - Mean inherited genetic characteristics.
 
-The genetics workspace allows observers to examine changes in speed, size, metabolism, perception, fertility and lifespan across generations.
+The genetics workspace allows observers to examine changes in speed, size, metabolism, perception, fertility, lifespan and toxicity across the living population. A separate Environmental Ecology workspace contains nine charts tracking substrate stocks, recycling, toxin production and degradation, harmful coverage, peak concentration, cellular damage and conservation error. Mortality analytics identify toxicity deaths as a subset of all deaths.
 
 ### Evolutionary chronicle
 
@@ -254,7 +267,8 @@ flowchart TD
     A[Birth] --> B[Inherited Genome]
     B --> C[Environmental Perception]
     C --> D[Movement and Feeding]
-    D --> E[Energy Consumption]
+    D --> T[Environmental exposure before feeding]
+    T --> E[Energy Consumption]
     E --> F{Alive?}
     F -->|No| G[Death]
     F -->|Yes| H{Eligible for reproduction?}
@@ -266,6 +280,8 @@ flowchart TD
     J --> C
     K --> B
     G --> L[Permanent Historical Record]
+    G --> M[Necromass and decomposition]
+    M --> N[Recycled nutrients, waste and toxins]
 ```
 
 Every organism participates in a continuous biological lifecycle governed by its genome, available resources and the conditions of its environment.
@@ -384,7 +400,7 @@ Performance improvements include:
 - Conditional interface updates.
 - Finalisation of deceased specimen statistics.
 
-These results represent separate controlled development benchmarks against the corresponding earlier implementations. They are not cumulative speedups or guarantees of equivalent performance on every device.
+These results are historical Genesis benchmarks, not measurements of the Adaptation engine. They represent separate controlled development benchmarks against the corresponding earlier implementations. They are not cumulative speedups or guarantees of equivalent performance on every device.
 
 Further methodology, verification results and limitations are available in the [performance documentation](./docs/PERFORMANCE.md).
 
@@ -416,6 +432,9 @@ Observations made within Microbial should be interpreted within the context of i
 - Exact evolutionary outcomes vary between independently generated ecosystems.
 - Performance depends on the device, browser, ecosystem population and historical archive size.
 - The simulation does not model real molecular genetics or microbial biochemistry.
+- Substrate is conserved, but chemical energy is abstracted: food formation assigns energy without an explicit external energy source.
+- Toxin resistance, immunity and multiple toxin chemistries are not yet implemented.
+- Environmental evolution freezes at complete extinction along with biological time.
 
 These limitations form part of the project's continuing development.
 

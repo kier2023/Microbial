@@ -42,10 +42,14 @@ The ecosystem consists of a bounded, two-dimensional environment inhabited by au
 | Food replenishment interval | 30 ticks |
 | Food replenishment quantity | 5 |
 | Energy per food source | 25 |
+| Substrate per food source | 1 |
+| Initial substrate budget | 10,000 |
+| Environmental cell size | 20 |
+| Diffusion interval | 10 ticks |
 | Biological ticks per day | 300 |
 | Default simulation tick rate | 30 ticks per second |
 
-Environmental resources are finite at any given moment but replenish periodically.
+The culture medium starts with 10,000 substrate units, distributed across 4,000 cells (20 × 20 spatial units). Founders and food particles draw from these reserves. Food formation is attempted periodically but requires an eligible cell with sufficient substrate; it does not create matter.
 
 Food availability is not adjusted according to population requirements. Consequently, populations may encounter periods of scarcity, abundance or intense competition.
 
@@ -99,7 +103,7 @@ Their behaviour emerges from local environmental information and predefined biol
 
 ### 4.1 Genome structure
 
-Every organism possesses eleven inherited genetic traits.
+Every organism possesses twelve inherited genetic traits.
 
 The genome is immutable throughout an organism's lifetime. Genetic variation occurs during reproduction rather than through adaptation of an existing organism's genome.
 
@@ -115,6 +119,7 @@ This distinction separates individual biological behaviour from population-level
 | Perception | 30 | 150 | Food detection range |
 | Fertility | 0.5 | 1.5 | Reproductive probability |
 | Lifespan | 3,000 | 12,000 | Maximum biological age in ticks |
+| Toxicity | 0 | 1 | Fraction of unrecovered decomposition material released as toxins |
 | Body ratio | 0.65 | 1.35 | Body proportions |
 | Eye count | 1 | 4 | Visual morphology |
 | Spike count | 0 | 8 | Visual morphology |
@@ -137,6 +142,7 @@ Functional traits include:
 - Perception.
 - Fertility.
 - Lifespan.
+- Toxicity (expressed during decomposition).
 
 Primarily morphological traits include:
 
@@ -328,6 +334,7 @@ An organism must satisfy all of the following conditions:
 - It must be alive.
 - It must have reached biological maturity.
 - Its energy reserve must meet the reproductive energy threshold.
+- Its stored assimilated substrate must cover the offspring's structural biomass, including any mutation in body size.
 
 The default reproductive energy threshold is 150.
 
@@ -502,12 +509,13 @@ An organism may die before reaching its inherited maximum lifespan if it experie
 
 ### 10.2 Causes of death
 
-Microbial currently implements two primary causes of death:
+Microbial currently implements three primary causes of death:
 
 | Cause | Description |
 | --- | --- |
 | Starvation | Energy reserves become depleted |
 | Old age | Biological age reaches the inherited lifespan limit |
+| Toxicity | Accumulated cellular damage reaches its maximum |
 
 Old-age mortality is assessed before normal movement, feeding and metabolic expenditure during an organism's biological update.
 
@@ -528,6 +536,20 @@ Deceased organisms are removed from the active biological population.
 Their historical genealogical records remain available for inspection.
 
 A specimen that is already selected when death occurs may also retain its final detailed biological statistics within the specimen inspector.
+
+### 10.4 Substrate cycling and environmental toxicology
+
+The finite substrate budget is the sum of culture nutrients, food mass, living structural biomass, assimilated substrate, living fuel substrate, necromass, ordinary waste and toxins. Structural biomass scales with body size (size / 5.5); energy corresponds to fuel substrate at 0.01 units per energy unit under the default configuration.
+
+Each food particle provides one substrate unit and up to 25 energy units. Half the consumed substrate is retained for reproduction, up to one quarter is retained as fuel according to actual energy gained, and the remainder is deposited as ordinary waste. Energy expenditure releases the corresponding fuel mass as waste. Offspring receive biomass and fuel from their parent.
+
+Necromass gradually releases its remaining mass over 900 ticks (three biological days). Sixty percent returns to local nutrient reserves; the remaining 40% is split between ordinary waste and toxins according to the deceased organism's inherited toxicity. For released mass M and toxicity g, toxic mass is M × 0.4 × g.
+
+Every ten ticks, nutrients, waste and toxins diffuse to orthogonal neighbouring cells, with respective per-neighbour rates of 0.12, 0.06 and 0.04. Boundaries have no outward flux. Toxins degrade exponentially into ordinary waste with a half-life of 900 ticks; degradation does not remove substrate.
+
+Each living organism samples its local toxin concentration after movement and before feeding. Above 0.01 substrate units per cell, damage increases by (concentration − 0.01) × 0.1 per tick. At or below the threshold it recovers by 0.0005 per tick, bounded below by zero. At damage 1, the organism dies from toxicity. Damage is physiological rather than inherited and does not consume energy in this implementation.
+
+Inherited toxicity determines toxin yield, not susceptibility. All organisms currently share the same damage and recovery parameters. Resistance, immunity and detoxification are deferred.
 
 ## 11. Biological lifecycle
 
@@ -646,7 +668,7 @@ At this point:
 
 - Biological reproduction ceases.
 - Biological movement ceases.
-- Simulation advancement terminates.
+- Simulation advancement terminates, including environmental diffusion, decomposition and degradation.
 - Final historical observations are preserved.
 - Genealogical records remain available.
 - The evolutionary chronicle records complete extinction.
@@ -661,7 +683,7 @@ Restarting creates an entirely new ecosystem rather than resurrecting the previo
 
 Microbial records biological observations throughout the evolution of an ecosystem.
 
-Historical snapshots contain population statistics, resource availability, cumulative births and deaths, mutation counts, surviving lineages and mean functional genetic characteristics.
+Historical snapshots contain population statistics, resource availability, cumulative births and deaths (including toxicity deaths), mutation counts, surviving lineages, mean functional genetic characteristics, spatial substrate stocks, recycling, toxin coverage and population physiology. Empty-population means and shares are unavailable, not zero.
 
 Observations are recorded at genesis, at regular biological day intervals and upon complete extinction.
 
@@ -717,11 +739,10 @@ The current model does not implement:
 - Chemical signalling.
 - Immune systems.
 - Disease transmission.
-- Environmental toxicity.
 - Multicellular organisation.
 - Physical fluid dynamics.
 
-Its genetic traits are numerical parameters rather than representations of actual molecular genes.
+Its genetic traits are numerical parameters rather than representations of actual molecular genes. The model conserves substrate, not total thermodynamic energy: food formation supplies abstract energy without explicitly modelling a source. Toxin chemistry and damage are illustrative numerical mechanisms rather than calibrated microbial toxicology. Exactly zero multiplicative genetic traits cannot mutate upward under the current mutation algorithm.
 
 Its biological days, energy units and spatial measurements are simulation-specific abstractions and should not be interpreted as directly corresponding to real-world biological measurements.
 
