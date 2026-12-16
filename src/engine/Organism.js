@@ -28,6 +28,7 @@ export class Organism {
         this.alive = true;
         this.deathCause = null;
         this.cellularDamage = 0;
+        this.lastToxinExposure = null;
 
         this.offspringCount = 0;
         this.foodConsumed = 0;
@@ -192,6 +193,8 @@ export class Organism {
         if (!this.alive) {
             return;
         }
+
+        this.lastToxinExposure = concentration;
 
         const {
             exposureThreshold,

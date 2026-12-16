@@ -68,7 +68,7 @@ export class EcosystemView {
 
         this.selectedOrganism = organism;
 
-        this.inspector.select(organism);
+        this.inspector.select(organism, this.simulation.world.environment);
     }
 
     clearSelection() {
@@ -76,7 +76,7 @@ export class EcosystemView {
     }
 
     updateBiology() {
-        this.inspector.updateBiology();
+        this.inspector.updateBiology(this.simulation.world.environment);
         this.ancestry.update(this.simulation.world);
     }
 
