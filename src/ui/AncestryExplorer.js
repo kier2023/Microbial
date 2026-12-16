@@ -11,7 +11,8 @@ const GENETIC_LABELS = Object.freeze({
     eyeCount: "Eye count",
     spikeCount: "Spike count",
     tailLength: "Tail length",
-    hue: "Hue"
+    hue: "Hue",
+    toxicity: "Toxicity",
 });
 
 const RELATIONSHIPS = Object.freeze({

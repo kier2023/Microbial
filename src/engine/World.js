@@ -4,6 +4,9 @@ import { Food } from "./Food.js";
 import { WorldHistory } from "./WorldHistory.js";
 import { Genealogy } from "./Genealogy.js";
 import { WorldChronicle } from "./WorldChronicle.js";
+import { CultureMedium } from "./CultureMedium.js";
+import { Necromass } from "./Necromass.js";
+import { Environment } from "./Environment.js";
 
 export class World {
     #highestGeneration = 0;
@@ -17,10 +20,23 @@ export class World {
 
         this.organisms = [];
         this.food = [];
+        this.necromass = [];
+        this.environment = new Environment(this.width, this.height);
+        this.cultureMedium = new CultureMedium(this.environment);
 
         this.totalBirths = 0;
         this.totalDeaths = 0;
+        this.totalToxicityDeaths = 0;
         this.totalMutations = 0;
+
+        this.totalConsumedSubstrate = 0;
+        this.totalMetabolicWaste = 0;
+
+        this.totalRecycledSubstrate = 0;
+        this.totalDecompositionWaste = 0;
+        this.totalToxinsProduced = 0;
+        this.totalToxinsDegraded = 0;
+        this.totalDecomposed = 0;
 
         this.history = new WorldHistory();
         this.genealogy = new Genealogy();
@@ -69,6 +85,21 @@ export class World {
             y: position.y
         });
 
+        const requiredSubstrate = organism.biomass + organism.fuelSubstrate;
+
+        if (!this.cultureMedium.release(organism.x, organism.y, requiredSubstrate)) {
+            const availablePosition = this.cultureMedium.findAvailablePosition(
+                requiredSubstrate
+            );
+
+            if (!availablePosition || !this.cultureMedium.release(availablePosition.x, availablePosition.y, requiredSubstrate)) {
+                throw new Error("Insufficient substrate for founding population.");
+            }
+
+            organism.x = availablePosition.x;
+            organism.y = availablePosition.y;
+        }
+
         this.genealogy.recordBirth(organism, this.tick);
 
         this.organisms.push(organism);
@@ -88,6 +119,12 @@ export class World {
         }
 
         const { genome, mutations } = parent.genome.reproduce();
+
+        const offspringBiomass = Organism.biomassForSize(genome.get("size"));
+
+        if (parent.assimilatedSubstrate < offspringBiomass) {
+            return null;
+        }
 
         const angle = Math.random() * Math.PI * 2;
         const size = genome.get("size");
@@ -121,6 +158,7 @@ export class World {
         );
 
         parent.consumeEnergy(CONFIG.organism.reproductionCost);
+        parent.assimilatedSubstrate -= offspringBiomass;
         parent.offspringCount++;
 
         this.organisms.push(offspring);
@@ -142,12 +180,90 @@ export class World {
             return null;
         }
 
-        const position = this.randomPosition();
+        const mass = CONFIG.food.substrateMass;
+
+        const position = this.cultureMedium.findAvailablePosition(mass);
+
+        if (!position) {
+            return null;
+        }
+
+        if (!this.cultureMedium.release(position.x, position.y, mass)) {
+            return null;
+        }
+
         const food = new Food(position.x, position.y);
 
         this.food.push(food);
 
         return food;
+    }
+
+    updateNecromass() {
+        if (this.necromass.length === 0) {
+            return;
+        }
+
+        let completed = 0;
+
+        for (const remains of this.necromass) {
+            const released = remains.decompose(this.tick);
+
+            if (released > 0) {
+                const recovered = released * CONFIG.decomposition.recoveryEfficiency;
+
+                const waste = released - recovered;
+                const toxins = waste * remains.toxicity;
+                const ordinaryWaste = waste - toxins;
+
+                if (recovered > 0) {
+                    this.cultureMedium.recover(remains.x, remains.y, recovered);
+                }
+
+                this.environment.depositWaste(
+                    remains.x,
+                    remains.y,
+                    ordinaryWaste
+                );
+
+                this.environment.depositToxins(
+                    remains.x,
+                    remains.y,
+                    toxins
+                );
+
+                this.totalRecycledSubstrate += recovered;
+                this.totalDecompositionWaste += waste;
+                this.totalToxinsProduced += toxins;
+            }
+
+            if (remains.decomposed) {
+                completed++;
+            }
+        }
+
+        if (completed > 0) {
+            this.necromass = this.necromass.filter(
+                remains => !remains.decomposed
+            );
+
+            this.totalDecomposed += completed;
+        }
+    }
+
+    get wasteSubstrate() {
+        return this.environment.totalWaste;
+    }
+
+    get toxinSubstrate() {
+        return this.environment.totalToxins;
+    }
+
+    get necromassSubstrate() {
+        return this.necromass.reduce(
+            (sum, remains) => sum + remains.mass,
+            0
+        );
     }
 
     get day() {
@@ -190,6 +306,9 @@ export class World {
             organism.update(this);
 
             if (!organism.alive) {
+                this.necromass.push(new Necromass(organism, this.tick));
+                organism.assimilatedSubstrate = 0;
+
                 const deathRecord = this.genealogy.recordDeath(
                     organism,
                     this.tick
@@ -197,15 +316,16 @@ export class World {
 
                 this.totalDeaths++;
 
+                if (organism.deathCause === "toxicity") {
+                    this.totalToxicityDeaths++;
+                }
+
                 this.chronicle.observeDeath(deathRecord);
 
                 continue;
             }
 
-            if (
-                organism.canReproduce
-                && Math.random() < organism.reproductionProbability
-            ) {
+            if (organism.canReproduce && Math.random() < organism.reproductionProbability) {
                 this.spawnOffspring(organism);
             }
         }
@@ -213,6 +333,17 @@ export class World {
         if (this.totalDeaths > deathsBefore) {
             this.organisms = this.organisms.filter(
                 organism => organism.alive
+            );
+        }
+
+        this.updateNecromass();
+
+        if (this.tick % CONFIG.environment.diffusionInterval === 0) {
+            this.cultureMedium.diffuse();
+            this.environment.diffuse();
+
+            this.totalToxinsDegraded += this.environment.degradeToxins(
+                CONFIG.environment.diffusionInterval
             );
         }
 

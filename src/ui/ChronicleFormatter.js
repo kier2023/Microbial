@@ -11,7 +11,8 @@ const TRAIT_LABELS = Object.freeze({
     eyeCount: "eye count",
     spikeCount: "spike count",
     tailLength: "tail length",
-    hue: "colour hue"
+    hue: "colour hue",
+    toxicity: "genetic toxicity",
 });
 
 function number(value) {

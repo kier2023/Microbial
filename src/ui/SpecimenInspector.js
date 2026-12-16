@@ -21,6 +21,12 @@ export class SpecimenInspector {
 
         this.biology = document.getElementById("specimen-biology");
         this.genome = document.getElementById("specimen-genome");
+        this.toxicity = document.getElementById("specimen-toxicity");
+        this.exposure = document.getElementById("specimen-exposure");
+        this.exposureLabel = document.getElementById("specimen-exposure-label");
+        this.damageValue = document.getElementById("specimen-damage-value");
+        this.damageProgress = document.getElementById("specimen-damage-progress");
+        this.physiology = document.getElementById("specimen-physiology");
 
         this.biologyFields = this.createFields(this.biology, [
             "Generation",
@@ -42,6 +48,7 @@ export class SpecimenInspector {
             "Perception",
             "Fertility",
             "Lifespan",
+            "Toxicity",
             "Body ratio",
             "Eye count",
             "Spike count",
@@ -50,7 +57,7 @@ export class SpecimenInspector {
         ]);
     }
 
-    select(organism) {
+    select(organism, environment) {
         this.organism = organism;
         this.followState = null;
         this.overlay.hidden = !organism;
@@ -64,7 +71,7 @@ export class SpecimenInspector {
         this.name.textContent = `Organism #${organism.id}`;
 
         this.updateStatus();
-        this.updateBiology();
+        this.updateBiology(environment);
         this.updateGenome();
     }
 
@@ -238,7 +245,7 @@ export class SpecimenInspector {
         return fields;
     }
 
-    updateBiology() {
+    updateBiology(environment) {
         if (!this.organism || this.biologyFinalised) {
             return;
         }
@@ -270,7 +277,52 @@ export class SpecimenInspector {
             }
         }
 
+        this.updateToxicology(environment);
         this.biologyFinalised = !organism.alive;
+    }
+
+    updateToxicology(environment) {
+        const organism = this.organism;
+
+        const exposure = organism.alive ? environment.getToxinsAt(organism.x, organism.y) : organism.lastToxinExposure;
+
+        const damageRatio = organism.cellularDamage / CONFIG.toxicology.maximumDamage;
+
+        let physiology;
+
+        if (!organism.alive) {
+            physiology = "Deceased";
+        } else if (exposure > CONFIG.toxicology.exposureThreshold) {
+            physiology = "Harmful exposure";
+        } else if (damageRatio > 0) {
+            physiology = "Recovering";
+        } else {
+            physiology = "No cellular damage";
+        }
+
+        const severity = damageRatio >= 0.75 ? "severe" : damageRatio >= 0.25 ? "moderate" : "low";
+
+        const values = [
+            [this.toxicity, organism.toxicity.toFixed(4)],
+            [this.exposureLabel, organism.alive ? "Local toxin exposure" : "Last sampled exposure"],
+            [this.exposure, exposure === null ? "Not sampled" : exposure.toFixed(6)],
+            [this.damageValue, `${(damageRatio * 100).toFixed(2)}%`],
+            [this.physiology, physiology]
+        ];
+
+        for (const [element, value] of values) {
+            if (element.textContent !== value) {
+                element.textContent = value;
+            }
+        }
+
+        if (this.damageProgress.value !== damageRatio) {
+            this.damageProgress.value = damageRatio;
+        }
+
+        if (this.damageProgress.dataset.severity !== severity) {
+            this.damageProgress.dataset.severity = severity;
+        }
     }
 
     updateGenome() {
@@ -287,11 +339,12 @@ export class SpecimenInspector {
             "Perception": genome.get("perception").toFixed(2),
             "Fertility": genome.get("fertility").toFixed(3),
             "Lifespan": `${Math.round(genome.get("lifespan"))} ticks`,
+            "Toxicity": genome.get("toxicity").toFixed(4),
             "Body ratio": genome.get("bodyRatio").toFixed(3),
             "Eye count": genome.get("eyeCount"),
             "Spike count": genome.get("spikeCount"),
             "Tail length": genome.get("tailLength").toFixed(3),
-            "Hue": `${genome.get("hue").toFixed(1)}°`
+            "Hue": `${genome.get("hue").toFixed(1)}°`,
         };
 
         for (const [label, value] of Object.entries(values)) {

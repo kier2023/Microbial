@@ -28,7 +28,32 @@ Changes that alter evolutionary behaviour will be explicitly identified where ap
 
 ## Unreleased
 
-No changes currently scheduled beyond the initial release.
+### Planned release — 1.1.0 Adaptation
+
+Pending maintainer acceptance and browser verification.
+
+### Added — Environmental engine
+
+- Finite 10,000-unit substrate budget and spatial nutrient reserves.
+- Local food formation and substrate-aware reproduction.
+- Structural biomass, retained substrate, fuel and metabolic waste accounting.
+- Visible necromass, progressive decomposition and nutrient recycling.
+- Conservative nutrient, waste and toxin diffusion.
+- Inherited toxicity, decomposition-driven toxin generation and exponential degradation into ordinary waste.
+- Cellular damage, recovery and toxicity-related mortality.
+
+### Added — Observation
+
+- Fixed-scale nutrient, waste, toxicity and combined environmental heatmaps.
+- Specimen toxicology, last sampled exposure after death and damage indicators.
+- Genetic toxicity in the inspector, ancestry archive and historical genetics.
+- Toxicity mortality series and nine environmental ecology charts.
+- Immutable historical substrate, exposure and physiology snapshots.
+- Updated README gallery and observation documentation featuring actual Adaptation screenshots, with Genesis imagery retained for historical reference.
+
+### Verification and limitations
+
+Five deterministic headless runs completed 30,000 ticks each, with 505 sampled snapshots including genesis and 342 recorded toxicity deaths. Maximum sampled substrate error was 5.10e-11 units. Browser acceptance and comparative performance benchmarking remain outstanding. Matter conservation does not imply energy conservation; explicit energy sourcing, evolved immunity and post-extinction environmental advancement remain future work.
 
 ## [1.0.0] — 2026-12-15
 

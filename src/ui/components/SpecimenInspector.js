@@ -26,6 +26,36 @@ export const specimenInspectorMarkup = `<div id="specimen-overlay" class="specim
             <h2>Biological profile</h2>
             <div id="specimen-biology"></div>
 
+            <h2>Toxicology</h2>
+
+            <div class="specimen-toxicology">
+                <div class="specimen-stat">
+                    <span>Genetic toxicity</span>
+                    <strong id="specimen-toxicity"></strong>
+                </div>
+
+                <div class="specimen-stat">
+                    <span id="specimen-exposure-label">Local toxin exposure</span>
+                    <strong id="specimen-exposure"></strong>
+                </div>
+
+                <div class="specimen-stat specimen-damage">
+                    <div class="specimen-damage-heading">
+                        <span>Cellular damage</span>
+                        <strong id="specimen-damage-value"></strong>
+                    </div>
+
+                    <progress
+                        id="specimen-damage-progress"
+                        max="1"
+                        value="0"
+                        aria-label="Cellular damage"
+                    ></progress>
+
+                    <span id="specimen-physiology"></span>
+                </div>
+            </div>
+
             <button
                 id="specimen-ancestry"
                 class="specimen-ancestry-button"

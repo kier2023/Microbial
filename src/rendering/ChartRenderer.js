@@ -2,8 +2,12 @@ function isValidPoint(point) {
     return Number.isFinite(point.x) && Number.isFinite(point.y);
 }
 
-function niceStep(maximum, target = 4) {
-    const roughStep = Math.max(1, maximum / target);
+function niceStep(maximum, target = 4, minimum = 1) {
+    const roughStep = Math.max(minimum, maximum / target);
+
+    if (roughStep === 0) {
+        return 1;
+    }
     const magnitude = 10 ** Math.floor(Math.log10(roughStep));
     const fraction = roughStep / magnitude;
 
@@ -15,6 +19,10 @@ function niceStep(maximum, target = 4) {
 }
 
 function formatNumber(value) {
+    if (value !== 0 && Math.abs(value) < 0.00001) {
+        return value.toExponential(2);
+    }
+
     return Number(value.toPrecision(6)).toLocaleString("en-GB", {
         maximumFractionDigits: 6
     });
@@ -113,7 +121,7 @@ export function drawLineChart(canvas, {
     const xStep = niceStep(maximumX, width < 350 ? 3 : 5);
     const xMax = Math.max(xStep, Math.ceil(maximumX / xStep) * xStep);
 
-    const automaticYStep = niceStep(maximumY - yMin);
+    const automaticYStep = niceStep(maximumY - yMin, 4, 0);
 
     const upperY = yMax ?? (
         yMin + Math.max(

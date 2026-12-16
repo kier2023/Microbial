@@ -2,6 +2,7 @@ import { drawWorld } from "../rendering/Renderer.js";
 import { findOrganismAtPointer } from "./OrganismSelection.js";
 import { SpecimenInspector } from "./SpecimenInspector.js";
 import { AncestryExplorer } from "./AncestryExplorer.js";
+import { EnvironmentalHeatmap } from "../rendering/EnvironmentalHeatmap.js";
 
 export class EcosystemView {
     constructor(simulation) {
@@ -14,6 +15,24 @@ export class EcosystemView {
         this.ancestry = new AncestryExplorer();
         this.selectedOrganism = null;
         this.worldRenderState = null;
+
+        this.heatmap = new EnvironmentalHeatmap();
+
+        this.environmentModeControl = document.getElementById("environment-mode");
+        this.environmentLegends = document.getElementById("environment-legends");
+        this.nutrientLegend = document.getElementById("nutrient-legend");
+        this.wasteLegend = document.getElementById("waste-legend");
+        this.toxinLegend = document.getElementById("toxin-legend");
+
+        this.environmentMode = this.environmentModeControl.value;
+
+        this.environmentModeControl.addEventListener("change", () => {
+            this.environmentMode = this.environmentModeControl.value;
+
+            this.updateEnvironmentLegend();
+        });
+
+        this.updateEnvironmentLegend();
 
         this.canvas.width = this.simulation.world.width;
         this.canvas.height = this.simulation.world.height;
@@ -49,7 +68,7 @@ export class EcosystemView {
 
         this.selectedOrganism = organism;
 
-        this.inspector.select(organism);
+        this.inspector.select(organism, this.simulation.world.environment);
     }
 
     clearSelection() {
@@ -57,8 +76,17 @@ export class EcosystemView {
     }
 
     updateBiology() {
-        this.inspector.updateBiology();
+        this.inspector.updateBiology(this.simulation.world.environment);
         this.ancestry.update(this.simulation.world);
+    }
+
+    updateEnvironmentLegend() {
+        const mode = this.environmentMode;
+
+        this.environmentLegends.hidden = mode === "ecosystem";
+        this.nutrientLegend.hidden = mode !== "nutrients" && mode !== "combined";
+        this.wasteLegend.hidden = mode !== "waste" && mode !== "combined";
+        this.toxinLegend.hidden = mode !== "toxins" && mode !== "combined";
     }
 
     renderWorld() {
@@ -69,17 +97,24 @@ export class EcosystemView {
             world.tick,
             this.selectedOrganism,
             this.canvas.width,
-            this.canvas.height
+            this.canvas.height,
+            this.environmentMode
         ];
 
         if (this.worldRenderState && state.every((value, index) => value === this.worldRenderState[index])) {
             return;
         }
 
+        const environmentalLayer = this.heatmap.render(
+            world,
+            this.environmentMode
+        );
+
         drawWorld(
             this.ctx,
             world,
-            this.selectedOrganism
+            this.selectedOrganism,
+            environmentalLayer
         );
 
         this.worldRenderState = state;

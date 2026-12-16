@@ -27,9 +27,14 @@ export class Organism {
 
         this.alive = true;
         this.deathCause = null;
+        this.cellularDamage = 0;
+        this.lastToxinExposure = null;
 
         this.offspringCount = 0;
         this.foodConsumed = 0;
+        this.substrateConsumed = 0;
+        this.assimilatedSubstrate = 0;
+        this.substrateExcreted = 0;
         this.distanceTravelled = 0;
     }
 
@@ -57,6 +62,10 @@ export class Organism {
         return this.genome.get("lifespan");
     }
 
+    get toxicity() {
+        return this.genome.get("toxicity");
+    }
+
     get colour() {
         return this.genome.colour;
     }
@@ -70,7 +79,11 @@ export class Organism {
     }
 
     get canReproduce() {
-        return this.alive && this.mature && this.energy >= CONFIG.organism.reproductionEnergy;
+        const minimumBiomass = Organism.biomassForSize(
+            CONFIG.genetics.traits.size.min
+        );
+
+        return this.alive && this.mature && this.energy >= CONFIG.organism.reproductionEnergy && this.assimilatedSubstrate >= minimumBiomass;
     }
 
     get reproductionProbability() {
@@ -164,10 +177,43 @@ export class Organism {
             }
 
             if (Math.hypot(dx, dy) <= reach) {
+                const previousEnergy = this.energy;
+
                 this.eat(food.energy);
+                this.assimilate(food.mass, this.energy - previousEnergy, world);
+
                 world.food.splice(i, 1);
+
                 return;
             }
+        }
+    }
+
+    applyToxinExposure(concentration) {
+        if (!this.alive) {
+            return;
+        }
+
+        this.lastToxinExposure = concentration;
+
+        const {
+            exposureThreshold,
+            damageRate,
+            recoveryRate,
+            maximumDamage
+        } = CONFIG.toxicology;
+
+        if (concentration > exposureThreshold) {
+            const exposure = concentration - exposureThreshold;
+            const damage = exposure * damageRate;
+
+            this.cellularDamage = Math.min(maximumDamage, this.cellularDamage + damage);
+        } else {
+            this.cellularDamage = Math.max(0, this.cellularDamage - recoveryRate);
+        }
+
+        if (this.cellularDamage >= maximumDamage) {
+            this.die("toxicity");
         }
     }
 
@@ -184,17 +230,21 @@ export class Organism {
         }
 
         this.move(world);
+
+        this.applyToxinExposure(world.environment.getToxinsAt(this.x, this.y));
+
+        if (!this.alive) {
+            return;
+        }
+
         this.feed(world);
 
         const sizeCost = this.size / 5.5;
         const movementCost = this.speed ** 2 * 0.015;
         const perceptionCost = this.perception * 0.0003;
+        const energyCost = this.metabolism * sizeCost + movementCost + perceptionCost;
 
-        const energyCost = this.metabolism * sizeCost
-            + movementCost
-            + perceptionCost;
-
-        this.consumeEnergy(energyCost);
+        this.metabolise(energyCost, world);
     }
 
     consumeEnergy(amount) {
@@ -207,6 +257,22 @@ export class Organism {
         if (this.energy <= 0) {
             this.die("starvation");
         }
+    }
+
+    assimilate(mass, energyGained, world) {
+        const assimilated = mass * CONFIG.metabolism.assimilationEfficiency;
+        const fuel = mass * CONFIG.metabolism.fuelFraction;
+        const retainedFuel = Organism.fuelSubstrateForEnergy(energyGained);
+
+        const retained = assimilated - fuel;
+        const excreted = mass - retained - retainedFuel;
+
+        this.substrateConsumed += mass;
+        this.assimilatedSubstrate += retained;
+        this.substrateExcreted += excreted;
+
+        world.totalConsumedSubstrate += mass;
+        world.environment.depositWaste(this.x, this.y, excreted);
     }
 
     eat(amount) {
@@ -225,5 +291,32 @@ export class Organism {
 
         this.alive = false;
         this.deathCause = cause;
+    }
+
+    static biomassForSize(size) {
+        return CONFIG.metabolism.referenceBiomass * (size / 5.5);
+    }
+
+    get biomass() {
+        return Organism.biomassForSize(this.size);
+    }
+
+    static fuelSubstrateForEnergy(energy) {
+        return energy / CONFIG.food.energyValue * CONFIG.food.substrateMass * CONFIG.metabolism.fuelFraction;
+    }
+
+    get fuelSubstrate() {
+        return Organism.fuelSubstrateForEnergy(this.energy);
+    }
+
+    metabolise(amount, world) {
+        const previousFuel = this.fuelSubstrate;
+
+        this.consumeEnergy(amount);
+
+        const waste = previousFuel - this.fuelSubstrate;
+
+        world.environment.depositWaste(this.x, this.y, waste);
+        world.totalMetabolicWaste += waste;
     }
 }

@@ -919,6 +919,31 @@ The absence of these activities does not invalidate the completed benchmarks, bu
   <img src="../assets/branding/divider.svg" alt="" width="100%">
 </div>
 
+### 16.4 Adaptation environmental regression
+
+The Genesis performance results above are historical comparisons and are not new benchmarks of the Adaptation engine.
+
+On the feature branch at commit `4407d3b`, a headless JavaScript regression harness loaded the actual source modules and ran five independent deterministic simulations using a 32-bit linear congruential generator (multiplier 1664525, increment 1013904223, seeds 1–5). Each run advanced up to 30,000 ticks (100 elapsed days) without altering biological parameters.
+
+| Seed | Completed ticks | Final population | Toxicity deaths | Maximum sampled substrate error |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 30,000 | 14 | 6 | 3.82e-11 |
+| 2 | 30,000 | 18 | 90 | 5.09e-11 |
+| 3 | 30,000 | 17 | 90 | 4.18e-11 |
+| 4 | 30,000 | 18 | 108 | 4.18e-11 |
+| 5 | 30,000 | 22 | 48 | 3.27e-11 |
+
+Across 150,000 ticks and 505 snapshots including genesis, daily checks verified substrate conservation, toxin production/degradation accounting, population identity, genealogical toxicity mortality, valid living cellular damage and bounded harmful coverage. Snapshot immutability, matching chart IDs and finite/null chart values were also checked. Maximum toxin accounting error was 6.47e-10 substrate units.
+
+No run reached extinction under the default configuration. A separate controlled starvation scenario temporarily disabled food formation and used one founder; it reached extinction, conserved substrate, recorded unavailable population means and retained the terminal snapshot without advancing further. A mocked DOM/canvas integration check exercised all 14 charts, unchanged-history redraw suppression, isolated genetic trait redraw and reset on restart. These checks establish correctness under the tested scenarios, not long-term survival, browser rendering correctness, scientific validity or comparative performance. The test used module evaluation in a headless JavaScript runtime rather than a full browser.
+
+<div align="center">
+  <img src="../assets/screenshots/physiology-and-substrate-charts.png" alt="Browser capture of population physiology and substrate conservation charts through five elapsed days" width="100%">
+  <p><em>A separate application capture illustrates the conservation chart with a latest absolute error of 3.64e-12 substrate units. This is visual evidence of the chart output, not an additional controlled benchmark or a substitute for browser acceptance testing.</em></p>
+</div>
+
+ Browser acceptance, longer stress tests, memory profiling and comparative performance measurements remain outstanding.
+
 ## 17. Development traceability
 
 The following commits represent significant optimisation milestones.

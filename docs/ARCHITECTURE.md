@@ -64,15 +64,20 @@ Microbial/
 │   └── PERFORMANCE.md
 ├── src/
 │   ├── engine/
+│   │   ├── CultureMedium.js
+│   │   ├── Diffusion.js
+│   │   ├── Environment.js
 │   │   ├── Food.js
 │   │   ├── Genealogy.js
 │   │   ├── Genome.js
+│   │   ├── Necromass.js
 │   │   ├── Organism.js
 │   │   ├── World.js
 │   │   ├── WorldChronicle.js
 │   │   └── WorldHistory.js
 │   ├── rendering/
 │   │   ├── ChartRenderer.js
+│   │   ├── EnvironmentalHeatmap.js
 │   │   └── Renderer.js
 │   ├── simulation/
 │   │   └── SimulationController.js
@@ -86,6 +91,7 @@ Microbial/
 │   │   ├── ChronicleFormatter.js
 │   │   ├── ConfirmationDialog.js
 │   │   ├── EcosystemView.js
+│   │   ├── EnvironmentalAnalytics.js
 │   │   ├── LineageExplorer.js
 │   │   ├── OrganismSelection.js
 │   │   ├── SimulationControls.js
@@ -316,6 +322,14 @@ The world controls their creation and replenishment, while organisms locate and 
 
 Food does not implement independent movement, reproduction or metabolism.
 
+### 6.5 Environmental resources and chemistry
+
+CultureMedium owns nutrient reserves in double-buffered Float64Array grids. Environment owns the waste and toxin grids and coordinate validation. Diffusion.js implements a conservative four-neighbour stencil with no outward flux. Aggregate totals are maintained alongside local reserves. Food creation and founder allocation require actual local substrate; food placement uses random sampling with a full-grid reservoir-sampling fallback.
+
+Necromass snapshots position, genome and retained material at death, independently of the genealogy archive. World transfers released matter into the culture medium and the two waste layers, then schedules diffusion and chemical degradation. Fully decomposed remains are removed. Living Organism instances sample toxin concentration before feeding, preserving their latest sampled exposure and accumulating or recovering cellular damage.
+
+The [environmental viewing modes](./OBSERVATION.md#31-environmental-viewing-modes) show how the grid layers are exposed to observers, and the [ecology workspace](./OBSERVATION.md#97-environmental-ecology) illustrates the historical snapshot output. These visualisations read engine state rather than modify it.
+
 ## 7. Biological execution lifecycle
 
 A biological tick represents a single advancement of the ecosystem.
@@ -337,7 +351,9 @@ flowchart TD
     J --> K
     K -->|Yes| E
     K -->|No| L[Remove deceased active organisms]
-    L --> M[Replenish food if scheduled]
+    L --> R[Decompose necromass]
+    R --> S[Diffuse and degrade toxins if scheduled]
+    S --> M[Replenish food if scheduled]
     M --> N[Evaluate historical milestones]
     N --> O[Record history when required]
     O --> P[Complete biological tick]
@@ -535,15 +551,18 @@ A historical snapshot contains:
     food,
     births,
     deaths,
+    toxicityDeaths,
     mutations,
     highestGeneration,
     lineages,
     averageTraits,
+    environment,
+    physiology,
     extinct
 }
 ```
 
-Historical statistical aggregation is performed using a single traversal of the active organism collection.
+Historical statistical aggregation uses a single traversal of active organisms plus food, necromass and environmental grid scans at snapshot time. The immutable environment object contains individual substrate stocks, cumulative fluxes, peak toxin concentration, harmful cell percentage and conservation error. The physiology object contains population mean damage and damaged/exposed shares.
 
 The same traversal accumulates functional genetic characteristics and identifies surviving founding lineages.
 
@@ -696,8 +715,8 @@ The renderer translates world state into a two-dimensional graphical representat
 
 Rendering responsibilities include:
 
-- Environmental background.
-- Food resources.
+- Environmental background and optional environmental heatmap.
+- Food resources and fading necromass.
 - Living organisms.
 - Inherited body proportions.
 - Pigmentation.
@@ -899,7 +918,7 @@ Changes to historical data and canvas dimensions may require all charts to be re
 
 Changing the selected genetic characteristic requires only the genetics chart to be redrawn.
 
-The component avoids redundant summary updates when the underlying historical information remains unchanged.
+The component avoids redundant summary updates when the underlying historical information remains unchanged. EnvironmentalAnalytics.js builds ecology datasets and summaries from the same daily snapshots. ChartRenderer supports fractional automatic axes and scientific notation for very small conservation errors. EnvironmentalHeatmap.js reuses offscreen image buffers, invalidating on world identity, tick or mode changes.
 
 ### 11.10 Evolutionary chronicle
 
@@ -1113,6 +1132,7 @@ Let:
 - $L$ represent the number of founding lineages.
 - $H$ represent recorded historical snapshots.
 - $E$ represent historical chronicle events.
+- $C$ represent environmental cells and $R$ retained necromass objects.
 
 | Operation | General complexity |
 | --- | --- |
@@ -1125,7 +1145,11 @@ Let:
 | Ancestor traversal | Proportional to ancestral depth |
 | Descendant traversal | Proportional to descendant collection size |
 | Complete genealogical record retrieval | $O(N)$ |
-| Historical statistical aggregation | $O(P)$ |
+| Scheduled environmental diffusion/degradation | $O(C)$ |
+| Necromass update | $O(R)$ |
+| Nutrient location fallback | $O(C)$ |
+| Environmental heatmap redraw | $O(C)$ |
+| Historical statistical aggregation | $O(P+F+C+R)$ |
 | Historical snapshot storage | $O(H)$ |
 | Chronicle event storage | $O(E)$ |
 | Historical chart reconstruction | Generally proportional to relevant historical data size |
