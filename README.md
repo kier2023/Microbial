@@ -488,6 +488,7 @@ Further methodology, verification results and limitations are available in the [
 | Document | Description |
 | --- | --- |
 | [Biological model](./docs/BIOLOGY.md) | Genetics, energy, reproduction, selection and extinction |
+| [Scientific methodology](./docs/METHODOLOGY.md) | The Microbial 6Q Model, experimental design and scientific integrity |
 | [Technical architecture](./docs/ARCHITECTURE.md) | Application structure, engine design and data management |
 | [Performance and verification](./docs/PERFORMANCE.md) | Comparative benchmarks and development verification |
 | [Observation guide](./docs/OBSERVATION.md) | Observing and interpreting evolutionary behaviour |
@@ -503,6 +504,10 @@ It is not a scientifically validated microbiological simulator and does not atte
 Its organisms, genetic traits, environmental conditions and evolutionary mechanisms are computational abstractions designed to explore emergent behaviour.
 
 Observations made within Microbial should be interpreted within the context of its underlying simulation rules.
+
+Biological development is guided by the [Microbial 6Q Model](./docs/METHODOLOGY.md), a scientific framework establishing six fundamental questions concerning rationale, mechanism, biological trade-offs, hypotheses, experimental verification and scientific limitations.
+
+Experimental findings are evaluated according to the available evidence, including observations that contradict anticipated evolutionary outcomes.
 
 ## Known limitations
 

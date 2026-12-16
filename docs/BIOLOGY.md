@@ -763,6 +763,7 @@ It does not provide predictive biological, ecological or medical evidence.
 
 ## 17. Further reading within Microbial
 
+- [Scientific methodology](./METHODOLOGY.md)
 - [Technical architecture](./ARCHITECTURE.md)
 - [Performance and verification](./PERFORMANCE.md)
 - [Observation guide](./OBSERVATION.md)

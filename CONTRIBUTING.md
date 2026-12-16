@@ -135,6 +135,7 @@ Avoid combining unrelated changes within a single contribution.
 Before making substantial changes, review the relevant documentation:
 
 - [Biological model](./docs/BIOLOGY.md)
+- [Scientific methodology](./docs/METHODOLOGY.md)
 - [Technical architecture](./docs/ARCHITECTURE.md)
 - [Performance and verification](./docs/PERFORMANCE.md)
 - [Observation guide](./docs/OBSERVATION.md)
@@ -244,6 +245,33 @@ Where applicable, include:
 Scientific accuracy is valuable, but Microbial is not intended to reproduce every aspect of real microbial biology.
 
 The suitability of a proposal also depends on its computational cost, compatibility with existing mechanisms and contribution to emergent behaviour.
+
+#### The Microbial 6Q Model
+
+Substantial proposals affecting biological or ecological behaviour should
+consider the six fundamental questions established by Microbial's
+scientific methodology.
+
+| Question | Consideration |
+| --- | --- |
+| Why? | Scientific rationale and investigative purpose |
+| How? | Biological or computational mechanism |
+| At what cost? | Biological trade-offs and associated constraints |
+| What do we predict? | Testable experimental hypotheses |
+| How do we verify it? | Experimental design and supporting evidence |
+| What can't we conclude? | Scientific limitations and uncertainty |
+
+The framework encourages thoughtful biological development rather
+than imposing formal academic requirements on contributors.
+
+Contributors do not require scientific qualifications, and proposals
+may begin with incomplete hypotheses or exploratory questions.
+
+Minor corrections, documentation improvements and ordinary software
+maintenance do not require a complete 6Q assessment.
+
+See the [scientific methodology](./docs/METHODOLOGY.md) for the
+complete framework and guidance on experimental investigation.
 
 ### 6.2 Avoid predetermined evolutionary outcomes
 
