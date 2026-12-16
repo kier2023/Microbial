@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+    - name: Discussions and observations
+      url: https://github.com/kier2023/Microbial/discussions
+      about: Share experiments, ask questions or explore ideas before opening an implementation issue.

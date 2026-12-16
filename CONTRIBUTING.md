@@ -40,6 +40,35 @@ Contributions are not limited to writing code.
 
 Small, thoughtful improvements are just as welcome as substantial technical contributions.
 
+### 2.1 Finding a contribution
+
+Start with [good first issues](https://github.com/kier2023/Microbial/labels/good%20first%20issue), [help wanted](https://github.com/kier2023/Microbial/labels/help%20wanted), or the [roadmap](./ROADMAP.md). For observations, questions and speculative ideas, use [GitHub Discussions](https://github.com/kier2023/Microbial/discussions). For actionable work, use Issues.
+
+Comment on an issue before starting substantial work so we can agree its scope and avoid duplication. An unassigned issue is not an exclusive reservation. Small fixes are welcome without a lengthy approval process.
+
+### 2.2 Issue labels
+
+| Group | Purpose |
+| --- | --- |
+| `bug`, `enhancement`, `documentation`, `accessibility` | Nature of the contribution |
+| `research`, `performance`, `testing`, `refactoring`, `discussion` | Engineering or investigative approach |
+| `area: ...` | Biological engine, genetics, ecology, toxicology, rendering, interface, analytics, genealogy or infrastructure |
+| `difficulty: ...` | Beginner, intermediate or advanced; an estimate, not an eligibility requirement |
+| `good first issue`, `help wanted` | Discoverable contribution opportunities |
+| `status: ...` | Current stage of consideration or development |
+| `question`, `duplicate`, `invalid`, `wontfix` | Clarification or issue disposition |
+
+I use the status labels as follows:
+
+- **Proposed:** open for consideration; implementation is not yet agreed.
+- **Approved:** scope agreed and suitable for implementation.
+- **In progress:** someone is actively working on the agreed scope.
+- **Blocked:** a dependency or decision is outstanding.
+- **Needs verification:** further evidence or testing is needed.
+- **Deferred:** retained for later consideration without a delivery commitment.
+
+An issue can have several area or type labels. Difficulty describes the anticipated scope of the issue as written; research and architecture proposals are welcome before implementation. Status labels are updated as the work changes.
+
 ## 3. Project philosophy
 
 Microbial is built around autonomous artificial life.
@@ -330,6 +359,8 @@ Where relevant, verify:
 - Genealogical relationships.
 - Lineage survival and extinction.
 - Historical event registration.
+- Substrate conservation and toxin production/degradation accounting.
+- Cellular damage, recovery and terminal-state behaviour.
 
 Deterministic pseudo-random number generation may be useful when comparing biological behaviour between implementations.
 
@@ -380,7 +411,7 @@ Useful proposals describe:
 
 For substantial architectural changes or new biological systems, opening a discussion or issue before implementation is strongly encouraged.
 
-This allows contributors and maintainers to explore the proposal before significant development effort is invested.
+This allows us to explore the proposal together before significant development effort is invested.
 
 Experimental ideas are welcome, even where their eventual inclusion remains uncertain.
 
@@ -505,9 +536,9 @@ A declined contribution is not necessarily a reflection of the contributor's abi
 
 A technically sound feature may still be unsuitable for the official project's direction.
 
-### 14.3 Maintainer discretion
+### 14.3 Project direction
 
-The project maintainer retains final discretion over:
+I retain final discretion over:
 
 - Pull request acceptance.
 - Architectural direction.
@@ -519,7 +550,7 @@ The project maintainer retains final discretion over:
 
 No contribution is automatically included in an official release.
 
-Even after a contribution has been merged, its inclusion in a particular release remains subject to release readiness and maintainer approval.
+Even after a contribution has been merged, I decide its release inclusion according to release readiness.
 
 Microbial aims to encourage open participation while maintaining a coherent, reliable and technically considered official distribution.
 
@@ -540,7 +571,7 @@ Open-source collaboration does not require every experiment to become part of th
 
 ## 15. Official releases
 
-Official Microbial releases represent versions approved for public distribution by the project maintainer.
+Official Microbial releases represent versions I have approved for public distribution.
 
 A release may contain:
 
@@ -553,17 +584,17 @@ A release may contain:
 
 Accepted contributions may be included in the changelog or otherwise attributed through the project's development history.
 
-The timing and contents of official releases remain at the maintainer's discretion.
+I determine the timing and contents of official releases.
 
 Unreleased development branches and independent forks should not be represented as official Microbial releases.
 
 ## 16. Security concerns
 
-Contributors should avoid publicly disclosing vulnerabilities that could expose users or compromise the integrity of the official project before the maintainer has had a reasonable opportunity to investigate.
+Contributors should avoid publicly disclosing vulnerabilities that could expose users or compromise the integrity of the official project before I have had a reasonable opportunity to investigate.
 
 Where GitHub private vulnerability reporting is available, use that mechanism.
 
-Otherwise, seek an appropriate private reporting channel through the project maintainer.
+Otherwise, contact me privately through a suitable channel. See [security guidance](./SECURITY.md).
 
 Security-related contributions should explain the relevant risk and proposed mitigation without unnecessarily exposing sensitive information.
 
@@ -584,7 +615,7 @@ Disagreement about an implementation, scientific interpretation or architectural
 
 Harassment, discriminatory behaviour, personal attacks, deliberate disruption and malicious contributions are not acceptable.
 
-The project maintainer may moderate participation where necessary to protect constructive collaboration and the integrity of the project.
+I may moderate participation where necessary to protect constructive collaboration and the integrity of the project. See the [code of conduct](./CODE_OF_CONDUCT.md).
 
 ## 18. Licensing and attribution
 
@@ -614,13 +645,13 @@ There is no guaranteed response time for:
 - Development discussions.
 - Release requests.
 
-Contributions will be reviewed according to their relevance, complexity and maintainer availability.
+I'll review contributions according to their relevance, complexity and my availability.
 
 Patience and constructive participation are appreciated.
 
-## 20. Project maintainer
+## 20. About the author
 
-Microbial is created and maintained by **Kieron Skelton**.
+I'm **Kieron Skelton**, the creator of Microbial.
 
 The project welcomes collaborative development, independent experimentation and constructive contributions from the wider artificial life and software engineering communities.
 
