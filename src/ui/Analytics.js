@@ -1,6 +1,7 @@
 import { CONFIG } from "../config.js";
 import { drawLineChart } from "../rendering/ChartRenderer.js";
 import { buildHistoricalSummary } from "./AnalyticsSummary.js";
+import { buildEnvironmentalCharts, buildEnvironmentalSummary } from "./EnvironmentalAnalytics.js";
 
 const GENETIC_TRAITS = Object.freeze({
     speed: "Mean inherited movement speed.",
@@ -8,7 +9,8 @@ const GENETIC_TRAITS = Object.freeze({
     metabolism: "Mean baseline metabolic cost.",
     perception: "Mean environmental detection range.",
     fertility: "Mean reproductive probability multiplier.",
-    lifespan: "Mean inherited lifespan in ticks."
+    lifespan: "Mean inherited lifespan in ticks.",
+    toxicity: "Mean inherited fraction of decomposition waste converted into toxic substrate."
 });
 
 export function buildEcosystemCharts(snapshots) {
@@ -50,6 +52,14 @@ export function buildEcosystemCharts(snapshots) {
                     points: points((snapshot, index) => index === 0
                         ? null
                         : snapshot.deaths - snapshots[index - 1].deaths
+                    )
+                },
+                {
+                    label: "Toxicity deaths",
+                    colour: "#b985cb",
+                    points: points((snapshot, index) => index === 0
+                        ? null
+                        : snapshot.toxicityDeaths - snapshots[index - 1].toxicityDeaths
                     )
                 }
             ]
@@ -101,12 +111,18 @@ export class Analytics {
             recordedDays: document.getElementById("analytics-days")
         };
 
+        this.environmentSummaryElements = Object.fromEntries(
+            ["nutrients", "toxins", "toxicityDeaths", "totalSubstrate", "conservationError"]
+                .map(key => [key, document.getElementById(`ecology-${key}`)])
+        );
+
         const ids = [
             "population-chart",
             "food-chart",
             "mortality-chart",
             "lineage-chart",
-            "genetics-chart"
+            "genetics-chart",
+            ...Object.keys(buildEnvironmentalCharts([]))
         ];
 
         this.canvases = Object.fromEntries(
@@ -150,9 +166,10 @@ export class Analytics {
         this.history = history;
         this.snapshotCount = history.length;
 
-        this.chartOptions = buildEcosystemCharts(
-            history.snapshots
-        );
+        this.chartOptions = {
+            ...buildEcosystemCharts(history.snapshots),
+            ...buildEnvironmentalCharts(history.snapshots)
+        };
 
         this.chartOptions["genetics-chart"] = buildGeneticsChart(
             history.snapshots,
@@ -160,6 +177,7 @@ export class Analytics {
         );
 
         this.updateSummary();
+        this.updateEnvironmentalSummary();
 
         this.scheduleRedraw();
     }
@@ -176,6 +194,24 @@ export class Analytics {
             });
 
             const element = this.summaryElements[key];
+
+            if (element.textContent !== text) {
+                element.textContent = text;
+            }
+        }
+    }
+
+    updateEnvironmentalSummary() {
+        const summary = buildEnvironmentalSummary(this.history.snapshots);
+
+        for (const [key, value] of Object.entries(summary)) {
+            const text = value === null ? "-" : key === "conservationError"
+                ? value.toExponential(2)
+                : value.toLocaleString("en-GB", {
+                    maximumFractionDigits: 4
+                });
+
+            const element = this.environmentSummaryElements[key];
 
             if (element.textContent !== text) {
                 element.textContent = text;
