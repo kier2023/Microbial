@@ -28,9 +28,13 @@ Changes that alter evolutionary behaviour will be explicitly identified where ap
 
 ## Unreleased
 
-### Planned release — 1.1.0 Adaptation
+No changes recorded yet.
 
-Pending maintainer acceptance and browser verification.
+## [1.1.0] — 2026-12-16
+
+**Release designation:** Adaptation
+
+With Adaptation, I have expanded Microbial into a spatially distributed ecological system. Organisms now reshape the environment through resource consumption, metabolism and decomposition, leaving consequences that persist beyond their own lifetimes.
 
 ### Added — Environmental engine
 
@@ -53,7 +57,7 @@ Pending maintainer acceptance and browser verification.
 
 ### Verification and limitations
 
-Five deterministic headless runs completed 30,000 ticks each, with 505 sampled snapshots including genesis and 342 recorded toxicity deaths. Maximum sampled substrate error was 5.10e-11 units. Browser acceptance and comparative performance benchmarking remain outstanding. Matter conservation does not imply energy conservation; explicit energy sourcing, evolved immunity and post-extinction environmental advancement remain future work.
+Five deterministic headless runs completed 30,000 ticks each, with 505 sampled snapshots including genesis and 342 recorded toxicity deaths. Maximum sampled substrate error was 5.10e-11 units. Manual localhost checks and application captures demonstrate the new observation features; a complete final browser regression record and comparative performance benchmarking remain outstanding. Matter conservation does not imply energy conservation; explicit energy sourcing, evolved immunity and post-extinction environmental advancement remain future work.
 
 ## [1.0.0] — 2026-12-15
 
@@ -404,7 +408,7 @@ The initial public documentation includes:
 
 Microbial welcomes contributions from anyone interested in artificial life, software engineering, computational biology or emergent evolutionary behaviour.
 
-Contribution acceptance and inclusion in official releases remain subject to maintainer review, technical quality, biological integrity and compatibility with the project's direction.
+I review contributions for technical quality, biological integrity and compatibility with the project's direction before accepting them for official releases.
 
 ### Known limitations
 
@@ -463,7 +467,7 @@ Each official release will document its significant changes, compatibility impli
 
 ## Release governance
 
-Official Microbial releases are approved by the project maintainer.
+I approve official Microbial releases.
 
 Community contributions, experimental features and development changes may be considered for inclusion following appropriate review.
 
