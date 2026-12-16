@@ -561,11 +561,15 @@ flowchart TD
     D -->|Yes| E[Death by old age]
     D -->|No| F[Environmental perception]
     F --> G[Movement]
-    G --> H[Feeding opportunity]
+    G --> T[Environmental exposure]
+    T --> U{Fatal cellular damage?}
+    U -->|Yes| V[Death by toxicity]
+    U -->|No| H[Feeding opportunity]
+    V --> Q
     H --> I[Metabolic expenditure]
     I --> J{Energy depleted?}
     J -->|Yes| K[Death by starvation]
-    J -->|No| L{Mature and sufficient energy?}
+    J -->|No| L{Mature with sufficient energy and substrate?}
     L -->|No| C
     L -->|Yes| M{Reproductive assessment}
     M -->|Unsuccessful| C

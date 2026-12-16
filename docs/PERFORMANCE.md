@@ -935,7 +935,7 @@ On the feature branch at commit `4407d3b`, a headless JavaScript regression harn
 
 Across 150,000 ticks and 505 snapshots including genesis, daily checks verified substrate conservation, toxin production/degradation accounting, population identity, genealogical toxicity mortality, valid living cellular damage and bounded harmful coverage. Snapshot immutability, matching chart IDs and finite/null chart values were also checked. Maximum toxin accounting error was 6.47e-10 substrate units.
 
-No run reached extinction. These checks establish correctness under the tested scenarios, not long-term survival, browser rendering correctness, scientific validity or comparative performance. The test used module evaluation in a headless JavaScript runtime rather than a full browser. Browser acceptance, longer stress tests, memory profiling and comparative performance measurements remain outstanding.
+No run reached extinction under the default configuration. A separate controlled starvation scenario temporarily disabled food formation and used one founder; it reached extinction, conserved substrate, recorded unavailable population means and retained the terminal snapshot without advancing further. A mocked DOM/canvas integration check exercised all 14 charts, unchanged-history redraw suppression, isolated genetic trait redraw and reset on restart. These checks establish correctness under the tested scenarios, not long-term survival, browser rendering correctness, scientific validity or comparative performance. The test used module evaluation in a headless JavaScript runtime rather than a full browser. Browser acceptance, longer stress tests, memory profiling and comparative performance measurements remain outstanding.
 
 ## 17. Development traceability
 

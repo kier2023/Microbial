@@ -266,9 +266,12 @@ There are no tools for spawning organisms, modifying genomes or artificially sus
 flowchart TD
     A[Birth] --> B[Inherited Genome]
     B --> C[Environmental Perception]
-    C --> D[Movement and Feeding]
-    D --> T[Environmental exposure before feeding]
-    T --> E[Energy Consumption]
+    C --> D[Movement]
+    D --> T[Environmental exposure]
+    T --> V{Fatal cellular damage?}
+    V -->|Yes| G
+    V -->|No| U[Feeding]
+    U --> E[Energy Consumption]
     E --> F{Alive?}
     F -->|No| G[Death]
     F -->|Yes| H{Eligible for reproduction?}
