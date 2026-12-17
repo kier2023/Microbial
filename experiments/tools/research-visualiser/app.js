@@ -1,0 +1,491 @@
+import { parseResearchData } from "./DataParser.js";
+import { createChartData } from "./ChartData.js";
+import { renderChart } from "./ChartRenderer.js";
+import { exportPng, exportCsv } from "./ImageExporter.js";
+
+const element = id => document.getElementById(id);
+
+let dataset = null;
+let currentChart = null;
+let renderPending = false;
+let importVersion = 0;
+
+function status(id, message, error = false) {
+    const target = element(id);
+
+    target.textContent = message;
+    target.classList.toggle("error", error);
+}
+
+function populateSelect(id, options, selected) {
+    const select = element(id);
+
+    select.replaceChildren();
+
+    for (const item of options) {
+        const option = document.createElement("option");
+
+        option.value = item.value;
+        option.textContent = item.label;
+
+        select.append(option);
+    }
+
+    if (options.some(option => option.value === selected)) {
+        select.value = selected;
+    }
+}
+
+function readableField(field) {
+    if (field === "elapsedDays") {
+        return "Elapsed biological days";
+    }
+
+    if (field === "controlDays") {
+        return "Control";
+    }
+
+    if (field === "experimentalDays") {
+        return "Experimental";
+    }
+
+    const text = field.split(".").at(-1).replace(/([a-z])([A-Z])/g, "$1 $2");
+
+    return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function selectedTable() {
+    return dataset?.tables.find(
+        table => table.id === element("dataset").value
+    );
+}
+
+function selectedYFields() {
+    return [
+        ...element("y-fields").querySelectorAll("input:checked")
+    ].map(input => input.value);
+}
+
+function configureXAxis(preferred) {
+    const table = selectedTable();
+
+    const categorical = element("chart-type").value === "bar";
+
+    const columns = table.columns.filter(column =>
+        categorical ? ["number", "string", "boolean"].includes(column.type) : column.type === "number"
+    );
+
+    populateSelect(
+        "x-field",
+        columns.map(column => ({
+            value: column.field,
+            label: column.field
+        })),
+        preferred
+    );
+}
+
+function configureYFields(preferred) {
+    const container = element("y-fields");
+
+    container.replaceChildren();
+
+    for (const column of selectedTable().columns) {
+        if (column.type !== "number") {
+            continue;
+        }
+
+        const label = document.createElement("label");
+        label.className = "checkbox";
+
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+        checkbox.value = column.field;
+        checkbox.checked = preferred.includes(column.field);
+
+        const text = document.createElement("span");
+        text.textContent = column.field;
+
+        label.append(checkbox, text);
+        container.append(label);
+    }
+}
+
+function updateAxisLabels() {
+    const xField = element("x-field").value;
+    const yFields = selectedYFields();
+
+    element("x-label").value = readableField(xField);
+
+    const durationFields = [
+        "controlDays",
+        "experimentalDays",
+        "completedDays"
+    ];
+
+    if (yFields.length > 0 && yFields.every(field => durationFields.includes(field))) {
+        element("y-label").value = "Survival duration (biological days)";
+    } else if (yFields.length === 1 && yFields[0] === "survivalDifferenceDays") {
+        element("y-label").value = "Survival difference (biological days)";
+    } else if (yFields.length === 1 && yFields[0] === "snapshot.population") {
+        element("y-label").value = "Living organisms";
+    } else {
+        element("y-label").value = yFields.map(readableField).join(", ");
+    }
+
+    if (yFields.length === 1 && yFields[0] === "snapshot.environment.nutrients") {
+        element("figure-title").value = "Environmental nutrient depletion";
+        element("y-label").value = "Substrate units";
+    } else if (yFields.length === 1 && yFields[0] === "snapshot.population") {
+        element("figure-title").value = "Population through biological time";
+    }
+
+    if (yFields.length === 1 && yFields[0] === "survivalPercent") {
+        element("figure-title").value = "Ecosystem survival curves";
+        element("y-label").value = "Surviving ecosystems (%)";
+    }
+}
+
+function configureTable() {
+    const table = selectedTable();
+
+    let xField;
+    let yFields;
+    let group;
+
+    if (table.id === "survival") {
+        element("chart-type").value = "step";
+        xField = "elapsedDays";
+        yFields = ["survivalPercent"];
+        group = "group";
+        element("figure-title").value = "Ecosystem survival curves";
+    } else if (table.id === "observations") {
+        element("chart-type").value = "line";
+        xField = "elapsedDays";
+        yFields = ["snapshot.population"];
+        group = "group";
+        element("figure-title").value = "Population through biological time";
+    } else if (table.id === "comparisons") {
+        element("chart-type").value = "bar";
+        xField = "seed";
+        yFields = ["controlDays", "experimentalDays"];
+        group = "";
+        element("figure-title").value = "Paired ecosystem survival";
+    } else {
+        element("chart-type").value = "bar";
+        xField = "seed";
+        yFields = ["completedDays"];
+        group = "group";
+        element("figure-title").value = "Experimental ecosystem longevity";
+    }
+
+    configureXAxis(xField);
+    configureYFields(yFields);
+
+    populateSelect(
+        "group-field",
+        [
+            { value: "", label: "None" },
+            ...table.columns
+                .filter(column =>
+                    ["number", "string", "boolean"].includes(column.type)
+                )
+                .map(column => ({
+                    value: column.field,
+                    label: column.field
+                }))
+        ],
+        group
+    );
+
+    element("figure-subtitle").value = dataset.label;
+
+    updateAxisLabels();
+    requestRender();
+}
+
+async function loadFile(file) {
+    if (!file) {
+        return;
+    }
+
+    const version = ++importVersion;
+
+    if (file.size > 30 * 1024 * 1024) {
+        status(
+            "import-status",
+            "The selected JSON file exceeds 30 MB.",
+            true
+        );
+
+        return;
+    }
+
+    try {
+        const input = await file.text();
+
+        if (version !== importVersion) {
+            return;
+        }
+
+        dataset = parseResearchData(input);
+
+        populateSelect(
+            "dataset",
+            dataset.tables.map(table => ({
+                value: table.id,
+                label: table.label
+            })),
+            dataset.type === "paired-seed" ? "observations" : "comparisons"
+        );
+
+        element("controls").disabled = false;
+        element("empty-state").hidden = true;
+
+        status("import-status", `Loaded ${file.name}`);
+
+        configureTable();
+    } catch (error) {
+        status("import-status", error.message, true);
+    }
+}
+
+function getReferences() {
+    const references = [];
+
+    for (const axis of ["x", "y"]) {
+        const value = element(`reference-${axis}`).value;
+
+        if (value !== "") {
+            references.push({
+                axis,
+                value: Number(value),
+                label: element(`reference-${axis}-label`).value
+            });
+        }
+    }
+
+    return references;
+}
+
+function getSeriesLabels(data) {
+    return data.series.map(series => {
+        const field = readableField(series.field);
+
+        if (data.groupField) {
+            const group = series.group === null ? "Missing group" : readableField(String(series.group));
+            return data.yFields.length === 1 ? group : `${group} — ${field}`;
+        }
+
+        return field;
+    });
+}
+
+function renderDataTable(data, labels) {
+    const body = element("data-rows");
+
+    body.replaceChildren();
+
+    let total = 0;
+    let shown = 0;
+
+    data.series.forEach((series, index) => {
+        for (const point of series.points) {
+            total++;
+
+            if (shown >= 100) {
+                continue;
+            }
+
+            const row = document.createElement("tr");
+
+            for (const value of [
+                labels[index],
+                point.x,
+                point.y ?? "—"
+            ]) {
+                const cell = document.createElement("td");
+                cell.textContent = String(value);
+                row.append(cell);
+            }
+
+            body.append(row);
+
+            shown++;
+        }
+    });
+
+    status(
+        "table-status",
+        `Showing ${shown} of ${total} observations. CSV includes all observations.`
+    );
+
+    element("table-panel").hidden = false;
+}
+
+function exportFilename(extension) {
+    const title = element("figure-title").value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+    return `${title || "microbial-research-figure"}.${extension}`;
+}
+
+function drawFigure() {
+    renderPending = false;
+
+    if (!dataset) {
+        return;
+    }
+
+    try {
+        const table = selectedTable();
+
+        const type = element("chart-type").value;
+        const xField = element("x-field").value;
+        const yFields = selectedYFields();
+        const groupField = element("group-field").value || null;
+
+        const isSurvivalFigure =
+            table.id === "survival"
+            && type === "step"
+            && xField === "elapsedDays"
+            && groupField === "group"
+            && yFields.length === 1
+            && yFields[0] === "survivalPercent";
+
+        const specification = {
+            type,
+            xField,
+            yFields,
+            groupField,
+            censorField: isSurvivalFigure ? "censored" : null
+        };
+
+        const data = createChartData(
+            table,
+            specification
+        );
+
+        const labels = getSeriesLabels(data);
+
+        const width = element("figure-width").valueAsNumber;
+        const height = element("figure-height").valueAsNumber;
+
+        if (!Number.isInteger(width) || !Number.isInteger(height) || width < 640 || width > 1600 || height < 360 || height > 1000) {
+            throw new Error("Invalid figure dimensions.");
+        }
+
+        renderChart(element("chart"), data, {
+            title: element("figure-title").value,
+            subtitle: element("figure-subtitle").value,
+            xLabel: element("x-label").value,
+            yLabel: element("y-label").value,
+            theme: element("theme").value,
+            zeroBaseline: element("zero-baseline").checked,
+            yRange: isSurvivalFigure ? { min: 0, max: 100 } : null,
+            markers: isSurvivalFigure ? false : element("markers").checked ? "auto" : false,
+            references: getReferences(),
+            width,
+            height,
+            resolution: Number(element("resolution").value),
+            seriesLabels: labels
+        });
+
+        currentChart = data;
+
+        element("figure-container").hidden = false;
+        element("export-png").disabled = false;
+        element("export-csv").disabled = false;
+
+        const canvas = element("chart");
+
+        status(
+            "chart-status",
+            `${canvas.width} × ${canvas.height} pixels · `
+            + `${data.series.length} series · `
+            + `${data.missing.y} missing Y-axis values · `
+            + `${data.missing.x} excluded X-axis values`
+        );
+
+        renderDataTable(data, labels);
+
+    } catch (error) {
+        currentChart = null;
+
+        element("figure-container").hidden = true;
+        element("table-panel").hidden = true;
+        element("export-png").disabled = true;
+        element("export-csv").disabled = true;
+
+        status("chart-status", error.message, true);
+    }
+}
+
+function requestRender() {
+    currentChart = null;
+
+    element("export-png").disabled = true;
+    element("export-csv").disabled = true;
+
+    if (!renderPending) {
+        renderPending = true;
+
+        requestAnimationFrame(drawFigure);
+    }
+}
+
+element("file-input").addEventListener("change", event => {
+    loadFile(event.target.files[0]);
+});
+
+const dropZone = element("drop-zone");
+
+dropZone.addEventListener("dragover", event => {
+    event.preventDefault();
+    dropZone.classList.add("dragging");
+});
+
+dropZone.addEventListener("dragleave", () => {
+    dropZone.classList.remove("dragging");
+});
+
+dropZone.addEventListener("drop", event => {
+    event.preventDefault();
+    dropZone.classList.remove("dragging");
+
+    loadFile(event.dataTransfer.files[0]);
+});
+
+element("dataset").addEventListener("change", configureTable);
+
+element("chart-type").addEventListener("change", () => {
+    configureXAxis(element("x-field").value);
+    updateAxisLabels();
+    requestRender();
+});
+
+element("x-field").addEventListener("change", updateAxisLabels);
+element("y-fields").addEventListener("change", updateAxisLabels);
+
+element("controls").addEventListener("input", requestRender);
+element("controls").addEventListener("change", requestRender);
+
+element("export-png").addEventListener("click", async () => {
+    try {
+        await exportPng(
+            element("chart"),
+            exportFilename("png")
+        );
+    } catch (error) {
+        status("chart-status", error.message, true);
+    }
+});
+
+element("export-csv").addEventListener("click", () => {
+    if (currentChart) {
+        exportCsv(
+            currentChart,
+            exportFilename("csv")
+        );
+    }
+});

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Microbial — Research Visualiser</title>
+
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+
+    <header class="app-header">
+        <div>
+            <h1>Microbial <span>Research Visualiser</span></h1>
+            <p>Scientific figure composer</p>
+        </div>
+
+        <div class="header-actions">
+            <button id="export-csv" disabled>Export CSV</button>
+            <button id="export-png" class="primary" disabled>Export PNG</button>
+        </div>
+    </header>
+
+    <main class="workspace">
+
+        <aside class="sidebar">
+
+            <section class="panel">
+                <h2>Research data</h2>
+
+                <div id="drop-zone" class="drop-zone">
+                    <label for="file-input">Import research JSON</label>
+
+                    <input
+                        id="file-input"
+                        type="file"
+                        accept=".json,application/json"
+                    >
+
+                    <p>Choose or drop a JSON file here.</p>
+                </div>
+
+                <p id="import-status" role="status">
+                    No dataset loaded.
+                </p>
+            </section>
+
+            <fieldset id="controls" disabled>
+
+                <section class="panel">
+                    <h2>Chart configuration</h2>
+
+                    <label for="dataset">Dataset</label>
+                    <select id="dataset"></select>
+
+                    <label for="chart-type">Chart type</label>
+
+                    <select id="chart-type">
+                        <option value="line">Time series / line</option>
+                        <option value="bar">Bar chart</option>
+                        <option value="scatter">Scatter plot</option>
+                        <option value="step">Step chart / survival curve</option>
+                    </select>
+
+                    <label for="x-field">X-axis variable</label>
+                    <select id="x-field"></select>
+
+                    <span class="field-label">Y-axis variables</span>
+
+                    <div id="y-fields" class="variable-list"></div>
+
+                    <label for="group-field">Group by</label>
+                    <select id="group-field"></select>
+                </section>
+
+                <section class="panel">
+                    <h2>Figure appearance</h2>
+
+                    <label for="figure-title">Title</label>
+                    <input id="figure-title" type="text">
+
+                    <label for="figure-subtitle">Subtitle</label>
+                    <input id="figure-subtitle" type="text">
+
+                    <label for="x-label">X-axis label</label>
+                    <input id="x-label" type="text">
+
+                    <label for="y-label">Y-axis label</label>
+                    <input id="y-label" type="text">
+
+                    <label for="theme">Figure theme</label>
+
+                    <select id="theme">
+                        <option value="light">Publication light</option>
+                        <option value="dark">Microbial dark</option>
+                    </select>
+
+                    <label class="checkbox">
+                        <input id="zero-baseline" type="checkbox" checked>
+                        Include zero on Y-axis
+                    </label>
+
+                    <label class="checkbox">
+                        <input id="markers" type="checkbox" checked>
+                        Show observation markers
+                    </label>
+                </section>
+
+                <section class="panel">
+                    <h2>Reference lines</h2>
+
+                    <label for="reference-y">Horizontal threshold</label>
+
+                    <input
+                        id="reference-y"
+                        type="number"
+                        step="any"
+                        placeholder="e.g. 4000"
+                    >
+
+                    <label for="reference-y-label">Annotation</label>
+                    <input id="reference-y-label" type="text">
+
+                    <label for="reference-x">Vertical event</label>
+
+                    <input
+                        id="reference-x"
+                        type="number"
+                        step="any"
+                        placeholder="e.g. 164.6"
+                    >
+
+                    <label for="reference-x-label">Annotation</label>
+                    <input id="reference-x-label" type="text">
+                </section>
+
+                <section class="panel">
+                    <h2>Export dimensions</h2>
+
+                    <div class="dimensions">
+                        <div>
+                            <label for="figure-width">Width</label>
+
+                            <input
+                                id="figure-width"
+                                type="number"
+                                min="640"
+                                max="1600"
+                                value="1100"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="figure-height">Height</label>
+
+                            <input
+                                id="figure-height"
+                                type="number"
+                                min="360"
+                                max="1000"
+                                value="600"
+                            >
+                        </div>
+                    </div>
+
+                    <label for="resolution">Pixel density</label>
+
+                    <select id="resolution">
+                        <option value="1">1× — Standard</option>
+                        <option value="2" selected>2× — High resolution</option>
+                        <option value="3">3× — Ultra resolution</option>
+                    </select>
+                </section>
+
+            </fieldset>
+
+        </aside>
+
+        <section class="preview">
+
+            <div id="empty-state" class="empty-state">
+                <h2>Import your experimental evidence</h2>
+                <p>Load a paired summary or individual seed JSON file.</p>
+            </div>
+
+            <div id="figure-container" class="figure-container" hidden>
+
+                <canvas
+                    id="chart"
+                    aria-label="Scientific research figure"
+                    role="img"
+                ></canvas>
+
+            </div>
+
+            <p id="chart-status" role="status"></p>
+
+            <section id="table-panel" class="panel" hidden>
+
+                <h2>Figure data</h2>
+
+                <p id="table-status"></p>
+
+                <div class="table-scroll">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Series</th>
+                                <th scope="col">X</th>
+                                <th scope="col">Y</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="data-rows"></tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="./app.js"></script>
+
+</body>
+
+</html>
