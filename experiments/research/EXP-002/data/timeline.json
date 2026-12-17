@@ -1,0 +1,77 @@
+{
+  "source": "Original PowerShell post-mortem, displayed precision retained; mean across all ten runs at each listed day.",
+  "observations": [
+    {
+      "day": 0,
+      "samples": 10,
+      "population": 50,
+      "nutrients": 9649.4682,
+      "food": 250,
+      "waste": 0,
+      "toxins": 0
+    },
+    {
+      "day": 25,
+      "samples": 10,
+      "population": 18.3,
+      "nutrients": 8744.7772,
+      "food": 38.1,
+      "waste": 962.01,
+      "toxins": 26.1439
+    },
+    {
+      "day": 50,
+      "samples": 10,
+      "population": 18.1,
+      "nutrients": 7888.7349,
+      "food": 38.9,
+      "waste": 1829.1684,
+      "toxins": 27.5206
+    },
+    {
+      "day": 75,
+      "samples": 10,
+      "population": 18.7,
+      "nutrients": 7028.6131,
+      "food": 36,
+      "waste": 2693.2916,
+      "toxins": 27.3876
+    },
+    {
+      "day": 100,
+      "samples": 10,
+      "population": 18,
+      "nutrients": 6173.0679,
+      "food": 35.3,
+      "waste": 3560.1962,
+      "toxins": 29.718
+    },
+    {
+      "day": 125,
+      "samples": 10,
+      "population": 17.7,
+      "nutrients": 5292.9985,
+      "food": 33.7,
+      "waste": 4418.6951,
+      "toxins": 28.2329
+    },
+    {
+      "day": 150,
+      "samples": 10,
+      "population": 17.7,
+      "nutrients": 4429.8608,
+      "food": 39.7,
+      "waste": 5279.9217,
+      "toxins": 24.969
+    },
+    {
+      "day": 160,
+      "samples": 10,
+      "population": 16.8,
+      "nutrients": 4109.575,
+      "food": 32.2,
+      "waste": 5640.5547,
+      "toxins": 30.0042
+    }
+  ]
+}
