@@ -156,6 +156,7 @@ export function renderChart(canvas, data, options = {}) {
     } = options;
 
     const colours = THEMES[theme] ?? THEMES.light;
+    const categorical = data.type === "bar" || data.type === "box";
 
     canvas.width = Math.round(width * resolution);
     canvas.height = Math.round(height * resolution);
@@ -225,13 +226,27 @@ export function renderChart(canvas, data, options = {}) {
         }
     }
 
+    if (data.type === "box") {
+        context.font = "12px Arial, sans-serif";
+        context.fillStyle = colours.secondary;
+
+        for (const line of wrapText(
+            context,
+            "Box: Q1–Q3; line: median; whiskers: observed values within 1.5 × IQR fences; circles: outliers.",
+            width - 64
+        )) {
+            context.fillText(line, 32, headingY, width - 64);
+            headingY += 19;
+        }
+    }
+
     const yScale = niceDomain(
         yRange?.min ?? data.yDomain.min,
         yRange?.max ?? data.yDomain.max,
         data.type === "bar" || zeroBaseline
     );
 
-    const xScale = data.type === "bar" ? null : niceDomain(
+    const xScale = categorical ? null : niceDomain(
         data.xDomain.min,
         data.xDomain.max
     );
@@ -247,10 +262,15 @@ export function renderChart(canvas, data, options = {}) {
     // Prepare the legend.
 
     const legend = [];
+    const singleBoxSeries = data.type === "box" && data.series.length === 1;
     let legendX = 32;
     let legendRow = 0;
 
     data.series.forEach((series, index) => {
+        if (singleBoxSeries) {
+            return;
+        }
+
         const label = seriesLabels[index] ?? series.label;
 
         const itemWidth = Math.min(
@@ -278,7 +298,7 @@ export function renderChart(canvas, data, options = {}) {
         legendX += itemWidth;
     });
 
-    const legendHeight = (legendRow + 1) * 23;
+    const legendHeight = legend.length ? (legendRow + 1) * 23 : 0;
 
     const plot = {
         left: Math.max(80, widestTick + 48),
@@ -301,7 +321,7 @@ export function renderChart(canvas, data, options = {}) {
         / (yScale.max - yScale.min)
     ) * plot.height;
 
-    const bandWidth = data.type === "bar" ? plot.width / data.categories.length : null;
+    const bandWidth = categorical ? plot.width / data.categories.length : null;
 
     const categoryPositions = new Map(
         data.categories.map((category, index) => [
@@ -310,7 +330,7 @@ export function renderChart(canvas, data, options = {}) {
         ])
     );
 
-    const mapX = data.type === "bar" ? value => categoryPositions.get(value) : value => plot.left + (
+    const mapX = categorical ? value => categoryPositions.get(value) : value => plot.left + (
         (value - xScale.min) / (xScale.max - xScale.min)
     ) * plot.width;
 
@@ -346,7 +366,11 @@ export function renderChart(canvas, data, options = {}) {
     context.textAlign = "center";
     context.textBaseline = "top";
 
-    const xTicks = data.type === "bar" ? data.categories : xScale.ticks;
+    const xTicks = categorical ? data.categories : xScale.ticks;
+
+    const boxCounts = singleBoxSeries
+        ? new Map(data.series[0].boxes.map(box => [box.x, box.count]))
+        : null;
 
     const labelInterval = Math.max(
         1,
@@ -370,11 +394,14 @@ export function renderChart(canvas, data, options = {}) {
 
         context.fillStyle = colours.foreground;
 
+        const tickLabel = typeof tick === "number" ? formatNumber(tick) : String(tick);
+        const label = boxCounts ? `${tickLabel} (n=${boxCounts.get(tick) ?? 0})` : tickLabel;
+
         context.fillText(
-            typeof tick === "number" ? formatNumber(tick) : String(tick),
+            label,
             x,
             plot.bottom + 10,
-            data.type === "bar" ? bandWidth - 4 : 75
+            categorical ? Math.max(1, bandWidth - 4) : 75
         );
     });
 
@@ -429,7 +456,7 @@ export function renderChart(canvas, data, options = {}) {
             );
         }
 
-        if (reference.axis === "x" && data.type !== "bar") {
+        if (reference.axis === "x" && !categorical) {
             const x = mapX(reference.value);
 
             drawLine(
@@ -545,6 +572,64 @@ export function renderChart(canvas, data, options = {}) {
 
     context.restore();
 
+    // Draw box plots outside the clipping region so extreme outliers stay visible.
+    if (data.type === "box") {
+        const slotWidth = bandWidth * 0.78 / data.series.length;
+        const boxWidth = Math.min(72, slotWidth * 0.76);
+
+        if (boxWidth < 4) {
+            throw new Error("Too many categories or series for a readable box plot. Select fewer variables or increase the figure width.");
+        }
+
+        context.save();
+        context.setLineDash([]);
+
+        const categoryIndices = new Map(data.categories.map((category, index) => [category, index]));
+
+        data.series.forEach((series, index) => {
+            context.lineWidth = 2;
+
+            for (const box of series.boxes) {
+                const colourIndex = singleBoxSeries ? categoryIndices.get(box.x) : index;
+                const colour = colours.palette[colourIndex % colours.palette.length];
+                context.strokeStyle = colour;
+                context.fillStyle = colour;
+
+                const x = mapX(box.x) + (index - (data.series.length - 1) / 2) * slotWidth;
+                const top = mapY(box.q3);
+                const bottom = mapY(box.q1);
+                const left = x - boxWidth / 2;
+                const right = x + boxWidth / 2;
+                const cap = boxWidth * 0.3;
+
+                drawLine(context, x, mapY(box.upperWhisker), x, top);
+                drawLine(context, x, bottom, x, mapY(box.lowerWhisker));
+                drawLine(context, x - cap, mapY(box.upperWhisker), x + cap, mapY(box.upperWhisker));
+                drawLine(context, x - cap, mapY(box.lowerWhisker), x + cap, mapY(box.lowerWhisker));
+
+                if (bottom > top) {
+                    context.globalAlpha = 0.17;
+                    context.fillRect(left, top, boxWidth, bottom - top);
+                    context.globalAlpha = 1;
+                    context.strokeRect(left, top, boxWidth, bottom - top);
+                }
+
+                context.lineWidth = 2.8;
+                drawLine(context, left, mapY(box.median), right, mapY(box.median));
+                context.lineWidth = 2;
+
+                // Coincident outliers may share a marker; the table retains their count.
+                for (const value of new Set(box.outliers)) {
+                    context.beginPath();
+                    context.arc(x, mapY(value), 3.2, 0, Math.PI * 2);
+                    context.stroke();
+                }
+            }
+        });
+
+        context.restore();
+    }
+
     // Draw right-censoring markers.
 
     if (hasCensoring) {
@@ -601,7 +686,7 @@ export function renderChart(canvas, data, options = {}) {
             }
         }
 
-        if (reference.axis === "x" && data.type !== "bar") {
+        if (reference.axis === "x" && !categorical) {
             const x = mapX(reference.value);
 
             if (x >= plot.left && x <= plot.right) {
@@ -669,6 +754,9 @@ export function renderChart(canvas, data, options = {}) {
                 24,
                 10
             );
+        } else if (data.type === "box") {
+            context.strokeRect(item.x + 2, y - 6, 20, 12);
+            drawLine(context, item.x + 2, y, item.x + 22, y);
         } else {
             context.setLineDash(item.style);
 

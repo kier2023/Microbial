@@ -1,8 +1,11 @@
+import { summariseDistribution } from "./DistributionData.js";
+
 const SUPPORTED_TYPES = new Set([
     "line",
     "bar",
     "scatter",
-    "step"
+    "step",
+    "box"
 ]);
 
 function findColumn(table, field) {
@@ -17,8 +20,12 @@ function findColumn(table, field) {
     return column;
 }
 
+function isCategorical(type) {
+    return type === "bar" || type === "box";
+}
+
 function isValidX(value, type) {
-    if (type === "bar") {
+    if (isCategorical(type)) {
         return typeof value === "string" || typeof value === "boolean" || Number.isFinite(value);
     }
 
@@ -44,15 +51,15 @@ export function createChartData(table, specification) {
 
     const xColumn = findColumn(table, xField);
 
-    if (type !== "bar" && xColumn.type !== "number") {
+    if (!isCategorical(type) && xColumn.type !== "number") {
         throw new Error(
             `${type} charts require a numerical X-axis.`
         );
     }
 
-    if (type === "bar" && !["number", "string", "boolean"].includes(xColumn.type)) {
+    if (isCategorical(type) && !["number", "string", "boolean"].includes(xColumn.type)) {
         throw new Error(
-            "Bar charts require a numerical or categorical X-axis."
+            "Bar and box charts require a numerical or categorical X-axis."
         );
     }
 
@@ -84,6 +91,40 @@ export function createChartData(table, specification) {
         }
     }
 
+    if (type === "box") {
+        // Completed observation time is not an extinction lifetime when censored.
+        const censoredDuration = table.rows.some(row => {
+            if (!isValidX(row[xField], type)) {
+                return false;
+            }
+
+            if (table.id === "runs" && row.extinct === false) {
+                return yFields.some(field =>
+                    ["completedDays", "completedTicks"].includes(field)
+                    && Number.isFinite(row[field])
+                );
+            }
+
+            if (table.id === "comparisons") {
+                return yFields.some(field =>
+                    Number.isFinite(row[field]) && (
+                        (field === "controlDays" && row.controlExtinct === false)
+                        || (field === "experimentalDays" && row.experimentalExtinct === false)
+                        || (field === "survivalDifferenceDays" && (
+                            row.controlExtinct === false || row.experimentalExtinct === false
+                        ))
+                    )
+                );
+            }
+
+            return false;
+        });
+
+        if (censoredDuration) {
+            throw new Error("Duration box plots require fully observed extinctions. Use the Survival curves dataset for censored runs.");
+        }
+    }
+
     const groups = new Map();
     const categories = new Set();
 
@@ -106,7 +147,7 @@ export function createChartData(table, specification) {
 
         groups.get(group).push(row);
 
-        if (type === "bar") {
+        if (isCategorical(type)) {
             categories.add(x);
         }
     }
@@ -140,7 +181,7 @@ export function createChartData(table, specification) {
                 return point;
             });
 
-            if (type !== "scatter") {
+            if (type !== "scatter" && type !== "box") {
                 const seen = new Set();
 
                 for (const point of points) {
@@ -166,12 +207,30 @@ export function createChartData(table, specification) {
                 label = yFields.length === 1 ? groupLabel : `${groupLabel} — ${field}`;
             }
 
-            series.push({
-                label,
-                field,
-                group,
-                points
-            });
+            const item = { label, field, group, points };
+
+            if (type === "box") {
+                const samples = new Map();
+
+                for (const point of points) {
+                    if (point.y === null) {
+                        continue;
+                    }
+
+                    if (!samples.has(point.x)) {
+                        samples.set(point.x, []);
+                    }
+
+                    samples.get(point.x).push(point.y);
+                }
+
+                item.boxes = Array.from(samples, ([x, values]) => ({
+                    x,
+                    ...summariseDistribution(values)
+                }));
+            }
+
+            series.push(item);
         }
     }
 
@@ -201,7 +260,7 @@ export function createChartData(table, specification) {
         yFields: [...yFields],
         groupField,
         censorField,
-        xDomain: type === "bar" ? null : {
+        xDomain: isCategorical(type) ? null : {
             min: Math.min(...xValues),
             max: Math.max(...xValues)
         },

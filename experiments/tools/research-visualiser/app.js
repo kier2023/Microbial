@@ -69,7 +69,7 @@ function selectedYFields() {
 function configureXAxis(preferred) {
     const table = selectedTable();
 
-    const categorical = element("chart-type").value === "bar";
+    const categorical = ["bar", "box"].includes(element("chart-type").value);
 
     const columns = table.columns.filter(column =>
         categorical ? ["number", "string", "boolean"].includes(column.type) : column.type === "number"
@@ -112,6 +112,15 @@ function configureYFields(preferred) {
     }
 }
 
+function configureChartControls() {
+    const type = element("chart-type").value;
+    const categorical = ["bar", "box"].includes(type);
+
+    element("markers").disabled = type === "box";
+    element("reference-x").disabled = categorical;
+    element("reference-x-label").disabled = categorical;
+}
+
 function updateAxisLabels() {
     const xField = element("x-field").value;
     const yFields = selectedYFields();
@@ -132,6 +141,20 @@ function updateAxisLabels() {
         element("y-label").value = "Living organisms";
     } else {
         element("y-label").value = yFields.map(readableField).join(", ");
+    }
+
+    if (element("chart-type").value === "box") {
+        const label = element("y-label").value;
+
+        if (yFields.length > 0 && yFields.every(field => durationFields.includes(field))) {
+            element("figure-title").value = "Ecosystem lifetime distribution";
+        } else if (yFields.length === 1 && yFields[0] === "survivalDifferenceDays") {
+            element("figure-title").value = "Paired survival difference distribution";
+        } else {
+            element("figure-title").value = "Distribution of " + (label || "selected observations");
+        }
+
+        return;
     }
 
     if (yFields.length === 1 && yFields[0] === "snapshot.environment.nutrients") {
@@ -201,6 +224,7 @@ function configureTable() {
 
     element("figure-subtitle").value = dataset.label;
 
+    configureChartControls();
     updateAxisLabels();
     requestRender();
 }
@@ -283,43 +307,71 @@ function getSeriesLabels(data) {
 }
 
 function renderDataTable(data, labels) {
+    const head = element("data-head");
     const body = element("data-rows");
+    const boxPlot = data.type === "box";
 
+    head.replaceChildren();
     body.replaceChildren();
+
+    const columns = boxPlot
+        ? ["Series", "X", "n", "Q1", "Median", "Q3", "Lower whisker", "Upper whisker", "Outliers"]
+        : ["Series", "X", "Y"];
+
+    for (const label of columns) {
+        const cell = document.createElement("th");
+        cell.scope = "col";
+        cell.textContent = label;
+        head.append(cell);
+    }
 
     let total = 0;
     let shown = 0;
 
     data.series.forEach((series, index) => {
-        for (const point of series.points) {
+        const observations = boxPlot ? series.boxes : series.points;
+
+        for (const observation of observations) {
             total++;
 
             if (shown >= 100) {
                 continue;
             }
 
+            const values = boxPlot ? [
+                labels[index],
+                observation.x,
+                observation.count,
+                observation.q1,
+                observation.median,
+                observation.q3,
+                observation.lowerWhisker,
+                observation.upperWhisker,
+                observation.outliers.length
+            ] : [
+                labels[index],
+                observation.x,
+                observation.y ?? "—"
+            ];
+
             const row = document.createElement("tr");
 
-            for (const value of [
-                labels[index],
-                point.x,
-                point.y ?? "—"
-            ]) {
+            for (const value of values) {
                 const cell = document.createElement("td");
                 cell.textContent = String(value);
                 row.append(cell);
             }
 
             body.append(row);
-
             shown++;
         }
     });
 
-    status(
-        "table-status",
-        `Showing ${shown} of ${total} observations. CSV includes all observations.`
-    );
+    const message = boxPlot
+        ? `Showing ${shown} of ${total} distributions. CSV includes all underlying observations.`
+        : `Showing ${shown} of ${total} observations. CSV includes all observations.`;
+
+    status("table-status", message);
 
     element("table-panel").hidden = false;
 }
@@ -459,7 +511,17 @@ dropZone.addEventListener("drop", event => {
 element("dataset").addEventListener("change", configureTable);
 
 element("chart-type").addEventListener("change", () => {
-    configureXAxis(element("x-field").value);
+    const type = element("chart-type").value;
+    const table = selectedTable();
+    const groupByCategory = type === "box" && table.id === "runs";
+
+    configureXAxis(groupByCategory ? "group" : element("x-field").value);
+
+    if (groupByCategory) {
+        element("group-field").value = "";
+    }
+
+    configureChartControls();
     updateAxisLabels();
     requestRender();
 });
