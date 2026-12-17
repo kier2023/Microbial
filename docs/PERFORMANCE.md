@@ -970,7 +970,8 @@ horizons. Seeds 1–5 have exactly matching recorded snapshot prefixes.
 The post-archive acceptance run at `d6c678e` passed 64 automated tests,
 verified 2,228 archived snapshots and seven original evidence hashes,
 and reproduced all three EXP-003 terminal ticks. See the
-[testing documentation](./TESTING.md) and [release acceptance record](./releases/1.1.1.md).
+[testing documentation](./TESTING.md) and [changelog](../CHANGELOG.md).
+Manual browser acceptance was subsequently confirmed by the author.
 No fresh comparative browser benchmark or long-duration heap profile
 was undertaken. The older Genesis measurements remain historical.
 

@@ -502,7 +502,6 @@ The Adaptation maintenance research archive contains 15 original experimental ex
 | [Testing and Verification](./docs/TESTING.md) | Automated regression testing, deterministic experimentation, biological invariants and verification limitations. |
 | [Performance and verification](./docs/PERFORMANCE.md) | Comparative benchmarks and development verification |
 | [Observation guide](./docs/OBSERVATION.md) | Observing and interpreting evolutionary behaviour |
-| [v1.1.1 release notes and acceptance](./docs/releases/1.1.1.md) | Maintenance scope, evidence and outstanding checks |
 | [Research archive](./experiments/README.md) | Original evidence, reproducible experiments and research findings |
 | [Changelog](./CHANGELOG.md) | Project releases and development history |
 | [Contributing](./CONTRIBUTING.md) | Development and contribution guidelines |

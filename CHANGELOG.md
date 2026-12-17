@@ -34,8 +34,6 @@ This maintenance release corrects genetic mutation boundaries and accounting,
 introduces reproducible verification and preserves the first three formal
 research investigations. It adds no new physiological or ecological mechanisms.
 
-[Release notes and acceptance record](./docs/releases/1.1.1.md).
-
 ### Added — Scientific methodology
 
 - Established the Microbial 6Q Model for investigating biological
@@ -110,9 +108,13 @@ subsequent food formation failures, supporting the substrate fragmentation
 hypothesis. This does not establish the sole cause of extinction.
 
 The genetic corrections intentionally change possible evolutionary
-trajectories. Browser acceptance, visual inspection of published charts,
-controlled causal comparisons, longer surviving trajectories, formal
-performance benchmarking and memory profiling remain outstanding.
+trajectories. Manual browser acceptance testing was completed on 17
+December 2026, as confirmed by the author. Detailed browser-specific
+results were not supplied.
+
+Visual inspection of published research charts has not been separately
+recorded. Controlled causal comparisons, longer surviving trajectories,
+formal performance benchmarking and memory profiling remain outstanding.
 See the [research archive](./experiments/README.md).
 
 
