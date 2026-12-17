@@ -69,7 +69,7 @@ export const CONFIG = {
             perception: { min: 30, max: 150 },
             fertility: { min: 0.5, max: 1.5 },
             lifespan: { min: 3000, max: 12000 },
-            toxicity: { min: 0, max: 1 },
+            toxicity: { min: 0, max: 1, mutationMode: "additive" },
             bodyRatio: { min: 0.65, max: 1.35 },
             eyeCount: { min: 1, max: 4, integer: true },
             spikeCount: { min: 0, max: 8, integer: true },

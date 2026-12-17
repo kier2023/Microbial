@@ -28,7 +28,47 @@ Changes that alter evolutionary behaviour will be explicitly identified where ap
 
 ## Unreleased
 
-No changes recorded yet.
+### Added — Scientific methodology
+
+- Established the Microbial 6Q Model for investigating biological
+  and ecological mechanisms.
+- Added dedicated scientific methodology documentation.
+- Integrated scientific assessment into contribution guidelines,
+  biological research proposals and pull request templates.
+
+### Added — Regression infrastructure
+
+- Introduced dependency-free automated biological regression tests
+  using the native Node.js test runner.
+- Established 17 genetic regression tests covering inheritance,
+  trait immutability, mutation mechanisms, genetic boundaries,
+  pigmentation and mutation record integrity.
+- Verified genetic boundaries across 1,000 randomly generated
+  founding genomes.
+
+### Fixed — Genetic integrity
+
+- Corrected pigmentation mutation accounting so that unchanged
+  inherited pigmentation is not recorded as a genetic mutation.
+- Resolved the zero-value toxicity mutation limitation through
+  range-based additive mutation.
+
+### Changed — Biological behaviour
+
+- Introduced trait-specific continuous mutation mechanisms.
+- Toxicity mutations are now proportional to the permitted genetic
+  range rather than the inherited parental value.
+- Existing multiplicative, integer and circular mutation mechanisms
+  remain unchanged in their calculation.
+
+### Verification and limitations
+
+All 17 genetic regression tests passed under Node.js v24.22.3.
+
+The revised toxicity mutation mechanism intentionally changes
+possible evolutionary trajectories. Ecosystem-level regression,
+long-duration verification and revised performance measurements
+remain outstanding.
 
 ## [1.1.0] — 2026-12-16
 
