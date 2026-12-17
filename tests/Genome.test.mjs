@@ -247,3 +247,14 @@ test("random founding genomes respect all configured genetic boundaries", () => 
         assert.ok(genome.get("hue") < 360);
     }
 });
+
+test("zero pigmentation variation preserves fractional inherited hue", (t) => {
+    const parent = createGenome({ hue: 0.1 });
+
+    controlMutation(t, "hue", 0.5);
+
+    const { genome, mutations } = parent.reproduce();
+
+    assert.equal(genome.get("hue"), parent.get("hue"));
+    assert.equal(mutations.length, 0);
+});

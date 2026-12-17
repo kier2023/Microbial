@@ -517,6 +517,17 @@ throughout inheritance and mutation.
 
 #### 8.2.4 Circular pigmentation mutation
 
+When the sampled angular variation is exactly zero, the inherited
+pigmentation value is preserved without performing circular
+arithmetic.
+
+This prevents floating-point rounding from introducing unintended
+genetic variation and recording a mutation where no variation
+was proposed.
+
+Non-zero angular variations continue to use circular boundary
+wrapping.
+
 Pigmentation is represented within a circular hue space rather than
 a bounded linear interval.
 

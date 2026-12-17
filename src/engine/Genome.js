@@ -60,7 +60,7 @@ export class Genome {
             const previous = traits.hue;
             const variation = (Math.random() * 2 - 1) * 15;
 
-            traits.hue = (previous + variation + 360) % 360;
+            traits.hue = variation === 0 ? previous : (previous + variation + 360) % 360;
 
             if (traits.hue !== previous) {
                 mutations.push({
