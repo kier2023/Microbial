@@ -483,6 +483,10 @@ These results are historical Genesis benchmarks, not measurements of the Adaptat
 
 Further methodology, verification results and limitations are available in the [performance documentation](./docs/PERFORMANCE.md).
 
+## Research archive
+
+Explore reproducible experiments, original datasets, recorded findings and scientific charts in the [Microbial research archive](./experiments/README.md). Our first three investigations document revised baseline verification, complete ecosystem extinction and evidence for a local nutrient bottleneck without prescribing an evolutionary outcome.
+
 ## Documentation
 
 | Document | Description |

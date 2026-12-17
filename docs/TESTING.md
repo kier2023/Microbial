@@ -87,7 +87,7 @@ flowchart TD
 | World | 3 | Ecosystem-level integration |
 | WorldHistory | 3 | Quantitative observations |
 | WorldChronicle | 4 | Evolutionary event recording |
-| **Total** | **63** | |
+| **Total** | **64** | |
 
 ### 5.1 Genetic integrity
 
@@ -403,3 +403,5 @@ Memory consumption is not currently measured by the runner.
 - [Scientific methodology](./METHODOLOGY.md)
 - [Performance and experimental verification](./PERFORMANCE.md)
 - [Contribution guidelines](../CONTRIBUTING.md)
+
+See the [research archive](../experiments/README.md) for recorded protocols, original evidence, figures and scientific limitations.

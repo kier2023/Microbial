@@ -40,7 +40,7 @@ Changes that alter evolutionary behaviour will be explicitly identified where ap
 
 - Introduced dependency-free automated regression testing using
   the native Node.js test runner.
-- Established 63 automated tests across ten test suites.
+- Established 64 automated tests across ten test suites.
 - Introduced reusable seeded experimental randomness utilities.
 - Verified genetic inheritance and mutation mechanisms.
 - Verified environmental diffusion and substrate accounting.
@@ -61,6 +61,8 @@ Changes that alter evolutionary behaviour will be explicitly identified where ap
 - Added sampled substrate, toxin and population accounting
   verification.
 - Added simulation execution duration and throughput measurements.
+- Archived EXP-001–003 with original evidence, derived datasets, SVG
+  figures, diagnostic replay tooling and scientific interpretations.
 
 ### Fixed — Genetic integrity
 
@@ -81,8 +83,8 @@ Changes that alter evolutionary behaviour will be explicitly identified where ap
 
 ### Verification and limitations
 
-All 63 automated regression tests passed under Node.js v24.22.3,
-with a recorded execution duration of 1513.68 milliseconds.
+All 64 automated regression tests passed under Node.js v24.22.3,
+with a recorded execution duration of 1539.4214 milliseconds.
 
 The revised toxicity mutation mechanism intentionally changes
 possible evolutionary trajectories.
@@ -90,8 +92,11 @@ possible evolutionary trajectories.
 Component-level verification and short-duration ecosystem
 integration tests have passed.
 
-Extended multi-seed experiments, long-duration verification,
-comparative evolutionary investigations, performance measurements
+The revised baseline completed 150,000 ticks across five seeds. Extended
+verification of ten seeds ended in extinction in every run; all sampled
+numerical invariants passed. The research archive records these findings
+and the substrate fragmentation investigation. Longer surviving trajectories,
+controlled causal comparisons, formal performance and memory profiling,
 and browser acceptance testing remain outstanding.
 
 ## [1.1.0] — 2026-12-16

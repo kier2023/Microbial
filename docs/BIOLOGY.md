@@ -979,3 +979,7 @@ It does not provide predictive biological, ecological or medical evidence.
   <p><em>Evolution is an outcome, not an instruction.</em></p>
 
 </div>
+
+## Recorded ecological investigations
+
+See the [research archive](../experiments/README.md) for observed extinction and the substrate fragmentation hypothesis. These findings describe the current model under specific seeded runs, not a new biological rule or a demonstrated sole cause of extinction.
