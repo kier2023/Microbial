@@ -38,7 +38,11 @@ export class Genome {
             } else {
                 const variation = (Math.random() * 2 - 1) * CONFIG.genetics.mutationStrength;
 
-                current = previous * (1 + variation);
+                if (range.mutationMode === "additive") {
+                    current = previous + variation * (range.max - range.min);
+                } else {
+                    current = previous * (1 + variation);
+                }
             }
 
             traits[name] = Math.max(range.min, Math.min(range.max, current));
@@ -56,13 +60,15 @@ export class Genome {
             const previous = traits.hue;
             const variation = (Math.random() * 2 - 1) * 15;
 
-            traits.hue = (previous + variation + 360) % 360;
+            traits.hue = variation === 0 ? previous : (previous + variation + 360) % 360;
 
-            mutations.push({
-                trait: "hue",
-                previous,
-                current: traits.hue
-            });
+            if (traits.hue !== previous) {
+                mutations.push({
+                    trait: "hue",
+                    previous,
+                    current: traits.hue
+                });
+            }
         }
 
         return {

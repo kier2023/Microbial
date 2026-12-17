@@ -8,7 +8,7 @@
 
   <p>An autonomous artificial life and evolutionary simulation.</p>
 
-  <img src="https://img.shields.io/badge/Release-1.1.0-80c9a3?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/Release-1.1.1-80c9a3?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/JavaScript-ES6%2B-c5af76?style=flat-square" alt="JavaScript">
   <img src="https://img.shields.io/badge/Rendering-HTML5%20Canvas-395b4d?style=flat-square" alt="Canvas">
   <img src="https://img.shields.io/badge/Dependencies-0-80c9a3?style=flat-square" alt="Zero dependencies">
@@ -21,6 +21,7 @@
 
   <a href="#getting-started">Getting Started</a> ·
   <a href="#features">Features</a> ·
+  <a href="#research-archive">Research</a> ·
   <a href="#documentation">Documentation</a> ·
   <a href="#performance">Performance</a>
 
@@ -437,6 +438,8 @@ Microbial/
 ├── assets/
 │   └── branding/
 ├── docs/
+├── experiments/
+├── tests/
 ├── src/
 │   ├── engine/
 │   ├── rendering/
@@ -483,14 +486,23 @@ These results are historical Genesis benchmarks, not measurements of the Adaptat
 
 Further methodology, verification results and limitations are available in the [performance documentation](./docs/PERFORMANCE.md).
 
+## Research archive
+
+Explore reproducible experiments, original datasets, recorded findings and scientific charts in the [Microbial research archive](./experiments/README.md). Our first three investigations document revised baseline verification, complete ecosystem extinction and evidence for a local nutrient bottleneck without prescribing an evolutionary outcome.
+
+The Adaptation maintenance research archive contains 15 original experimental exports, 2,228 historical observations, 72 diagnostic observations and eight SVG figures. The first five extended trajectories repeat the baseline seeds. All ten extended runs became extinct; the observed nutrient bottleneck remains an active research question, not a defect established by these results.
+
 ## Documentation
 
 | Document | Description |
 | --- | --- |
 | [Biological model](./docs/BIOLOGY.md) | Genetics, energy, reproduction, selection and extinction |
+| [Scientific methodology](./docs/METHODOLOGY.md) | The Microbial 6Q Model, experimental design and scientific integrity |
 | [Technical architecture](./docs/ARCHITECTURE.md) | Application structure, engine design and data management |
+| [Testing and Verification](./docs/TESTING.md) | Automated regression testing, deterministic experimentation, biological invariants and verification limitations. |
 | [Performance and verification](./docs/PERFORMANCE.md) | Comparative benchmarks and development verification |
 | [Observation guide](./docs/OBSERVATION.md) | Observing and interpreting evolutionary behaviour |
+| [Research archive](./experiments/README.md) | Original evidence, reproducible experiments and research findings |
 | [Changelog](./CHANGELOG.md) | Project releases and development history |
 | [Contributing](./CONTRIBUTING.md) | Development and contribution guidelines |
 
@@ -504,6 +516,10 @@ Its organisms, genetic traits, environmental conditions and evolutionary mechani
 
 Observations made within Microbial should be interpreted within the context of its underlying simulation rules.
 
+Biological development is guided by the [Microbial 6Q Model](./docs/METHODOLOGY.md), a scientific framework establishing six fundamental questions concerning rationale, mechanism, biological trade-offs, hypotheses, experimental verification and scientific limitations.
+
+Experimental findings are evaluated according to the available evidence, including observations that contradict anticipated evolutionary outcomes.
+
 ## Known limitations
 
 - Ecosystem state is maintained in memory and is not currently persistent between browser sessions.
@@ -514,6 +530,7 @@ Observations made within Microbial should be interpreted within the context of i
 - Substrate is conserved, but chemical energy is abstracted: food formation assigns energy without an explicit external energy source.
 - Toxin resistance, immunity and multiple toxin chemistries are not yet implemented.
 - Environmental evolution freezes at complete extinction along with biological time.
+- Ordinary waste is not recycled into nutrients; food formation requires sufficient substrate in a single environmental cell. Extended seeded runs show a local nutrient bottleneck, but the causes of extinction are not fully isolated.
 
 These limitations form part of the project's continuing development.
 

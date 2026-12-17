@@ -895,7 +895,7 @@ Additional development verification investigated:
 
 These checks were conducted through a combination of controlled browser-console scripts and manual application observation.
 
-The project does not currently include a comprehensive repository-based automated regression suite.
+At the time of Genesis verification, the project did not include a comprehensive repository-based automated regression suite. The Adaptation maintenance cycle subsequently added one; see section 16.5.
 
 ### 16.3 Outstanding verification
 
@@ -942,7 +942,38 @@ No run reached extinction under the default configuration. A separate controlled
   <p><em>A separate application capture illustrates the conservation chart with a latest absolute error of 3.64e-12 substrate units. This is visual evidence of the chart output, not an additional controlled benchmark or a substitute for browser acceptance testing.</em></p>
 </div>
 
- Browser acceptance, longer stress tests, memory profiling and comparative performance measurements remain outstanding.
+Browser acceptance, longer stress tests, memory profiling and comparative performance measurements remained outstanding at the original Adaptation checkpoint.
+
+### 16.5 Adaptation maintenance verification
+
+The revised engine reference is `b4b9f19136f704ecef2acae76e081e46d302b0dd`.
+The [research archive](../experiments/README.md) retains the original data,
+configuration, seed provenance, scientific reports and figures.
+
+| Measurement | EXP-001 | EXP-002 |
+| --- | ---: | ---: |
+| Requested elapsed days per seed | 100 | 1,000 |
+| Seeds | 1–5 | 1–10 |
+| Completed ticks | 150,000 | 512,239 |
+| Sampled snapshots | 505 | 1,723 |
+| Surviving runs | 5/5 | 0/10 |
+| Maximum substrate error | 5.093e-11 | 7.094e-11 |
+| Maximum toxin error | 3.618e-10 | 1.377e-9 |
+| Combined simulation duration | 2462.3126 ms | 7308.8813 ms |
+
+These are measured headless execution durations, not controlled comparative
+performance benchmarks. They include world initialisation and advancement
+but exclude later evidence analysis and JSON serialisation. The extended
+runs terminated at extinction; they did not complete their 1,000-day
+horizons. Seeds 1–5 have exactly matching recorded snapshot prefixes.
+
+The post-archive acceptance run at `d6c678e` passed 64 automated tests,
+verified 2,228 archived snapshots and seven original evidence hashes,
+and reproduced all three EXP-003 terminal ticks. See the
+[testing documentation](./TESTING.md) and [changelog](../CHANGELOG.md).
+Manual browser acceptance was subsequently confirmed by the author.
+No fresh comparative browser benchmark or long-duration heap profile
+was undertaken. The older Genesis measurements remain historical.
 
 ## 17. Development traceability
 

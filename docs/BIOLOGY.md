@@ -411,16 +411,211 @@ The default genetic mutation parameters are:
 | --- | ---: |
 | Mutation probability per trait | 0.10 |
 | Mutation strength | 0.15 |
+| Maximum pigmentation variation | 15 degrees |
 
-Mutation assessment occurs independently across inherited traits during reproduction.
+Mutation assessment occurs independently across inherited traits
+during reproduction.
 
-A mutation may increase or decrease a genetic value, subject to its configured boundaries and numerical representation.
+Microbial implements four mutation mechanisms according to the
+numerical representation and biological interpretation of each
+genetic characteristic.
 
-Integer-valued morphological traits retain integer representations, while pigmentation wraps around its circular hue range.
+| Mechanism | Applicable characteristics |
+| --- | --- |
+| Multiplicative | Speed, size, metabolism, perception, fertility, lifespan, body ratio and tail length |
+| Range-based additive | Toxicity |
+| Discrete integer | Eye count and spike count |
+| Circular additive | Pigmentation |
 
-A mutation attempt does not necessarily produce a different inherited value. Rounding and trait boundaries may prevent an attempted alteration from changing the resulting genome.
+#### 8.2.1 Multiplicative mutation
+
+Multiplicative mutation introduces genetic variation proportional
+to the inherited value.
+
+$$
+g' = g(1 + v)
+$$
+
+Where:
+
+- $g$ represents the inherited parental value.
+- $g'$ represents the proposed offspring value.
+- $v$ represents a uniformly sampled mutation variation.
+
+The variation is calculated as:
+
+$$
+v = (2r - 1)s
+$$
+
+Where:
+
+- $r$ is a pseudo-random value in the interval $[0,1)$.
+- $s$ represents the configured mutation strength.
+
+Under the default configuration, a continuous multiplicative trait
+may therefore decrease by up to 15 percent or increase by almost
+15 percent of its inherited value before boundary enforcement.
+
+#### 8.2.2 Range-based additive mutation
+
+Range-based additive mutation introduces variation proportional to
+the permitted genetic range rather than the inherited value.
+
+$$
+g' = g + v(g_{\max} - g_{\min})
+$$
+
+Where:
+
+- $g$ represents the inherited parental value.
+- $g'$ represents the proposed offspring value.
+- $v$ represents the sampled mutation variation.
+- $g_{\max}$ represents the maximum permitted genetic value.
+- $g_{\min}$ represents the minimum permitted genetic value.
+
+Toxicity uses this mechanism because its permitted range includes
+zero.
+
+Under the original multiplicative mechanism, a genetic value of
+exactly zero could not acquire a positive value through mutation.
+
+Range-based additive mutation removes this absorbing numerical
+boundary and permits previously absent toxicity to emerge through
+undirected genetic variation.
+
+| Parental toxicity | Mutation variation | Multiplicative result | Additive result |
+| ---: | ---: | ---: | ---: |
+| 0.00 | +10% | 0.00 | 0.10 |
+| 0.10 | +10% | 0.11 | 0.20 |
+| 0.50 | +10% | 0.55 | 0.60 |
+| 0.90 | +10% | 0.99 | 1.00 |
+
+These values are illustrative mathematical examples rather than
+recorded experimental observations.
+
+#### 8.2.3 Discrete integer mutation
+
+Integer-valued genetic characteristics mutate through discrete
+increments or decrements of one.
+
+$$
+g' = g + d
+$$
+
+Where:
+
+$$
+d \in \{-1, +1\}
+$$
+
+Both mutation directions have equal probability before genetic
+boundary enforcement.
+
+Integer characteristics retain their integer representation
+throughout inheritance and mutation.
+
+#### 8.2.4 Circular pigmentation mutation
+
+When the sampled angular variation is exactly zero, the inherited
+pigmentation value is preserved without performing circular
+arithmetic.
+
+This prevents floating-point rounding from introducing unintended
+genetic variation and recording a mutation where no variation
+was proposed.
+
+Non-zero angular variations continue to use circular boundary
+wrapping.
+
+Pigmentation is represented within a circular hue space rather than
+a bounded linear interval.
+
+$$
+h' = (h + \Delta h + 360) \bmod 360
+$$
+
+Where:
+
+- $h$ represents the inherited pigmentation.
+- $h'$ represents the resulting pigmentation.
+- $\Delta h$ represents a sampled variation in the interval
+  $[-15,15)$ degrees.
+
+Pigmentation wraps across its circular boundaries.
+
+For example, a mutation from 355 degrees by an additional 7.5
+degrees produces a resulting pigmentation of 2.5 degrees.
+
+#### 8.2.5 Genetic boundary enforcement
+
+Non-circular genetic characteristics are constrained to their
+configured minimum and maximum values.
+
+$$
+g_{\text{offspring}} =
+\max(g_{\min}, \min(g_{\max}, g'))
+$$
+
+Boundary enforcement prevents genetic values from exceeding their
+permitted numerical ranges.
+
+However, clamping introduces asymmetry near genetic boundaries.
+An attempted mutation may produce no inherited change, or a smaller
+realised change than originally proposed.
+
+Such boundary effects may influence genetic distributions independently
+of natural selection and should be considered when interpreting
+evolutionary observations.
+
+```mermaid
+flowchart TD
+    A[Inherited genetic characteristic] --> B{Mutation attempted?}
+    B -->|No| C[Preserve inherited value]
+    B -->|Yes| D{Mutation mechanism}
+    D -->|Multiplicative| E[Calculate proportional variation]
+    D -->|Additive| F[Calculate range-based variation]
+    D -->|Integer| G[Increment or decrement]
+    D -->|Circular| H[Calculate angular variation]
+    E --> I[Enforce genetic boundaries]
+    F --> I
+    G --> I
+    H --> J[Wrap circular value]
+    I --> K{Inherited value changed?}
+    J --> K
+    K -->|Yes| L[Record realised mutation]
+    K -->|No| M[Do not record mutation]
+    C --> N[Offspring genome]
+    L --> N
+    M --> N
+```
 
 Only actual inherited changes are recorded as genetic mutations.
+
+Mutation probability, attempted mutation magnitude and realised
+genetic variation are distinct concepts.
+
+#### 8.2.6 Scientific interpretation
+
+The selection of a mutation mechanism represents a computational
+modelling decision rather than a molecular biological process.
+
+Range-based additive mutation permits genetic characteristics to
+emerge from zero without introducing environmentally directed
+mutation.
+
+The transition from multiplicative to additive toxicity mutation
+intentionally changes the distribution of possible inherited
+toxicity values.
+
+Consequently, evolutionary trajectories produced under earlier
+versions of the biological model may not be directly reproducible
+under the revised implementation, even when equivalent random
+sequences are used.
+
+For further guidance on investigating biological mechanisms and
+interpreting evolutionary outcomes, see the
+[scientific methodology](./METHODOLOGY.md).
 
 ### 8.3 Mutation records
 
@@ -753,7 +948,11 @@ The current model does not implement:
 - Multicellular organisation.
 - Physical fluid dynamics.
 
-Its genetic traits are numerical parameters rather than representations of actual molecular genes. The model conserves substrate, not total thermodynamic energy: food formation supplies abstract energy without explicitly modelling a source. Toxin chemistry and damage are illustrative numerical mechanisms rather than calibrated microbial toxicology. Exactly zero multiplicative genetic traits cannot mutate upward under the current mutation algorithm.
+Its genetic traits are numerical parameters rather than representations of actual molecular genes. The model conserves substrate, not total thermodynamic energy: food formation supplies abstract energy without explicitly modelling a source. Toxin chemistry and damage are illustrative numerical mechanisms rather than calibrated microbial toxicology. Multiplicative mutation cannot introduce positive variation from an inherited value of exactly zero. Continuous characteristics whose permitted ranges include zero therefore require an appropriate alternative mutation mechanism.
+
+Toxicity uses range-based additive mutation to address this
+limitation. Genetic boundary clamping may nevertheless influence
+trait distributions independently of natural selection.
 
 Its biological days, energy units and spatial measurements are simulation-specific abstractions and should not be interpreted as directly corresponding to real-world biological measurements.
 
@@ -763,6 +962,7 @@ It does not provide predictive biological, ecological or medical evidence.
 
 ## 17. Further reading within Microbial
 
+- [Scientific methodology](./METHODOLOGY.md)
 - [Technical architecture](./ARCHITECTURE.md)
 - [Performance and verification](./PERFORMANCE.md)
 - [Observation guide](./OBSERVATION.md)
@@ -779,3 +979,7 @@ It does not provide predictive biological, ecological or medical evidence.
   <p><em>Evolution is an outcome, not an instruction.</em></p>
 
 </div>
+
+## Recorded ecological investigations
+
+See the [research archive](../experiments/README.md) for observed extinction and the substrate fragmentation hypothesis. These findings describe the current model under specific seeded runs, not a new biological rule or a demonstrated sole cause of extinction.

@@ -1,0 +1,19 @@
+{
+    "experiments":  5,
+    "survivingEcosystems":  5,
+    "extinctEcosystems":  0,
+    "totalTicks":  150000,
+    "totalSnapshots":  505,
+    "totalBirths":  1711,
+    "totalDeaths":  1625,
+    "totalToxicityDeaths":  330,
+    "totalMutations":  1629,
+    "maximumGeneration":  21,
+    "maximumConservationError":  5.0931703299283981E-11,
+    "maximumToxinError":  3.6181546647640062E-10,
+    "totalDurationMs":  2462.3126,
+    "revisions":  [
+                      "b4b9f19136f704ecef2acae76e081e46d302b0dd"
+                  ],
+    "dirtyRuns":  0
+}

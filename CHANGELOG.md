@@ -26,9 +26,98 @@ The biological implications of a change may be documented separately from its so
 
 Changes that alter evolutionary behaviour will be explicitly identified where appropriate.
 
-## Unreleased
+## [1.1.1] — 2026-12-17
 
-No changes recorded yet.
+**Release designation:** Adaptation (maintenance)
+
+This maintenance release corrects genetic mutation boundaries and accounting,
+introduces reproducible verification and preserves the first three formal
+research investigations. It adds no new physiological or ecological mechanisms.
+
+### Added — Scientific methodology
+
+- Established the Microbial 6Q Model for investigating biological
+  and ecological mechanisms.
+- Added dedicated scientific methodology documentation.
+- Integrated scientific assessment into contribution guidelines,
+  biological research proposals and pull request templates.
+
+### Added — Regression infrastructure
+
+- Introduced dependency-free automated regression testing using
+  the native Node.js test runner.
+- Established 64 automated tests across ten test suites.
+- Introduced reusable seeded experimental randomness utilities.
+- Verified genetic inheritance and mutation mechanisms.
+- Verified environmental diffusion and substrate accounting.
+- Verified feeding, metabolism, toxic exposure and cellular recovery.
+- Verified death, necromass and decomposition.
+- Verified reproductive resource conservation.
+- Verified genealogical relationships and lineage extinction.
+- Verified historical observations and evolutionary event recording.
+- Introduced dedicated testing and verification documentation.
+
+### Added — Experimental infrastructure
+
+- Introduced a dependency-free headless ecosystem experiment runner.
+- Added configurable experimental seeds and biological durations.
+- Added machine-readable JSON evidence export.
+- Introduced experimental provenance through Git revision,
+  configuration and execution environment metadata.
+- Added sampled substrate, toxin and population accounting
+  verification.
+- Added simulation execution duration and throughput measurements.
+- Archived EXP-001–003 with original evidence, derived datasets, SVG
+  figures, diagnostic replay tooling and scientific interpretations.
+
+### Fixed — Genetic integrity
+
+- Corrected pigmentation mutation accounting so that unchanged
+  inherited pigmentation is not recorded as a genetic mutation.
+- Resolved the zero-value toxicity mutation limitation through
+  range-based additive mutation.
+- Prevented floating-point circular arithmetic from introducing
+  unintended pigmentation changes when sampled variation is zero.
+
+### Changed — Biological behaviour
+
+- Introduced trait-specific continuous mutation mechanisms.
+- Toxicity mutations are now proportional to the permitted genetic
+  range rather than the inherited parental value.
+- Multiplicative and integer mutation calculations are unchanged. Circular
+  pigmentation wrapping is unchanged for non-zero variation; zero variation
+  now preserves the inherited value exactly.
+
+### Verification and limitations
+
+The post-archive acceptance run at revision `d6c678e` on 17 December
+2026 passed all 64 tests under Node.js v24.22.3 (1544.8986 ms).
+The archive checker verified 15 original runs, 2,228 snapshots,
+seven original SHA-256 hashes, five matching snapshot prefixes and
+72 diagnostic observations. All three diagnostic replays reproduced
+their historical extinction ticks. Git whitespace validation passed.
+
+EXP-001 completed 150,000 ticks across five seeds. EXP-002 completed
+512,239 ticks across ten seeds, all reaching extinction between
+166.34 and 177.11 elapsed biological days. Both programmes passed
+sampled numerical acceptance criteria. Seeds 1–5 are shared
+trajectories, not additional independent trials.
+
+EXP-003 observed a decline in local food-producing nutrient cells and
+subsequent food formation failures, supporting the substrate fragmentation
+hypothesis. This does not establish the sole cause of extinction.
+
+The genetic corrections intentionally change possible evolutionary
+trajectories. Manual browser acceptance testing was completed on 17
+December 2026, as confirmed by the author. Detailed browser-specific
+results were not supplied.
+
+Visual inspection of all eight published research SVG charts was also
+completed on 17 December 2026, as confirmed by the author.
+Controlled causal comparisons, longer surviving trajectories, formal
+performance benchmarking and memory profiling remain outstanding.
+See the [research archive](./experiments/README.md).
+
 
 ## [1.1.0] — 2026-12-16
 

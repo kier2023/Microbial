@@ -135,6 +135,7 @@ Avoid combining unrelated changes within a single contribution.
 Before making substantial changes, review the relevant documentation:
 
 - [Biological model](./docs/BIOLOGY.md)
+- [Scientific methodology](./docs/METHODOLOGY.md)
 - [Technical architecture](./docs/ARCHITECTURE.md)
 - [Performance and verification](./docs/PERFORMANCE.md)
 - [Observation guide](./docs/OBSERVATION.md)
@@ -245,6 +246,33 @@ Scientific accuracy is valuable, but Microbial is not intended to reproduce ever
 
 The suitability of a proposal also depends on its computational cost, compatibility with existing mechanisms and contribution to emergent behaviour.
 
+#### The Microbial 6Q Model
+
+Substantial proposals affecting biological or ecological behaviour should
+consider the six fundamental questions established by Microbial's
+scientific methodology.
+
+| Question | Consideration |
+| --- | --- |
+| Why? | Scientific rationale and investigative purpose |
+| How? | Biological or computational mechanism |
+| At what cost? | Biological trade-offs and associated constraints |
+| What do we predict? | Testable experimental hypotheses |
+| How do we verify it? | Experimental design and supporting evidence |
+| What can't we conclude? | Scientific limitations and uncertainty |
+
+The framework encourages thoughtful biological development rather
+than imposing formal academic requirements on contributors.
+
+Contributors do not require scientific qualifications, and proposals
+may begin with incomplete hypotheses or exploratory questions.
+
+Minor corrections, documentation improvements and ordinary software
+maintenance do not require a complete 6Q assessment.
+
+See the [scientific methodology](./docs/METHODOLOGY.md) for the
+complete framework and guidance on experimental investigation.
+
 ### 6.2 Avoid predetermined evolutionary outcomes
 
 New biological mechanisms should introduce rules, constraints and opportunities rather than guarantee particular evolutionary results.
@@ -320,13 +348,23 @@ Microbial encourages transparent reporting rather than selective presentation of
   <img src="./assets/branding/divider.svg" alt="" width="100%">
 </div>
 
-## 9. Testing contributions
+## 9. Regression testing Contributions
 
-Contributors should verify that their changes behave as intended before submitting a pull request.
+Contributors modifying biological, environmental or observational
+mechanisms should execute the complete automated regression suite:
 
-Microbial does not currently include a comprehensive automated regression suite.
+```sh
+node --test
+```
 
-Verification may therefore involve manual application testing, controlled browser-console scripts or additional automated verification introduced as part of a contribution.
+New biological mechanisms and corrections to existing mechanisms
+should include appropriate regression coverage where practical.
+
+Regression assertions should reflect documented computational
+invariants rather than requiring a particular evolutionary outcome.
+
+See [Testing and Verification](./docs/TESTING.md) for the testing
+architecture, experimental utilities and verification limitations.
 
 ### 9.1 General verification
 
