@@ -26,7 +26,15 @@ The biological implications of a change may be documented separately from its so
 
 Changes that alter evolutionary behaviour will be explicitly identified where appropriate.
 
-## Unreleased
+## [1.1.1] — Pending publication
+
+**Release designation:** Adaptation (maintenance)
+
+This maintenance release corrects genetic mutation boundaries and accounting,
+introduces reproducible verification and preserves the first three formal
+research investigations. It adds no new physiological or ecological mechanisms.
+
+[Release notes and acceptance record](./docs/releases/1.1.1.md).
 
 ### Added — Scientific methodology
 
@@ -78,26 +86,35 @@ Changes that alter evolutionary behaviour will be explicitly identified where ap
 - Introduced trait-specific continuous mutation mechanisms.
 - Toxicity mutations are now proportional to the permitted genetic
   range rather than the inherited parental value.
-- Existing multiplicative, integer and circular mutation mechanisms
-  remain unchanged in their calculation.
+- Multiplicative and integer mutation calculations are unchanged. Circular
+  pigmentation wrapping is unchanged for non-zero variation; zero variation
+  now preserves the inherited value exactly.
 
 ### Verification and limitations
 
-All 64 automated regression tests passed under Node.js v24.22.3,
-with a recorded execution duration of 1539.4214 milliseconds.
+The post-archive acceptance run at revision `d6c678e` on 17 December
+2026 passed all 64 tests under Node.js v24.22.3 (1544.8986 ms).
+The archive checker verified 15 original runs, 2,228 snapshots,
+seven original SHA-256 hashes, five matching snapshot prefixes and
+72 diagnostic observations. All three diagnostic replays reproduced
+their historical extinction ticks. Git whitespace validation passed.
 
-The revised toxicity mutation mechanism intentionally changes
-possible evolutionary trajectories.
+EXP-001 completed 150,000 ticks across five seeds. EXP-002 completed
+512,239 ticks across ten seeds, all reaching extinction between
+166.34 and 177.11 elapsed biological days. Both programmes passed
+sampled numerical acceptance criteria. Seeds 1–5 are shared
+trajectories, not additional independent trials.
 
-Component-level verification and short-duration ecosystem
-integration tests have passed.
+EXP-003 observed a decline in local food-producing nutrient cells and
+subsequent food formation failures, supporting the substrate fragmentation
+hypothesis. This does not establish the sole cause of extinction.
 
-The revised baseline completed 150,000 ticks across five seeds. Extended
-verification of ten seeds ended in extinction in every run; all sampled
-numerical invariants passed. The research archive records these findings
-and the substrate fragmentation investigation. Longer surviving trajectories,
-controlled causal comparisons, formal performance and memory profiling,
-and browser acceptance testing remain outstanding.
+The genetic corrections intentionally change possible evolutionary
+trajectories. Browser acceptance, visual inspection of published charts,
+controlled causal comparisons, longer surviving trajectories, formal
+performance benchmarking and memory profiling remain outstanding.
+See the [research archive](./experiments/README.md).
+
 
 ## [1.1.0] — 2026-12-16
 

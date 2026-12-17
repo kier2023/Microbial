@@ -397,7 +397,30 @@ for further improvement.
 
 Memory consumption is not currently measured by the runner.
 
-## 13. Related documentation
+## 13. Adaptation maintenance acceptance
+
+The post-archive acceptance run on 17 December 2026 used the archive
+revision `d6c678ec5abbe5472a1b4a1166725d1505907103`.
+
+| Check | Recorded result |
+| --- | --- |
+| `node --test` | 64 passed; 0 failed, skipped, cancelled or todo; 1544.8986 ms |
+| `node experiments/verify-archive.mjs` | 15 runs, 2,228 snapshots, 7 original hashes, 5 matching prefixes, 72 diagnostic observations |
+| `node experiments/diagnostics/substrate-fragmentation.mjs` | Seeds 1, 2 and 4 reproduced terminal ticks 53134, 51209 and 50971 |
+| `git diff --check` | No diagnostics |
+| Browser acceptance | Not yet recorded |
+| GitHub chart visual inspection | Not yet recorded |
+
+The seven original hashes cover EXP-001 evidence only. EXP-002 original
+exports are tracked in Git without a contemporaneous SHA-256 manifest.
+Matching snapshot prefixes and terminal ticks support reproducibility
+under the recorded conditions, not complete internal-state equivalence
+or cross-platform guarantees. Execution duration is not a benchmark.
+
+See the [release acceptance record](./releases/1.1.1.md) for the remaining
+manual checks and release boundaries.
+
+## 14. Related documentation
 
 - [Biological model](./BIOLOGY.md)
 - [Scientific methodology](./METHODOLOGY.md)
