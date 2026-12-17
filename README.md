@@ -8,7 +8,7 @@
 
   <p>An autonomous artificial life and evolutionary simulation.</p>
 
-  <img src="https://img.shields.io/badge/Release_candidate-1.1.1-80c9a3?style=flat-square" alt="Target release 1.1.1 (candidate)">
+  <img src="https://img.shields.io/badge/Release-1.1.1-80c9a3?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/JavaScript-ES6%2B-c5af76?style=flat-square" alt="JavaScript">
   <img src="https://img.shields.io/badge/Rendering-HTML5%20Canvas-395b4d?style=flat-square" alt="Canvas">
   <img src="https://img.shields.io/badge/Dependencies-0-80c9a3?style=flat-square" alt="Zero dependencies">

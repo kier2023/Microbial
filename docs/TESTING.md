@@ -409,7 +409,7 @@ revision `d6c678ec5abbe5472a1b4a1166725d1505907103`.
 | `node experiments/diagnostics/substrate-fragmentation.mjs` | Seeds 1, 2 and 4 reproduced terminal ticks 53134, 51209 and 50971 |
 | `git diff --check` | No diagnostics |
 | Browser acceptance | Completed; confirmed by the author on 17 December 2026 |
-| GitHub chart visual inspection | Not yet recorded |
+| GitHub chart visual inspection | Completed; all eight SVGs confirmed by the author on 17 December 2026 |
 
 The seven original hashes cover EXP-001 evidence only. EXP-002 original
 exports are tracked in Git without a contemporaneous SHA-256 manifest.
@@ -418,8 +418,8 @@ under the recorded conditions, not complete internal-state equivalence
 or cross-platform guarantees. Execution duration is not a benchmark.
 
 The browser acceptance result is author-confirmed; individual browser
-versions and check-by-check results were not supplied. Visual inspection
-of the GitHub research charts has not been separately confirmed.
+versions and check-by-check results were not supplied. The author also
+confirmed completion of visual inspection of the GitHub research charts.
 See the [changelog](../CHANGELOG.md) for release scope and limitations.
 
 ## 14. Related documentation

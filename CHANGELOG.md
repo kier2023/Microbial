@@ -26,7 +26,7 @@ The biological implications of a change may be documented separately from its so
 
 Changes that alter evolutionary behaviour will be explicitly identified where appropriate.
 
-## [1.1.1] — Pending publication
+## [1.1.1] — 2026-12-17
 
 **Release designation:** Adaptation (maintenance)
 
@@ -112,9 +112,10 @@ trajectories. Manual browser acceptance testing was completed on 17
 December 2026, as confirmed by the author. Detailed browser-specific
 results were not supplied.
 
-Visual inspection of published research charts has not been separately
-recorded. Controlled causal comparisons, longer surviving trajectories,
-formal performance benchmarking and memory profiling remain outstanding.
+Visual inspection of all eight published research SVG charts was also
+completed on 17 December 2026, as confirmed by the author.
+Controlled causal comparisons, longer surviving trajectories, formal
+performance benchmarking and memory profiling remain outstanding.
 See the [research archive](./experiments/README.md).
 
 
