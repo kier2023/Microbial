@@ -38,13 +38,18 @@ Changes that alter evolutionary behaviour will be explicitly identified where ap
 
 ### Added — Regression infrastructure
 
-- Introduced dependency-free automated biological regression tests
-  using the native Node.js test runner.
-- Established 17 genetic regression tests covering inheritance,
-  trait immutability, mutation mechanisms, genetic boundaries,
-  pigmentation and mutation record integrity.
-- Verified genetic boundaries across 1,000 randomly generated
-  founding genomes.
+- Introduced dependency-free automated regression testing using
+  the native Node.js test runner.
+- Established 63 automated tests across ten test suites.
+- Introduced reusable seeded experimental randomness utilities.
+- Verified genetic inheritance and mutation mechanisms.
+- Verified environmental diffusion and substrate accounting.
+- Verified feeding, metabolism, toxic exposure and cellular recovery.
+- Verified death, necromass and decomposition.
+- Verified reproductive resource conservation.
+- Verified genealogical relationships and lineage extinction.
+- Verified historical observations and evolutionary event recording.
+- Introduced dedicated testing and verification documentation.
 
 ### Fixed — Genetic integrity
 
@@ -63,12 +68,18 @@ Changes that alter evolutionary behaviour will be explicitly identified where ap
 
 ### Verification and limitations
 
-All 17 genetic regression tests passed under Node.js v24.22.3.
+All 63 automated regression tests passed under Node.js v24.22.3,
+with a recorded execution duration of 1513.68 milliseconds.
 
 The revised toxicity mutation mechanism intentionally changes
-possible evolutionary trajectories. Ecosystem-level regression,
-long-duration verification and revised performance measurements
-remain outstanding.
+possible evolutionary trajectories.
+
+Component-level verification and short-duration ecosystem
+integration tests have passed.
+
+Extended multi-seed experiments, long-duration verification,
+comparative evolutionary investigations, performance measurements
+and browser acceptance testing remain outstanding.
 
 ## [1.1.0] — 2026-12-16
 

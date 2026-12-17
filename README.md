@@ -490,6 +490,7 @@ Further methodology, verification results and limitations are available in the [
 | [Biological model](./docs/BIOLOGY.md) | Genetics, energy, reproduction, selection and extinction |
 | [Scientific methodology](./docs/METHODOLOGY.md) | The Microbial 6Q Model, experimental design and scientific integrity |
 | [Technical architecture](./docs/ARCHITECTURE.md) | Application structure, engine design and data management |
+| [Testing and Verification](./docs/TESTING.md) | Automated regression testing, deterministic experimentation, biological invariants and verification limitations. |
 | [Performance and verification](./docs/PERFORMANCE.md) | Comparative benchmarks and development verification |
 | [Observation guide](./docs/OBSERVATION.md) | Observing and interpreting evolutionary behaviour |
 | [Changelog](./CHANGELOG.md) | Project releases and development history |

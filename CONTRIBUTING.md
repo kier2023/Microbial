@@ -348,13 +348,23 @@ Microbial encourages transparent reporting rather than selective presentation of
   <img src="./assets/branding/divider.svg" alt="" width="100%">
 </div>
 
-## 9. Testing contributions
+## 9. Regression testing Contributions
 
-Contributors should verify that their changes behave as intended before submitting a pull request.
+Contributors modifying biological, environmental or observational
+mechanisms should execute the complete automated regression suite:
 
-Microbial does not currently include a comprehensive automated regression suite.
+```sh
+node --test
+```
 
-Verification may therefore involve manual application testing, controlled browser-console scripts or additional automated verification introduced as part of a contribution.
+New biological mechanisms and corrections to existing mechanisms
+should include appropriate regression coverage where practical.
+
+Regression assertions should reflect documented computational
+invariants rather than requiring a particular evolutionary outcome.
+
+See [Testing and Verification](./docs/TESTING.md) for the testing
+architecture, experimental utilities and verification limitations.
 
 ### 9.1 General verification
 
