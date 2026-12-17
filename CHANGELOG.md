@@ -51,12 +51,25 @@ Changes that alter evolutionary behaviour will be explicitly identified where ap
 - Verified historical observations and evolutionary event recording.
 - Introduced dedicated testing and verification documentation.
 
+### Added — Experimental infrastructure
+
+- Introduced a dependency-free headless ecosystem experiment runner.
+- Added configurable experimental seeds and biological durations.
+- Added machine-readable JSON evidence export.
+- Introduced experimental provenance through Git revision,
+  configuration and execution environment metadata.
+- Added sampled substrate, toxin and population accounting
+  verification.
+- Added simulation execution duration and throughput measurements.
+
 ### Fixed — Genetic integrity
 
 - Corrected pigmentation mutation accounting so that unchanged
   inherited pigmentation is not recorded as a genetic mutation.
 - Resolved the zero-value toxicity mutation limitation through
   range-based additive mutation.
+- Prevented floating-point circular arithmetic from introducing
+  unintended pigmentation changes when sampled variation is zero.
 
 ### Changed — Biological behaviour
 

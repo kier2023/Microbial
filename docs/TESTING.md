@@ -77,7 +77,7 @@ flowchart TD
 
 | Test suite | Tests | Primary responsibility |
 | --- | ---: | --- |
-| Genome | 17 | Genetic inheritance and mutation |
+| Genome | 18 | Genetic inheritance and mutation |
 | Random | 6 | Experimental reproducibility |
 | Environment | 7 | Diffusion and environmental chemistry |
 | Necromass | 5 | Death and decomposition |
@@ -102,6 +102,8 @@ The genetic regression suite verifies:
 - Genetic boundary enforcement.
 - Mutation record integrity.
 - Founding genome validity.
+- Preservation of fractional pigmentation under zero variation.
+- Prevention of false mutations caused by circular arithmetic rounding.
 
 ### 5.2 Environmental integrity
 
@@ -257,11 +259,11 @@ Adaptation maintenance cycle.
 
 | Measurement | Recorded result |
 | --- | ---: |
-| Tests executed | 63 |
-| Tests passed | 63 |
+| Tests executed | 64 |
+| Tests passed | 64 |
 | Tests failed | 0 |
 | Tests skipped | 0 |
-| Execution duration | 1513.68 ms |
+| Execution duration | 1539.4214 ms |
 | Node.js version | v24.22.3 |
 | External dependencies | 0 |
 
@@ -307,7 +309,95 @@ scientific experiments, including:
 Results must be recorded independently of their agreement with
 the original experimental prediction.
 
-## 12. Related documentation
+## 12. Headless experimental runner
+
+Microbial provides a dependency-free experimental runner for
+conducting reproducible ecosystem investigations independently
+of the browser environment.
+
+The runner is located at:
+
+`experiments/run.mjs`
+
+### 12.1 Execution
+
+```sh
+node experiments/run.mjs <seed> <days> <output-path>
+```
+
+For example:
+
+```sh
+node experiments/run.mjs 1 100
+```
+
+An optional output path enables machine-readable JSON evidence
+export.
+
+```sh
+node experiments/run.mjs 1 100 results.json
+```
+
+Existing files at the specified output path will be overwritten.
+
+### 12.2 Experimental evidence
+
+The runner records:
+
+- Experimental seed and requested duration.
+- Actual completed biological ticks.
+- Population and lineage observations.
+- Births, deaths and inherited mutations.
+- Highest observed generation.
+- Environmental substrate distribution.
+- Toxic substrate production and degradation.
+- Maximum sampled conservation errors.
+- Historical observations.
+- Evolutionary chronicle events.
+- Final lineage statistics.
+- Simulation execution duration and throughput.
+
+Experimental metadata includes the Git revision, working tree
+status, Node.js version, platform, architecture and simulation
+configuration.
+
+### 12.3 Experimental integrity
+
+The runner verifies substrate conservation, toxin accounting,
+population accounting and toxicity death accounting.
+
+Both substrate conservation and toxin accounting use an absolute
+numerical tolerance of 1e-7 substrate units.
+
+Extinction is a valid experimental outcome and does not constitute
+a failed experiment.
+
+Experimental observations must not be selectively discarded
+because they disagree with a prediction.
+
+### 12.4 Experimental limitations
+
+The runner verifies recorded historical observations rather than
+every individual biological tick.
+
+Reported population extrema are sampled extrema and may not
+represent the absolute minimum or maximum population.
+
+Execution duration includes ecosystem initialisation and simulation
+advancement but excludes subsequent evidence analysis and JSON
+serialization.
+
+Formal experiments should be conducted against a clean and
+identifiable Git revision.
+
+The current runner terminates on an invariant assertion failure
+without exporting the complete experimental evidence. Failure
+diagnostics and partial evidence preservation remain opportunities
+for further improvement.
+
+Memory consumption is not currently measured by the runner.
+
+## 13. Related documentation
 
 - [Biological model](./BIOLOGY.md)
 - [Scientific methodology](./METHODOLOGY.md)
