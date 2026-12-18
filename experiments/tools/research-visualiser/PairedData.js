@@ -1,4 +1,5 @@
-const GROUPS = ["control", "experimental"];
+const RUN_GROUPS = ["control", "experimental"];
+const WINDOW_GROUPS = ["earlier", "later"];
 const DURATION_FIELDS = new Set([
     "completedDays",
     "completedTicks",
@@ -8,14 +9,18 @@ const DURATION_FIELDS = new Set([
 export function createPairedChartData(table, specification) {
     const { xField, yFields, groupField } = specification;
 
+    const windows = table.id === "spatial-windows";
+    const groups = windows ? WINDOW_GROUPS : RUN_GROUPS;
+    const [firstGroup, secondGroup] = groups;
+
     if (
-        table.id !== "runs"
+        (!windows && table.id !== "runs")
         || xField !== "seed"
-        || groupField !== "group"
+        || groupField !== (windows ? "window" : "group")
         || yFields.length !== 1
         || yFields[0] === "seed"
     ) {
-        throw new Error("Paired plots require individual runs, matching seeds and one numerical outcome.");
+        throw new Error("Paired plots require individual runs or observation windows, matching seeds and one numerical outcome.");
     }
 
     const field = yFields[0];
@@ -26,11 +31,11 @@ export function createPairedChartData(table, specification) {
             throw new Error("Invalid seed in paired observations.");
         }
 
-        if (!GROUPS.includes(row.group)) {
+        if (!groups.includes(row[groupField])) {
             throw new Error(`Invalid paired condition for seed ${row.seed}.`);
         }
 
-        if (DURATION_FIELDS.has(field) && row.extinct !== true) {
+        if (!windows && DURATION_FIELDS.has(field) && row.extinct !== true) {
             throw new Error("Paired lifetime plots require fully observed extinctions. Use the Survival curves dataset for censored runs.");
         }
 
@@ -40,25 +45,25 @@ export function createPairedChartData(table, specification) {
 
         const pair = pairsBySeed.get(row.seed);
 
-        if (pair.has(row.group)) {
-            throw new Error(`Duplicate ${row.group} observation for seed ${row.seed}.`);
+        if (pair.has(row[groupField])) {
+            throw new Error(`Duplicate ${row[groupField]} observation for seed ${row.seed}.`);
         }
 
-        pair.set(row.group, Number.isFinite(row[field]) ? row[field] : null);
+        pair.set(row[groupField], Number.isFinite(row[field]) ? row[field] : null);
     }
 
     // Match by identity, never by input order or measured value.
     const pairs = Array.from(pairsBySeed, ([seed, values]) => {
-        const control = values.get("control") ?? null;
-        const experimental = values.get("experimental") ?? null;
-        const complete = control !== null && experimental !== null;
-        const difference = complete ? experimental - control : null;
+        const first = values.get(firstGroup) ?? null;
+        const second = values.get(secondGroup) ?? null;
+        const complete = first !== null && second !== null;
+        const difference = complete ? second - first : null;
 
         if (complete && !Number.isFinite(difference)) {
             throw new RangeError(`Paired difference exceeds numerical range for seed ${seed}.`);
         }
 
-        return { seed, control, experimental, difference, complete };
+        return { seed, [firstGroup]: first, [secondGroup]: second, difference, complete };
     }).sort((a, b) => a.seed - b.seed);
 
     const completePairs = pairs.filter(pair => pair.complete);
@@ -67,7 +72,7 @@ export function createPairedChartData(table, specification) {
         throw new Error("No complete numerical pairs are available.");
     }
 
-    const series = GROUPS.map(group => ({
+    const series = groups.map(group => ({
         label: group,
         field,
         group,
@@ -82,8 +87,8 @@ export function createPairedChartData(table, specification) {
     let max = -Infinity;
 
     for (const pair of completePairs) {
-        min = Math.min(min, pair.control, pair.experimental);
-        max = Math.max(max, pair.control, pair.experimental);
+        min = Math.min(min, pair[firstGroup], pair[secondGroup]);
+        max = Math.max(max, pair[firstGroup], pair[secondGroup]);
     }
 
     return {
@@ -94,7 +99,7 @@ export function createPairedChartData(table, specification) {
         censorField: null,
         xDomain: null,
         yDomain: { min, max },
-        categories: [...GROUPS],
+        categories: [...groups],
         series,
         pairs,
         completePairCount: completePairs.length,
@@ -102,7 +107,7 @@ export function createPairedChartData(table, specification) {
         missing: {
             x: 0,
             y: pairs.reduce((count, pair) =>
-                count + Number(pair.control === null) + Number(pair.experimental === null), 0
+                count + Number(pair[firstGroup] === null) + Number(pair[secondGroup] === null), 0
             )
         }
     };
