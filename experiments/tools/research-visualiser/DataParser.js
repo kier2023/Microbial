@@ -1,4 +1,5 @@
 import { buildSurvivalRows } from "./SurvivalData.js";
+import { parseObservationalData } from "./ObservationalData.js";
 
 function isRecord(value) {
     return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -276,6 +277,12 @@ export function parseResearchData(input) {
 
     if (isRecord(data) && isRecord(data.comparison) && isRecord(data.control) && isRecord(data.experimental)) {
         return parsePairedSeed(data);
+    }
+
+    const observational = parseObservationalData(data, createTable, flattenRecord);
+
+    if (observational) {
+        return observational;
     }
 
     throw new TypeError(

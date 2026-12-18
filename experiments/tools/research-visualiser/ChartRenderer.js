@@ -248,7 +248,7 @@ export function renderChart(canvas, data, options = {}) {
         const omitted = data.incompletePairCount
             ? ` ${data.incompletePairCount} incomplete ${data.incompletePairCount === 1 ? "pair" : "pairs"} excluded.`
             : "";
-        const description = `${matched}; one line per seed; difference = experimental − control.${omitted}`;
+        const description = `${matched}; one line per seed; difference = ${data.categories[1]} − ${data.categories[0]}.${omitted}`;
 
         for (const line of wrapText(context, description, width - 64)) {
             context.fillText(line, 32, headingY, width - 64);
@@ -412,7 +412,7 @@ export function renderChart(canvas, data, options = {}) {
 
         const tickLabel = typeof tick === "number" ? formatNumber(tick) : String(tick);
         const label = boxCounts ? `${tickLabel} (n=${boxCounts.get(tick) ?? 0})`
-            : data.type === "paired" ? (tick === "control" ? "Control" : "Experimental")
+            : data.type === "paired" ? tickLabel.charAt(0).toUpperCase() + tickLabel.slice(1)
             : tickLabel;
 
         context.fillText(
@@ -593,8 +593,9 @@ export function renderChart(canvas, data, options = {}) {
     // Matched endpoints are connected only within each complete seed pair.
     // Draw after clipping is restored to retain full markers at axis boundaries.
     if (data.type === "paired") {
-        const controlX = mapX("control");
-        const experimentalX = mapX("experimental");
+        const [firstGroup, secondGroup] = data.categories;
+        const firstX = mapX(firstGroup);
+        const secondX = mapX(secondGroup);
         const completePairs = data.pairs.filter(pair => pair.complete);
 
         context.save();
@@ -604,13 +605,13 @@ export function renderChart(canvas, data, options = {}) {
         context.globalAlpha = 0.6;
 
         for (const pair of completePairs) {
-            drawLine(context, controlX, mapY(pair.control), experimentalX, mapY(pair.experimental));
+            drawLine(context, firstX, mapY(pair[firstGroup]), secondX, mapY(pair[secondGroup]));
         }
 
         context.globalAlpha = 1;
 
         // Endpoints are always visible, including when observations coincide.
-        for (const [index, group] of ["control", "experimental"].entries()) {
+        for (const [index, group] of data.categories.entries()) {
             context.fillStyle = colours.palette[index];
 
             for (const pair of completePairs) {

@@ -47,13 +47,14 @@ function csvValue(value) {
 
 export function createCsvContent(data) {
     if (data.type === "paired") {
+        const [firstGroup, secondGroup] = data.categories;
         const rows = [
-            ["seed", "field", "control", "experimental", "difference", "status"],
+            ["seed", "field", firstGroup, secondGroup, "difference", "status"],
             ...data.pairs.map(pair => [
                 pair.seed,
                 data.yFields[0],
-                pair.control,
-                pair.experimental,
+                pair[firstGroup],
+                pair[secondGroup],
                 pair.difference,
                 pair.complete ? "complete" : "incomplete"
             ])
