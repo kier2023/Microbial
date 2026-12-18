@@ -12,3 +12,6 @@
 
 # Preserve original research evidence byte-for-byte
 experiments/research/EXP-001/data/raw/*.json -text !eol
+
+# Preserve EXP-005 original spatial research evidence
+experiments/research/EXP-005/data/**/raw/*.json -text !eol
