@@ -1,0 +1,72 @@
+[
+    {
+        "seed": 1,
+        "historicalControlVerified": true,
+        "matchingObservations": 165,
+        "control": {
+            "seed": 1,
+            "group": "control",
+            "completedTicks": 53134,
+            "completedDays": 177.11333333333334,
+            "extinct": true,
+            "extinctionTick": 53134,
+            "population": 0,
+            "births": 554,
+            "deaths": 554,
+            "toxicityDeaths": 6,
+            "mutations": 542,
+            "highestGeneration": 25,
+            "survivingLineages": 0,
+            "nutrients": 3840.77442345123,
+            "remainingFood": 23,
+            "consumedSubstrate": 8649,
+            "maximumConservationError": 6.730260793119669e-11,
+            "maximumToxinError": 1.0042144893418481e-10,
+            "observations": 179,
+            "durationMs": 793.5819,
+            "foodFormation": {
+                "attempts": 8855,
+                "originalSuccesses": 8422,
+                "capacityLimited": 0,
+                "localFailures": 433,
+                "aggregationSuccesses": 0,
+                "nutrientFailures": 433,
+                "firstLocalFailureTick": 49380,
+                "firstAggregationTick": null
+            }
+        },
+        "experimental": {
+            "seed": 1,
+            "group": "experimental",
+            "completedTicks": 81324,
+            "completedDays": 271.08,
+            "extinct": true,
+            "extinctionTick": 81324,
+            "population": 0,
+            "births": 826,
+            "deaths": 826,
+            "toxicityDeaths": 6,
+            "mutations": 835,
+            "highestGeneration": 43,
+            "survivingLineages": 0,
+            "nutrients": 685.7135251817,
+            "remainingFood": 3,
+            "consumedSubstrate": 13177,
+            "maximumConservationError": 1.546140993013978e-10,
+            "maximumToxinError": 2.1828183704997173e-10,
+            "observations": 273,
+            "durationMs": 5330.2726,
+            "foodFormation": {
+                "attempts": 13550,
+                "originalSuccesses": 8614,
+                "capacityLimited": 0,
+                "localFailures": 4936,
+                "aggregationSuccesses": 4316,
+                "nutrientFailures": 620,
+                "firstLocalFailureTick": 49380,
+                "firstAggregationTick": 49380
+            }
+        },
+        "survivalDifferenceDays": 93.96666666666664
+    }
+]

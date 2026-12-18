@@ -9,3 +9,6 @@
 *.yaml text eol=lf
 .gitattributes text eol=lf
 .gitignore text eol=lf
+
+# Preserve original research evidence byte-for-byte
+experiments/research/EXP-001/data/raw/*.json -text !eol
