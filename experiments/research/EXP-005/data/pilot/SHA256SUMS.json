@@ -1,0 +1,22 @@
+[
+    {
+        "file": "metadata.json",
+        "sha256": "81ef4bb86fc7230093704b5a37286e5de272a6c95461d34512b432ac0c7b0e1d"
+    },
+    {
+        "file": "raw/seed-1.json",
+        "sha256": "79ef49064325a5b543a1d28333c4117090d2a1f0c376665dac163c41d7786ced"
+    },
+    {
+        "file": "raw/seed-2.json",
+        "sha256": "b0f96418c34a42958599605fec2571df0e7e0d48427e18df79dc6eda9fee72ac"
+    },
+    {
+        "file": "raw/seed-4.json",
+        "sha256": "81f1122f5039803c3ddd47a0c310d57714cb7738e9d38499c7120121a14ecea0"
+    },
+    {
+        "file": "summary.json",
+        "sha256": "088143e30c6c1e7a89a40fe6690a07b48007af99b3f6d23404f98793e43da9bc"
+    }
+]
