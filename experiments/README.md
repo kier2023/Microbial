@@ -11,12 +11,19 @@ Experiments are reproducible observations of an artificial biological model, not
 | [EXP-001](research/EXP-001/README.md) | Revised Adaptation baseline, five seeds × 100 days | Numerical verification passed; all five survived |
 | [EXP-002](research/EXP-002/README.md) | Extended verification, ten seeds × 1,000 requested days | Numerical verification passed; all extinct by day 178 |
 | [EXP-003](research/EXP-003/README.md) | Substrate fragmentation, three diagnostic replays | Local eligibility collapse observed; causal attribution unresolved |
+| [EXP-004](research/EXP-004/README.md) | Controlled substrate aggregation, 20 matched seed pairs | Mean survival increased by 24.39%; all ecosystems eventually became extinct |
 
 ![Observed environmental deterioration](research/EXP-002/figures/substrate.svg)
 
 ## Evidence policy
 
-Original exports are immutable research inputs under each record's `data/raw/` directory. EXP-003 instead preserves the original console observations and a JSON transcription at displayed precision. Derived summaries and SVG figures are separate from raw evidence.
+Original experimental evidence is preserved without modification.
+
+- EXP-001 and EXP-002 preserve original exports under `data/raw/`.
+- EXP-003 preserves original console observations and a JSON transcription at displayed precision.
+- EXP-004 preserves pilot and full experimental evidence under `data/pilot/` and `data/full/`, including execution metadata, paired summaries and individual observations.
+
+Derived diagnostic analyses and research figures are maintained separately from original experimental evidence. Figures may use SVG or PNG formats.
 
 Record the engine revision, configuration, seeds, Node version and execution environment where available. Never overwrite prior evidence or silently substitute a replay for an original run. Numerical acceptance is independent of survival. Preserve failed predictions and limitations. Git history is not a substitute for an independent backup.
 
@@ -26,7 +33,11 @@ The EXP-001 checksum manifest was produced during the original evidence transfer
 node experiments/verify-archive.mjs
 ```
 
-The checker verifies recorded provenance, snapshot invariants, the original EXP-001 SHA-256 manifest, the first five matching snapshot prefixes, and EXP-003 diagnostic consistency. It does not run the engine or establish authenticity of the original observations.
+The checker verifies recorded provenance, snapshot invariants, the original EXP-001 SHA-256 manifest, historical snapshot prefixes, EXP-003 diagnostic consistency and EXP-004 paired experimental evidence.
+
+EXP-004 verification additionally checks food-formation accounting, pre-intervention equivalence, historical control reproducibility, pilot replay consistency and diagnostic observations.
+
+The checker does not run the biological engine or independently establish the authenticity of the original observations.
 
 ## Reproduce the experiments
 
