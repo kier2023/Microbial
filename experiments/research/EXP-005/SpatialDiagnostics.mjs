@@ -48,7 +48,7 @@ export function measureSpatialCoupling(world) {
     }
 
     const foodParticles = world.food.length;
-    
+
     const harmfulCoveragePercent = harmfulCells / environment.cellCount * 100;
     const harmfulFoodPercent = foodParticles > 0 ? foodInHarmfulCells / foodParticles * 100 : null;
     const enrichmentDifference = harmfulFoodPercent !== null ? harmfulFoodPercent - harmfulCoveragePercent : null;
