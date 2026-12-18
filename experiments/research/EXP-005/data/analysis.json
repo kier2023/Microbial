@@ -1,0 +1,3644 @@
+{
+    "type": "spatial-analysis",
+    "schemaVersion": 1,
+    "experiment": "EXP-005",
+    "source": {
+        "revision": "f251e9ccf1cb2187913cd69ba7e09d14b73d163f",
+        "engineRevision": "06abe26025e2af3ce5cf4193bc0637787b3aae66",
+        "manifestSHA256": "9df422f7b7e59d7dafe103a6dc87fb4be9c9616257da58920089963a8a7efc34"
+    },
+    "methodology": {
+        "ticksPerDay": 300,
+        "windowDays": 10,
+        "terminalObservationExcluded": true,
+        "primaryMeasurement": "enrichmentDifference",
+        "aggregation": "Equal-weight seed-level comparisons",
+        "missingValues": "Excluded from individual measurement means"
+    },
+    "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+    ],
+    "results": [
+        {
+            "seed": 1,
+            "extinct": true,
+            "completedDays": 177.11333333333334,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 1,
+                "foodParticles": 23,
+                "foodInHarmfulCells": 5,
+                "occupiedCells": 6,
+                "harmfulOccupiedCells": 1,
+                "eligibleNutrientCells": 1,
+                "harmfulCoveragePercent": 0.025,
+                "harmfulFoodPercent": 21.73913043478261,
+                "enrichmentDifference": 21.71413043478261,
+                "enrichmentRatio": 869.5652173913044
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 47134,
+                "endTick": 50134,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 15.6,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 26.3,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 6.4,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 2.1,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 1098.9,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 0.16,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 7.83498759305211,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 7.6749875930521085,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 38.25130962227736,
+                        "validObservations": 8
+                    },
+                    "meanDamage": {
+                        "mean": 0.21439430425585676,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 5.333333333333333,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 0,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 3973.6356124185418,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 1.1678382974108468,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.04519371642667517,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 50134,
+                "endTick": 53134,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 4.5,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 19.4,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 8.7,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 7.3,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 0,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 0.21749999999999994,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 38.652530352470826,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 38.435030352470825,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 624.2196082694583,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 0.19107905297214467,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 5.396825396825396,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 4.285714285714286,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 3846.710473798076,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 1.6994071108446278,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.0626395325731109,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -11.1,
+                "foodParticles": -6.900000000000002,
+                "harmfulCells": 2.299999999999999,
+                "foodInHarmfulCells": 5.199999999999999,
+                "eligibleNutrientCells": -1098.9,
+                "harmfulCoveragePercent": 0.05749999999999994,
+                "harmfulFoodPercent": 30.817542759418718,
+                "enrichmentDifference": 30.760042759418717,
+                "enrichmentRatio": 585.9682986471809,
+                "meanDamage": -0.02331525128371209,
+                "damagedShare": 0.06349206349206327,
+                "exposedShare": 4.285714285714286,
+                "nutrients": -126.92513862046599,
+                "toxins": 0.531568813433781,
+                "inheritedToxicity": 0.017445816146435734
+            }
+        },
+        {
+            "seed": 2,
+            "extinct": true,
+            "completedDays": 170.69666666666666,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 744,
+                "foodParticles": 97,
+                "foodInHarmfulCells": 91,
+                "occupiedCells": 65,
+                "harmfulOccupiedCells": 59,
+                "eligibleNutrientCells": 3,
+                "harmfulCoveragePercent": 18.6,
+                "harmfulFoodPercent": 93.81443298969072,
+                "enrichmentDifference": 75.21443298969072,
+                "enrichmentRatio": 5.043786719875844
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 45209,
+                "endTick": 48209,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 16.7,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 34.2,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 876.1,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 11.2,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 2682.9,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 21.902499999999996,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 34.4195914186477,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 12.517091418647698,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 1.5358975241894222,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 21.63635376848429,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 63.0153681887428,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 26.997050893722722,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4309.5024650950745,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 43.59668371402519,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.971647013569142,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 48209,
+                "endTick": 51209,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 8.3,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 83.6,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 808.2,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 63.8,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 564.1,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 20.205000000000002,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 73.76636237687974,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 53.56136237687976,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 3.7038683202898985,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 31.608959000897574,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 74.89141414141415,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 27.94191919191919,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4000.119617641896,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 45.38227015934034,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.9308316270334306,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -8.399999999999999,
+                "foodParticles": 49.39999999999999,
+                "harmfulCells": -67.89999999999998,
+                "foodInHarmfulCells": 52.599999999999994,
+                "eligibleNutrientCells": -2118.8,
+                "harmfulCoveragePercent": -1.6974999999999945,
+                "harmfulFoodPercent": 39.34677095823204,
+                "enrichmentDifference": 41.04427095823206,
+                "enrichmentRatio": 2.1679707961004766,
+                "meanDamage": 9.972605232413283,
+                "damagedShare": 11.876045952671348,
+                "exposedShare": 0.944868298196468,
+                "nutrients": -309.38284745317833,
+                "toxins": 1.7855864453151469,
+                "inheritedToxicity": -0.04081538653571137
+            }
+        },
+        {
+            "seed": 3,
+            "extinct": true,
+            "completedDays": 166.34333333333333,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 423,
+                "foodParticles": 73,
+                "foodInHarmfulCells": 62,
+                "occupiedCells": 65,
+                "harmfulOccupiedCells": 54,
+                "eligibleNutrientCells": 117,
+                "harmfulCoveragePercent": 10.575,
+                "harmfulFoodPercent": 84.93150684931507,
+                "enrichmentDifference": 74.35650684931507,
+                "enrichmentRatio": 8.031348165419866
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 43903,
+                "endTick": 46903,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 15,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 41.7,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 468.1,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 7.4,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 2611.5,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 11.702499999999999,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 16.5344413926074,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 4.831941392607398,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 1.4128728667826336,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 14.350797554307198,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 38.075237670825906,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 9.333704693998811,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4384.871716550604,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 33.10155009656669,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.6619480446762374,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 46903,
+                "endTick": 49903,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 11,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 47.3,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 629.9,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 23.7,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 1475.8,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 15.747500000000002,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 48.69003289444764,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 32.94253289444764,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 3.640814905951713,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 16.761331050375397,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 51.36363636363636,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 20.406260406260408,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4090.6362628921734,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 36.26374213123971,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.6367086205541213,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -4,
+                "foodParticles": 5.599999999999994,
+                "harmfulCells": 161.79999999999995,
+                "foodInHarmfulCells": 16.299999999999997,
+                "eligibleNutrientCells": -1135.7,
+                "harmfulCoveragePercent": 4.0450000000000035,
+                "harmfulFoodPercent": 32.15559150184024,
+                "enrichmentDifference": 28.11059150184024,
+                "enrichmentRatio": 2.227942039169079,
+                "meanDamage": 2.410533496068199,
+                "damagedShare": 13.288398692810453,
+                "exposedShare": 11.072555712261597,
+                "nutrients": -294.23545365843074,
+                "toxins": 3.1621920346730192,
+                "inheritedToxicity": -0.025239424122116105
+            }
+        },
+        {
+            "seed": 4,
+            "extinct": true,
+            "completedDays": 169.90333333333334,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 706,
+                "foodParticles": 126,
+                "foodInHarmfulCells": 112,
+                "occupiedCells": 110,
+                "harmfulOccupiedCells": 96,
+                "eligibleNutrientCells": 1,
+                "harmfulCoveragePercent": 17.65,
+                "harmfulFoodPercent": 88.88888888888889,
+                "enrichmentDifference": 71.23888888888888,
+                "enrichmentRatio": 5.036197670758577
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 44971,
+                "endTick": 47971,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 15.2,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 37.8,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 666.3,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 10.3,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 2483.6,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 16.6575,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 28.11458127738523,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 11.457081277385228,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 1.7144718995507617,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 18.460785998496103,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 45.125,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 15.712418300653596,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4351.9436040990395,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 40.30288782231067,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.9235616028358896,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 47971,
+                "endTick": 50971,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 7.8,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 83.5,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 757,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 55.2,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 934.6,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 18.924999999999997,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 57.34744189484562,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 38.42244189484562,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 3.045112715642973,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 17.969996168934628,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 62.93681318681318,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 32.30494505494505,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4048.476890155381,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 53.36654648552079,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.9269028785616893,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -7.3999999999999995,
+                "foodParticles": 45.7,
+                "harmfulCells": 90.70000000000005,
+                "foodInHarmfulCells": 44.900000000000006,
+                "eligibleNutrientCells": -1549,
+                "harmfulCoveragePercent": 2.2674999999999983,
+                "harmfulFoodPercent": 29.232860617460393,
+                "enrichmentDifference": 26.96536061746039,
+                "enrichmentRatio": 1.3306408160922112,
+                "meanDamage": -0.490789829561475,
+                "damagedShare": 17.811813186813183,
+                "exposedShare": 16.592526754291455,
+                "nutrients": -303.4667139436583,
+                "toxins": 13.06365866321012,
+                "inheritedToxicity": 0.003341275725799675
+            }
+        },
+        {
+            "seed": 5,
+            "extinct": true,
+            "completedDays": 175.08666666666667,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 333,
+                "foodParticles": 93,
+                "foodInHarmfulCells": 81,
+                "occupiedCells": 22,
+                "harmfulOccupiedCells": 13,
+                "eligibleNutrientCells": 0,
+                "harmfulCoveragePercent": 8.325000000000001,
+                "harmfulFoodPercent": 87.09677419354838,
+                "enrichmentDifference": 78.77177419354838,
+                "enrichmentRatio": 10.46207497820401
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 46526,
+                "endTick": 49526,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 19.3,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 31.7,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 636.1,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 10.2,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 1707.8,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 15.9025,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 31.240919356773013,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 15.338419356773013,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 1.9105234878860968,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 17.722455402655505,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 60.94689877545915,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 21.70586559982845,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4113.695708741858,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 28.02292421153304,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.5692597866308352,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 49526,
+                "endTick": 52526,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 4.9,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 73,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 466.6,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 63,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 33.3,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 11.665000000000001,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 85.68812355498775,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 74.02312355498773,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 7.7912178485321535,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 18.44304755293097,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 57.60651629072682,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 15.45112781954887,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 3898.3289612367053,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 27.57367543451165,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.5701577882385984,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -14.4,
+                "foodParticles": 41.3,
+                "harmfulCells": -169.5,
+                "foodInHarmfulCells": 52.8,
+                "eligibleNutrientCells": -1674.5,
+                "harmfulCoveragePercent": -4.237499999999999,
+                "harmfulFoodPercent": 54.44720419821474,
+                "enrichmentDifference": 58.68470419821472,
+                "enrichmentRatio": 5.880694360646057,
+                "meanDamage": 0.7205921502754649,
+                "damagedShare": -3.3403824847323236,
+                "exposedShare": -6.25473778027958,
+                "nutrients": -215.3667475051525,
+                "toxins": -0.449248777021392,
+                "inheritedToxicity": 0.0008980016077632103
+            }
+        },
+        {
+            "seed": 6,
+            "extinct": true,
+            "completedDays": 168.25333333333333,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 823,
+                "foodParticles": 111,
+                "foodInHarmfulCells": 109,
+                "occupiedCells": 65,
+                "harmfulOccupiedCells": 63,
+                "eligibleNutrientCells": 8,
+                "harmfulCoveragePercent": 20.575,
+                "harmfulFoodPercent": 98.1981981981982,
+                "enrichmentDifference": 77.6231981981982,
+                "enrichmentRatio": 4.772694930653619
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 44476,
+                "endTick": 47476,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 24,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 28.2,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 635.7,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 5.8,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 2951.7,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 15.892499999999998,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 20.964320496467327,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 5.071820496467327,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 1.3183276935722947,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 19.445408321084503,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 64.81047792786924,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 16.90331769679596,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4280.696096222354,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 31.518578865603594,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.6784198796508037,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 47476,
+                "endTick": 50476,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 13.2,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 55.6,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 758.9,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 39.2,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 805.5,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 18.9725,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 60.09759953697245,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 41.12509953697245,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 3.1501257931530873,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 31.87353216947013,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 80.00560224089637,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 29.323062558356675,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 3982.866618685246,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 41.612905841254836,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.6498451354699342,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -10.8,
+                "foodParticles": 27.400000000000002,
+                "harmfulCells": 123.19999999999993,
+                "foodInHarmfulCells": 33.400000000000006,
+                "eligibleNutrientCells": -2146.2,
+                "harmfulCoveragePercent": 3.080000000000002,
+                "harmfulFoodPercent": 39.13327904050513,
+                "enrichmentDifference": 36.053279040505124,
+                "enrichmentRatio": 1.8317980995807925,
+                "meanDamage": 12.428123848385628,
+                "damagedShare": 15.195124313027122,
+                "exposedShare": 12.419744861560716,
+                "nutrients": -297.8294775371078,
+                "toxins": 10.094326975651242,
+                "inheritedToxicity": -0.028574744180869582
+            }
+        },
+        {
+            "seed": 7,
+            "extinct": true,
+            "completedDays": 167.34666666666666,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 510,
+                "foodParticles": 103,
+                "foodInHarmfulCells": 99,
+                "occupiedCells": 50,
+                "harmfulOccupiedCells": 46,
+                "eligibleNutrientCells": 3,
+                "harmfulCoveragePercent": 12.75,
+                "harmfulFoodPercent": 96.11650485436894,
+                "enrichmentDifference": 83.36650485436894,
+                "enrichmentRatio": 7.538549400342662
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 44204,
+                "endTick": 47204,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 16.9,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 29.9,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 638.6,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 5.7,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 3793.8,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 15.964999999999998,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 17.829826202960085,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 1.8648262029600875,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 1.0927761396856943,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 12.586015327738494,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 61.81509958909341,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 19.60322701034775,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4369.496516417875,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 28.015037606298932,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.607540133765409,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 47204,
+                "endTick": 50204,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 13.7,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 39.7,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 476.4,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 23.1,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 1380.7,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 11.910000000000002,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 43.44510077790112,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 31.535100777901107,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 3.695315259155309,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 19.592668207618118,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 64.33489455161282,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 25.982429679024108,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4009.9004593094783,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 25.162199467185957,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.5961539681779195,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -3.1999999999999993,
+                "foodParticles": 9.800000000000004,
+                "harmfulCells": -162.20000000000005,
+                "foodInHarmfulCells": 17.400000000000002,
+                "eligibleNutrientCells": -2413.1000000000004,
+                "harmfulCoveragePercent": -4.054999999999996,
+                "harmfulFoodPercent": 25.615274574941033,
+                "enrichmentDifference": 29.67027457494102,
+                "enrichmentRatio": 2.602539119469615,
+                "meanDamage": 7.006652879879624,
+                "damagedShare": 2.5197949625194127,
+                "exposedShare": 6.379202668676356,
+                "nutrients": -359.5960571083965,
+                "toxins": -2.8528381391129756,
+                "inheritedToxicity": -0.011386165587489505
+            }
+        },
+        {
+            "seed": 8,
+            "extinct": true,
+            "completedDays": 169.54,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 430,
+                "foodParticles": 84,
+                "foodInHarmfulCells": 84,
+                "occupiedCells": 24,
+                "harmfulOccupiedCells": 24,
+                "eligibleNutrientCells": 2,
+                "harmfulCoveragePercent": 10.75,
+                "harmfulFoodPercent": 100,
+                "enrichmentDifference": 89.25,
+                "enrichmentRatio": 9.30232558139535
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 44862,
+                "endTick": 47862,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 16.3,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 29.6,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 476.2,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 6.4,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 2582.6,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 11.905000000000001,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 21.26232178159156,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 9.357321781591557,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 1.7983101922586897,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 11.953529196502862,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 50.324591172501385,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 16.768757773014734,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4224.076287217766,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 26.140969393857244,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.4079678721066916,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 47862,
+                "endTick": 50862,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 12.9,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 30.6,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 445.1,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 23.1,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 479.3,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 11.1275,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 73.73139579718527,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 62.603895797185274,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 7.376364200355693,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 25.17616594108409,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 72.30726136608489,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 18.109602815485168,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 3939.616368591794,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 20.23247216589857,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.4571904520876492,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -3.4000000000000004,
+                "foodParticles": 1,
+                "harmfulCells": -31.099999999999966,
+                "foodInHarmfulCells": 16.700000000000003,
+                "eligibleNutrientCells": -2103.2999999999997,
+                "harmfulCoveragePercent": -0.7775000000000016,
+                "harmfulFoodPercent": 52.46907401559371,
+                "enrichmentDifference": 53.246574015593716,
+                "enrichmentRatio": 5.578054008097003,
+                "meanDamage": 13.222636744581228,
+                "damagedShare": 21.982670193583502,
+                "exposedShare": 1.3408450424704341,
+                "nutrients": -284.45991862597157,
+                "toxins": -5.908497227958673,
+                "inheritedToxicity": 0.04922257998095758
+            }
+        },
+        {
+            "seed": 9,
+            "extinct": true,
+            "completedDays": 171.33333333333334,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 754,
+                "foodParticles": 146,
+                "foodInHarmfulCells": 144,
+                "occupiedCells": 42,
+                "harmfulOccupiedCells": 40,
+                "eligibleNutrientCells": 0,
+                "harmfulCoveragePercent": 18.85,
+                "harmfulFoodPercent": 98.63013698630137,
+                "enrichmentDifference": 79.78013698630136,
+                "enrichmentRatio": 5.232368009883361
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 45400,
+                "endTick": 48400,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 17.1,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 34.4,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 769,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 7.7,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 3018.6,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 19.225,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 23.88369374850211,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 4.6586937485021105,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 1.2324584298527488,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 22.537112286643218,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 67.57986784457373,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 18.763197586726996,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4261.707239913253,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 37.747177290018534,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.7875967559634856,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 48400,
+                "endTick": 51400,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 9.2,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 69.7,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 785.5,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 53.1,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 678.4,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 19.6375,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 65.07802944174988,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 45.44052944174989,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 3.6220183077395496,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 33.89414245155703,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 87.4047619047619,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 29.948717948717945,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 3954.068128103426,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 41.736721830358654,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.7749293406904215,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -7.900000000000002,
+                "foodParticles": 35.300000000000004,
+                "harmfulCells": 16.5,
+                "foodInHarmfulCells": 45.4,
+                "eligibleNutrientCells": -2340.2,
+                "harmfulCoveragePercent": 0.41249999999999787,
+                "harmfulFoodPercent": 41.194335693247766,
+                "enrichmentDifference": 40.78183569324778,
+                "enrichmentRatio": 2.389559877886801,
+                "meanDamage": 11.357030164913812,
+                "damagedShare": 19.82489406018817,
+                "exposedShare": 11.18552036199095,
+                "nutrients": -307.6391118098272,
+                "toxins": 3.9895445403401197,
+                "inheritedToxicity": -0.012667415273064031
+            }
+        },
+        {
+            "seed": 10,
+            "extinct": true,
+            "completedDays": 171.84666666666666,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 208,
+                "foodParticles": 118,
+                "foodInHarmfulCells": 87,
+                "occupiedCells": 30,
+                "harmfulOccupiedCells": 17,
+                "eligibleNutrientCells": 0,
+                "harmfulCoveragePercent": 5.2,
+                "harmfulFoodPercent": 73.72881355932203,
+                "enrichmentDifference": 68.52881355932203,
+                "enrichmentRatio": 14.178617992177314
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 45554,
+                "endTick": 48554,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 19.4,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 32.1,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 293.7,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 2.6,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 2843.1,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 7.342499999999999,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 7.7868786947734305,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 0.44437869477343134,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 1.0225242077172363,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 5.256876251512095,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 32.58560617229348,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 8.77001326846528,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4163.9968301248255,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 13.678115945877352,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.2809266262038961,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 48554,
+                "endTick": 51554,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 7.3,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 64.1,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 300.2,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 51.4,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 107.3,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 7.504999999999998,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 75.37450806865877,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 67.86950806865877,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 9.9059906540796,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 18.35399939421087,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 51.30952380952381,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 14.583333333333332,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 3892.8124417734944,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 16.64181580508866,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.15004677544870426,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -12.099999999999998,
+                "foodParticles": 31.999999999999993,
+                "harmfulCells": 6.5,
+                "foodInHarmfulCells": 48.8,
+                "eligibleNutrientCells": -2735.7999999999997,
+                "harmfulCoveragePercent": 0.16249999999999876,
+                "harmfulFoodPercent": 67.58762937388533,
+                "enrichmentDifference": 67.42512937388534,
+                "enrichmentRatio": 8.883466446362364,
+                "meanDamage": 13.097123142698775,
+                "damagedShare": 18.72391763723033,
+                "exposedShare": 5.813320064868051,
+                "nutrients": -271.1843883513311,
+                "toxins": 2.96369985921131,
+                "inheritedToxicity": -0.13087985075519182
+            }
+        },
+        {
+            "seed": 11,
+            "extinct": true,
+            "completedDays": 171.65666666666667,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 466,
+                "foodParticles": 115,
+                "foodInHarmfulCells": 98,
+                "occupiedCells": 60,
+                "harmfulOccupiedCells": 43,
+                "eligibleNutrientCells": 1,
+                "harmfulCoveragePercent": 11.65,
+                "harmfulFoodPercent": 85.21739130434783,
+                "enrichmentDifference": 73.56739130434782,
+                "enrichmentRatio": 7.314797536853891
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 45497,
+                "endTick": 48497,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 13.7,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 45.3,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 846.5,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 16.4,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 2242,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 21.1625,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 35.12902427093603,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 13.966524270936034,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 1.7021670478789308,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 15.299249278054734,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 55.85319582378406,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 21.19276801629743,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4287.246793416664,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 50.03339412650458,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.939973008997278,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 48497,
+                "endTick": 51497,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 4.7,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 112.5,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 675.5,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 80.7,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 333.4,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 16.887500000000003,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 68.55468670429043,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 51.667186704290415,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 4.134624628093053,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 23.649769590409413,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 66.04545454545455,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 25.727272727272727,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 3981.9638301746113,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 45.636961453342835,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.9527612987854941,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -9,
+                "foodParticles": 67.2,
+                "harmfulCells": -171,
+                "foodInHarmfulCells": 64.30000000000001,
+                "eligibleNutrientCells": -1908.6,
+                "harmfulCoveragePercent": -4.274999999999999,
+                "harmfulFoodPercent": 33.425662433354404,
+                "enrichmentDifference": 37.70066243335438,
+                "enrichmentRatio": 2.432457580214122,
+                "meanDamage": 8.350520312354679,
+                "damagedShare": 10.192258721670484,
+                "exposedShare": 4.534504710975298,
+                "nutrients": -305.28296324205303,
+                "toxins": -4.396432673161748,
+                "inheritedToxicity": 0.012788289788216112
+            }
+        },
+        {
+            "seed": 12,
+            "extinct": true,
+            "completedDays": 171.88666666666666,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 301,
+                "foodParticles": 75,
+                "foodInHarmfulCells": 73,
+                "occupiedCells": 19,
+                "harmfulOccupiedCells": 18,
+                "eligibleNutrientCells": 1,
+                "harmfulCoveragePercent": 7.5249999999999995,
+                "harmfulFoodPercent": 97.33333333333334,
+                "enrichmentDifference": 89.80833333333334,
+                "enrichmentRatio": 12.93466223698782
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 45566,
+                "endTick": 48566,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 17.3,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 32.5,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 282.2,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 3.9,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 3130.1,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 7.0550000000000015,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 12.056905771508335,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 5.001905771508335,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 1.7131825367170692,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 2.2890224991162946,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 24.70320911458682,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 8.75035460755275,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4218.473895167942,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 13.321849812877627,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.2901920259637049,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 48566,
+                "endTick": 51566,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 12.1,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 26.3,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 267,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 18.1,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 445.5,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 6.675,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 63.71452272838136,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 57.03952272838137,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 9.770829589626668,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 10.317856732979841,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 54.64705882352941,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 21.74673202614379,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 3923.56032397952,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 13.866628400072681,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.3112809697007515,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -5.200000000000001,
+                "foodParticles": -6.199999999999999,
+                "harmfulCells": -15.199999999999989,
+                "foodInHarmfulCells": 14.200000000000001,
+                "eligibleNutrientCells": -2684.6,
+                "harmfulCoveragePercent": -0.38000000000000167,
+                "harmfulFoodPercent": 51.65761695687303,
+                "enrichmentDifference": 52.03761695687304,
+                "enrichmentRatio": 8.0576470529096,
+                "meanDamage": 8.028834233863547,
+                "damagedShare": 29.943849708942594,
+                "exposedShare": 12.99637741859104,
+                "nutrients": -294.9135711884219,
+                "toxins": 0.5447785871950543,
+                "inheritedToxicity": 0.02108894373704656
+            }
+        },
+        {
+            "seed": 13,
+            "extinct": true,
+            "completedDays": 165.99333333333334,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 644,
+                "foodParticles": 37,
+                "foodInHarmfulCells": 33,
+                "occupiedCells": 37,
+                "harmfulOccupiedCells": 33,
+                "eligibleNutrientCells": 65,
+                "harmfulCoveragePercent": 16.1,
+                "harmfulFoodPercent": 89.1891891891892,
+                "enrichmentDifference": 73.0891891891892,
+                "enrichmentRatio": 5.539701191875104
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 43798,
+                "endTick": 46798,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 16.9,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 39.1,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 526.5,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 9.1,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 3603.9,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 13.1625,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 21.256618477519417,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 8.09411847751942,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 1.6029844329967156,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 10.098749900434326,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 36.17526663895624,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 6.27766106442577,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4437.455596394675,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 33.327675215953995,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.6566857437767968,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 46798,
+                "endTick": 49798,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 15.2,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 38.1,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 561.1,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 11.6,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 1256.2,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 14.0275,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 36.36508462046482,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 22.33758462046482,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 2.470286306021077,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 23.180527550505094,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 62.1356013697345,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 21.435451931968956,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4078.2459548552883,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 27.891209390711516,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.6942651321504625,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -1.6999999999999993,
+                "foodParticles": -1,
+                "harmfulCells": 34.60000000000002,
+                "foodInHarmfulCells": 2.5,
+                "eligibleNutrientCells": -2347.7,
+                "harmfulCoveragePercent": 0.8650000000000002,
+                "harmfulFoodPercent": 15.108466142945403,
+                "enrichmentDifference": 14.243466142945401,
+                "enrichmentRatio": 0.8673018730243616,
+                "meanDamage": 13.081777650070768,
+                "damagedShare": 25.960334730778264,
+                "exposedShare": 15.157790867543186,
+                "nutrients": -359.20964153938667,
+                "toxins": -5.436465825242479,
+                "inheritedToxicity": 0.0375793883736657
+            }
+        },
+        {
+            "seed": 14,
+            "extinct": true,
+            "completedDays": 167.78333333333333,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 533,
+                "foodParticles": 139,
+                "foodInHarmfulCells": 135,
+                "occupiedCells": 85,
+                "harmfulOccupiedCells": 83,
+                "eligibleNutrientCells": 0,
+                "harmfulCoveragePercent": 13.325000000000001,
+                "harmfulFoodPercent": 97.12230215827337,
+                "enrichmentDifference": 83.79730215827337,
+                "enrichmentRatio": 7.288728116943592
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 44335,
+                "endTick": 47335,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 16.1,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 28.9,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 456.6,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 4.6,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 3450.4,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 11.415000000000001,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 16.705645997973367,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 5.290645997973362,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 1.455578004204295,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 5.849161493633169,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 39.95405179615706,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 13.203425229741018,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4314.985267467298,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 18.459645422910576,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.41739218841517883,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 47335,
+                "endTick": 50335,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 9.6,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 53.2,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 314.4,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 33.6,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 701.8,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 7.860000000000001,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 48.542051220428164,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 40.682051220428164,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 5.007860062738709,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 28.05129497934388,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 60.06329454858867,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 9.933473389355743,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 3965.4242302195053,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 21.162658005327014,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.44247686263690345,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -6.500000000000002,
+                "foodParticles": 24.300000000000004,
+                "harmfulCells": -142.20000000000005,
+                "foodInHarmfulCells": 29,
+                "eligibleNutrientCells": -2748.6000000000004,
+                "harmfulCoveragePercent": -3.5549999999999997,
+                "harmfulFoodPercent": 31.836405222454797,
+                "enrichmentDifference": 35.3914052224548,
+                "enrichmentRatio": 3.5522820585344146,
+                "meanDamage": 22.20213348571071,
+                "damagedShare": 20.109242752431612,
+                "exposedShare": -3.269951840385275,
+                "nutrients": -349.56103724779314,
+                "toxins": 2.703012582416438,
+                "inheritedToxicity": 0.025084674221724612
+            }
+        },
+        {
+            "seed": 15,
+            "extinct": true,
+            "completedDays": 180.55,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 0,
+                "foodParticles": 67,
+                "foodInHarmfulCells": 0,
+                "occupiedCells": 14,
+                "harmfulOccupiedCells": 0,
+                "eligibleNutrientCells": 0,
+                "harmfulCoveragePercent": 0,
+                "harmfulFoodPercent": 0,
+                "enrichmentDifference": 0,
+                "enrichmentRatio": null
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 48165,
+                "endTick": 51165,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 15.1,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 29.6,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 31.4,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 9.8,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 227.8,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 0.7850000000000001,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 24.30611128948725,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 23.521111289487248,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 40.49281468241456,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 3.0811924968440976,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 11.954887218045112,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 6.621553884711778,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 3907.63304941476,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 3.0553164076901966,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.04735362216243986,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 51165,
+                "endTick": 54165,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 3.2,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 36.7,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 13.1,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 19,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 0,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 0.32749999999999996,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 47.09829475809359,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 46.77079475809359,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 154.63046129009788,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 0.9392774131154541,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 15.357142857142856,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 2,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 3840.7615297436905,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 1.7468293276657154,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.020511975725314446,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -11.899999999999999,
+                "foodParticles": 7.100000000000001,
+                "harmfulCells": -18.299999999999997,
+                "foodInHarmfulCells": 9.2,
+                "eligibleNutrientCells": -227.8,
+                "harmfulCoveragePercent": -0.4575000000000002,
+                "harmfulFoodPercent": 22.792183468606336,
+                "enrichmentDifference": 23.24968346860634,
+                "enrichmentRatio": 114.13764660768332,
+                "meanDamage": -2.1419150837286436,
+                "damagedShare": 3.402255639097744,
+                "exposedShare": -4.621553884711778,
+                "nutrients": -66.87151967106956,
+                "toxins": -1.3084870800244812,
+                "inheritedToxicity": -0.026841646437125413
+            }
+        },
+        {
+            "seed": 16,
+            "extinct": true,
+            "completedDays": 167.96,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 621,
+                "foodParticles": 127,
+                "foodInHarmfulCells": 123,
+                "occupiedCells": 72,
+                "harmfulOccupiedCells": 68,
+                "eligibleNutrientCells": 2,
+                "harmfulCoveragePercent": 15.525,
+                "harmfulFoodPercent": 96.8503937007874,
+                "enrichmentDifference": 81.32539370078739,
+                "enrichmentRatio": 6.238350640952489
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 44388,
+                "endTick": 47388,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 18,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 55.4,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 718.8,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 10.5,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 3296.9,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 17.97,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 19.45328930320135,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 1.483289303201348,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 1.1010602998249825,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 19.151295878323676,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 57.97533416875522,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 15.244820384294067,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4324.14605664059,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 34.54560888276225,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.7252503533899658,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 47388,
+                "endTick": 50388,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 15.3,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 45.1,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 685.9,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 32.5,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 818,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 17.1475,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 59.64978128594699,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 42.502281285947,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 3.321194988220703,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 30.00456022814808,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 79.86186868686869,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 15.927020202020202,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 3996.3383166003086,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 38.278167153871706,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.7475333380348236,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -2.6999999999999993,
+                "foodParticles": -10.299999999999997,
+                "harmfulCells": -32.89999999999998,
+                "foodInHarmfulCells": 22,
+                "eligibleNutrientCells": -2478.9,
+                "harmfulCoveragePercent": -0.822499999999998,
+                "harmfulFoodPercent": 40.19649198274564,
+                "enrichmentDifference": 41.01899198274565,
+                "enrichmentRatio": 2.2201346883957203,
+                "meanDamage": 10.853264349824403,
+                "damagedShare": 21.88653451811347,
+                "exposedShare": 0.6821998177261346,
+                "nutrients": -327.8077400402817,
+                "toxins": 3.732558271109454,
+                "inheritedToxicity": 0.022282984644857784
+            }
+        },
+        {
+            "seed": 17,
+            "extinct": true,
+            "completedDays": 166.99666666666667,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 674,
+                "foodParticles": 69,
+                "foodInHarmfulCells": 60,
+                "occupiedCells": 67,
+                "harmfulOccupiedCells": 58,
+                "eligibleNutrientCells": 45,
+                "harmfulCoveragePercent": 16.85,
+                "harmfulFoodPercent": 86.95652173913044,
+                "enrichmentDifference": 70.10652173913044,
+                "enrichmentRatio": 5.160624435556702
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 44099,
+                "endTick": 47099,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 19.8,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 28.8,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 591.4,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 5.7,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 3719.5,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 14.785,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 19.69077589077589,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 4.905775890775891,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 1.4447266743867209,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 12.33877596835303,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 56.702212304379486,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 12.261319519833453,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4387.442125991199,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 25.51777432168347,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.5848660524515626,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 47099,
+                "endTick": 50099,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 17.6,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 30.7,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 604.4,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 15.3,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 1438.5,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 15.11,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 46.05439306330942,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 30.944393063309416,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 3.0035010937546707,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 16.497586834931774,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 61.811194653299914,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 25.429824561403507,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4055.1711966144585,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 27.430569404965023,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.5381085317355836,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -2.1999999999999993,
+                "foodParticles": 1.8999999999999986,
+                "harmfulCells": 13,
+                "foodInHarmfulCells": 9.600000000000001,
+                "eligibleNutrientCells": -2281,
+                "harmfulCoveragePercent": 0.3249999999999993,
+                "harmfulFoodPercent": 26.36361717253353,
+                "enrichmentDifference": 26.038617172533527,
+                "enrichmentRatio": 1.5587744193679498,
+                "meanDamage": 4.158810866578744,
+                "damagedShare": 5.108982348920428,
+                "exposedShare": 13.168505041570054,
+                "nutrients": -332.27092937674024,
+                "toxins": 1.912795083281555,
+                "inheritedToxicity": -0.04675752071597905
+            }
+        },
+        {
+            "seed": 18,
+            "extinct": true,
+            "completedDays": 171.64,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 408,
+                "foodParticles": 138,
+                "foodInHarmfulCells": 135,
+                "occupiedCells": 99,
+                "harmfulOccupiedCells": 96,
+                "eligibleNutrientCells": 1,
+                "harmfulCoveragePercent": 10.2,
+                "harmfulFoodPercent": 97.82608695652173,
+                "enrichmentDifference": 87.62608695652173,
+                "enrichmentRatio": 9.59079283887468
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 45492,
+                "endTick": 48492,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 13.5,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 34.8,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 735.6,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 7,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 3205.2,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 18.39,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 19.587879287224407,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 1.1978792872244068,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 1.0660576460432352,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 12.738496824103558,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 53.335115349047236,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 15.746185187361657,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4290.644990519143,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 44.058049465945224,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.9095609624506931,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 48492,
+                "endTick": 51492,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 5.1,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 78.9,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 637.6,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 64.5,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 534.7,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 15.940000000000001,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 68.55635556444454,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 52.61635556444454,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 4.550619128254661,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 22.608521633270026,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 82.68939393939394,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 31.871212121212118,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 3986.3577866793194,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 48.810829009326675,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.8827693895391878,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -8.4,
+                "foodParticles": 44.10000000000001,
+                "harmfulCells": -98,
+                "foodInHarmfulCells": 57.5,
+                "eligibleNutrientCells": -2670.5,
+                "harmfulCoveragePercent": -2.4499999999999993,
+                "harmfulFoodPercent": 48.968476277220134,
+                "enrichmentDifference": 51.41847627722013,
+                "enrichmentRatio": 3.484561482211426,
+                "meanDamage": 9.870024809166468,
+                "damagedShare": 29.354278590346702,
+                "exposedShare": 16.12502693385046,
+                "nutrients": -304.28720383982363,
+                "toxins": 4.75277954338145,
+                "inheritedToxicity": -0.026791572911505246
+            }
+        },
+        {
+            "seed": 19,
+            "extinct": true,
+            "completedDays": 178.67,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 21,
+                "foodParticles": 55,
+                "foodInHarmfulCells": 14,
+                "occupiedCells": 8,
+                "harmfulOccupiedCells": 1,
+                "eligibleNutrientCells": 0,
+                "harmfulCoveragePercent": 0.525,
+                "harmfulFoodPercent": 25.454545454545453,
+                "enrichmentDifference": 24.929545454545455,
+                "enrichmentRatio": 48.48484848484848
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 47601,
+                "endTick": 50601,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 15.5,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 26.8,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 22.3,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 1.7,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 1162.7,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 0.5575000000000001,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 11.573794261294262,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 11.016294261294261,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 15.221977659406956,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 0.40595233331329855,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 16.013591800356505,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 1.2916666666666667,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4003.738999930858,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 1.8174898349231519,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.09191711091302668,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 50601,
+                "endTick": 53601,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 4,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 31.8,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 39.2,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 17.4,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 0,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 0.9800000000000001,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 64.01339215069191,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 63.03339215069193,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 70.54667244720117,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 1.3510900853038332,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 22.22222222222222,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 1.6666666666666665,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 3868.6161646709907,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 3.4136516919696427,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.09591906932167091,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -11.5,
+                "foodParticles": 5,
+                "harmfulCells": 16.900000000000002,
+                "foodInHarmfulCells": 15.7,
+                "eligibleNutrientCells": -1162.7,
+                "harmfulCoveragePercent": 0.4225,
+                "harmfulFoodPercent": 52.43959788939765,
+                "enrichmentDifference": 52.01709788939767,
+                "enrichmentRatio": 55.324694787794215,
+                "meanDamage": 0.9451377519905346,
+                "damagedShare": 6.208630421865717,
+                "exposedShare": 0.3749999999999998,
+                "nutrients": -135.12283525986732,
+                "toxins": 1.5961618570464908,
+                "inheritedToxicity": 0.0040019584086442295
+            }
+        },
+        {
+            "seed": 20,
+            "extinct": true,
+            "completedDays": 169.35333333333332,
+            "terminal": {
+                "totalCells": 4000,
+                "harmfulCells": 206,
+                "foodParticles": 59,
+                "foodInHarmfulCells": 53,
+                "occupiedCells": 22,
+                "harmfulOccupiedCells": 16,
+                "eligibleNutrientCells": 4,
+                "harmfulCoveragePercent": 5.1499999999999995,
+                "harmfulFoodPercent": 89.83050847457628,
+                "enrichmentDifference": 84.68050847457627,
+                "enrichmentRatio": 17.442817179529374
+            },
+            "comparable": true,
+            "reason": null,
+            "earlier": {
+                "startTick": 44806,
+                "endTick": 47806,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 18.6,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 33.5,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 185.9,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 3,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 2363.7,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 4.6475,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 8.9894073566545,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 4.3419073566545,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 2.1279474743568145,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 0.803386324135905,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 15.420231899014372,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 5.814684569479966,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 4220.041675946282,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 10.657598757948891,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.20609432165013625,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "later": {
+                "startTick": 47806,
+                "endTick": 50806,
+                "observations": 10,
+                "measurements": {
+                    "population": {
+                        "mean": 12.8,
+                        "validObservations": 10
+                    },
+                    "foodParticles": {
+                        "mean": 32.2,
+                        "validObservations": 10
+                    },
+                    "harmfulCells": {
+                        "mean": 152.9,
+                        "validObservations": 10
+                    },
+                    "foodInHarmfulCells": {
+                        "mean": 16.9,
+                        "validObservations": 10
+                    },
+                    "eligibleNutrientCells": {
+                        "mean": 292.7,
+                        "validObservations": 10
+                    },
+                    "harmfulCoveragePercent": {
+                        "mean": 3.8225000000000002,
+                        "validObservations": 10
+                    },
+                    "harmfulFoodPercent": {
+                        "mean": 47.62579347370722,
+                        "validObservations": 10
+                    },
+                    "enrichmentDifference": {
+                        "mean": 43.80329347370722,
+                        "validObservations": 10
+                    },
+                    "enrichmentRatio": {
+                        "mean": 12.23775162668166,
+                        "validObservations": 10
+                    },
+                    "meanDamage": {
+                        "mean": 10.284710034418861,
+                        "validObservations": 10
+                    },
+                    "damagedShare": {
+                        "mean": 42.60043100174679,
+                        "validObservations": 10
+                    },
+                    "exposedShare": {
+                        "mean": 19.949494949494948,
+                        "validObservations": 10
+                    },
+                    "nutrients": {
+                        "mean": 3920.6070194077897,
+                        "validObservations": 10
+                    },
+                    "toxins": {
+                        "mean": 9.516745606801939,
+                        "validObservations": 10
+                    },
+                    "inheritedToxicity": {
+                        "mean": 0.21492446622723657,
+                        "validObservations": 10
+                    }
+                }
+            },
+            "change": {
+                "population": -5.800000000000001,
+                "foodParticles": -1.2999999999999972,
+                "harmfulCells": -33,
+                "foodInHarmfulCells": 13.899999999999999,
+                "eligibleNutrientCells": -2071,
+                "harmfulCoveragePercent": -0.8249999999999997,
+                "harmfulFoodPercent": 38.63638611705272,
+                "enrichmentDifference": 39.46138611705272,
+                "enrichmentRatio": 10.109804152324847,
+                "meanDamage": 9.481323710282956,
+                "damagedShare": 27.18019910273242,
+                "exposedShare": 14.134810380014983,
+                "nutrients": -299.4346565384926,
+                "toxins": -1.1408531511469526,
+                "inheritedToxicity": 0.008830144577100324
+            }
+        }
+    ],
+    "cohort": {
+        "population": {
+            "comparedSeeds": 20,
+            "earlierMean": 17.000000000000004,
+            "laterMean": 9.620000000000001,
+            "meanChange": -7.380000000000001,
+            "medianChange": -7.65,
+            "minimumChange": -14.4,
+            "maximumChange": -1.6999999999999993,
+            "increased": 0,
+            "unchanged": 0,
+            "decreased": 20
+        },
+        "foodParticles": {
+            "comparedSeeds": 20,
+            "earlierMean": 34.029999999999994,
+            "laterMean": 52.6,
+            "meanChange": 18.57,
+            "medianChange": 8.450000000000003,
+            "minimumChange": -10.299999999999997,
+            "maximumChange": 67.2,
+            "increased": 15,
+            "unchanged": 0,
+            "decreased": 5
+        },
+        "harmfulCells": {
+            "comparedSeeds": 20,
+            "earlierMean": 493.1699999999999,
+            "laterMean": 469.38,
+            "meanChange": -23.790000000000003,
+            "medianChange": -16.749999999999993,
+            "minimumChange": -171,
+            "maximumChange": 161.79999999999995,
+            "increased": 9,
+            "unchanged": 0,
+            "decreased": 11
+        },
+        "foodInHarmfulCells": {
+            "comparedSeeds": 20,
+            "earlierMean": 7.054999999999998,
+            "laterMean": 35.625,
+            "meanChange": 28.57,
+            "medianChange": 19.700000000000003,
+            "minimumChange": 2.5,
+            "maximumChange": 64.30000000000001,
+            "increased": 20,
+            "unchanged": 0,
+            "decreased": 0
+        },
+        "eligibleNutrientCells": {
+            "comparedSeeds": 20,
+            "earlierMean": 2608.8349999999996,
+            "laterMean": 613.99,
+            "meanChange": -1994.8449999999998,
+            "medianChange": -2132.5,
+            "minimumChange": -2748.6000000000004,
+            "maximumChange": -227.8,
+            "increased": 0,
+            "unchanged": 0,
+            "decreased": 20
+        },
+        "harmfulCoveragePercent": {
+            "comparedSeeds": 20,
+            "earlierMean": 12.32925,
+            "laterMean": 11.7345,
+            "meanChange": -0.5947499999999994,
+            "medianChange": -0.41875000000000095,
+            "minimumChange": -4.274999999999999,
+            "maximumChange": 4.0450000000000035,
+            "increased": 9,
+            "unchanged": 0,
+            "decreased": 11
+        },
+        "harmfulFoodPercent": {
+            "comparedSeeds": 20,
+            "earlierMean": 19.93105069346674,
+            "laterMean": 58.60227401329289,
+            "meanChange": 38.67122331982614,
+            "medianChange": 38.884832578778926,
+            "minimumChange": 15.108466142945403,
+            "maximumChange": 67.58762937388533,
+            "increased": 20,
+            "unchanged": 0,
+            "decreased": 0
+        },
+        "enrichmentDifference": {
+            "comparedSeeds": 20,
+            "earlierMean": 7.601800693466738,
+            "laterMean": 46.86777401329288,
+            "meanChange": 39.26597331982613,
+            "medianChange": 38.581024275203546,
+            "minimumChange": 14.243466142945401,
+            "maximumChange": 67.42512937388534,
+            "increased": 20,
+            "unchanged": 0,
+            "decreased": 0
+        },
+        "enrichmentRatio": {
+            "comparedSeeds": 20,
+            "earlierMean": 5.960898426100161,
+            "laterMean": 46.99121187175243,
+            "meanChange": 41.03031344565226,
+            "medianChange": 3.0435503008405203,
+            "minimumChange": 0.8673018730243616,
+            "maximumChange": 585.9682986471809,
+            "increased": 20,
+            "unchanged": 0,
+            "decreased": 0
+        },
+        "meanDamage": {
+            "comparedSeeds": 20,
+            "earlierMean": 11.31095057039961,
+            "laterMean": 19.037505803623862,
+            "meanChange": 7.726555233224249,
+            "medianChange": 8.915922011318816,
+            "minimumChange": -2.1419150837286436,
+            "maximumChange": 22.20213348571071,
+            "increased": 17,
+            "unchanged": 0,
+            "decreased": 3
+        },
+        "damagedShare": {
+            "comparedSeeds": 20,
+            "earlierMean": 42.884928839388735,
+            "laterMean": 57.74954559501386,
+            "meanChange": 14.86461675562514,
+            "medianChange": 16.503468749920152,
+            "minimumChange": -3.3403824847323236,
+            "maximumChange": 29.943849708942594,
+            "increased": 19,
+            "unchanged": 0,
+            "decreased": 1
+        },
+        "exposedShare": {
+            "comparedSeeds": 20,
+            "earlierMean": 13.048099597695941,
+            "laterMean": 19.70121308344219,
+            "meanChange": 6.653113485746242,
+            "medianChange": 6.096261366772204,
+            "minimumChange": -6.25473778027958,
+            "maximumChange": 16.592526754291455,
+            "increased": 17,
+            "unchanged": 0,
+            "decreased": 3
+        },
+        "nutrients": {
+            "comparedSeeds": 20,
+            "earlierMean": 4241.27152638453,
+            "laterMean": 3964.029128756659,
+            "meanChange": -277.2423976278725,
+            "medianChange": -301.45068524107546,
+            "minimumChange": -359.5960571083965,
+            "maximumChange": -66.87151967106956,
+            "increased": 0,
+            "unchanged": 0,
+            "decreased": 20
+        },
+        "toxins": {
+            "comparedSeeds": 20,
+            "earlierMean": 25.904308274635106,
+            "laterMean": 27.371300293764925,
+            "meanChange": 1.4669920191298238,
+            "medianChange": 1.690874151180819,
+            "minimumChange": -5.908497227958673,
+            "maximumChange": 13.06365866321012,
+            "increased": 13,
+            "unchanged": 0,
+            "decreased": 7
+        },
+        "inheritedToxicity": {
+            "comparedSeeds": 20,
+            "earlierMean": 0.5401673410999923,
+            "laterMean": 0.5327978576346504,
+            "meanChange": -0.00736948346534203,
+            "medianChange": 0.0021196386667814426,
+            "minimumChange": -0.13087985075519182,
+            "maximumChange": 0.04922257998095758,
+            "increased": 11,
+            "unchanged": 0,
+            "decreased": 9
+        }
+    }
+}
