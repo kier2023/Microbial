@@ -16,10 +16,10 @@ function assertApproximatelyEqual(actual, expected) {
     );
 }
 
-function createOrganism(energy = 100) {
+function createOrganism(energy = 100, size = 5.5) {
     const genome = new Genome({
         speed: 1.5,
-        size: 5.5,
+        size,
         metabolism: 0.1,
         perception: 90,
         fertility: 1,
@@ -247,4 +247,135 @@ test("deceased organisms cannot participate in further biological updates", () =
     assert.equal(organism.foodConsumed, 0);
     assert.equal(organism.canReproduce, false);
     assert.equal(world.food.length, 1);
+});
+
+test("organisms reject unreachable food in every world corner", () => {
+    const world = createEnvironment();
+
+    const corners = [
+        [0.5, 0.5],
+        [199.5, 0.5],
+        [0.5, 199.5],
+        [199.5, 199.5]
+    ];
+
+    for (const [x, y] of corners) {
+        const organism = createOrganism(100, 8);
+
+        organism.x = x < 100 ? 8 : 192;
+        organism.y = y < 100 ? 8 : 192;
+
+        const food = new Food(x, y);
+
+        assert.equal(
+            organism.findNearestFood([food], world),
+            null
+        );
+    }
+});
+
+test("organisms select reachable food instead of nearer unreachable food", () => {
+    const organism = createOrganism(100, 8);
+    const world = createEnvironment();
+
+    organism.x = 8;
+    organism.y = 8;
+
+    const unreachable = new Food(0.5, 0.5);
+    const reachable = new Food(30, 30);
+
+    assert.equal(
+        organism.findNearestFood([unreachable, reachable], world),
+        reachable
+    );
+});
+
+test("smaller organisms can target reachable corner food", () => {
+    const organism = createOrganism(100, 3);
+    const world = createEnvironment();
+
+    organism.x = 3;
+    organism.y = 3;
+
+    const food = new Food(0.5, 0.5);
+
+    assert.equal(
+        organism.findNearestFood([food], world),
+        food
+    );
+});
+
+test("organisms can still target reachable food along environmental boundaries", () => {
+    const organism = createOrganism(100, 8);
+    const world = createEnvironment();
+
+    organism.x = 8;
+    organism.y = 20;
+
+    const food = new Food(0.5, 20);
+
+    assert.equal(
+        organism.findNearestFood([food], world),
+        food
+    );
+});
+
+test("food exactly at maximum feeding reach remains reachable", () => {
+    const organism = createOrganism(100, 8);
+    const world = createEnvironment();
+
+    organism.x = 8;
+    organism.y = 8;
+
+    const food = new Food(2, 0);
+
+    assert.equal(
+        organism.findNearestFood([food], world),
+        food
+    );
+});
+
+test("reachable food outside inherited perception remains undetected", () => {
+    const organism = createOrganism(100, 8);
+    const world = createEnvironment();
+
+    organism.x = 8;
+    organism.y = 8;
+
+    const food = new Food(
+        organism.x + organism.perception,
+        organism.y
+    );
+
+    assert.equal(
+        organism.findNearestFood([food], world),
+        null
+    );
+});
+
+test("organisms move away from unreachable corner food and consume reachable alternatives", () => {
+    const organism = createOrganism(100, 8);
+    const world = createEnvironment();
+
+    organism.x = 8;
+    organism.y = 8;
+
+    const unreachable = new Food(0.5, 0.5);
+    const reachable = new Food(30, 30);
+
+    world.food.push(unreachable, reachable);
+
+    for (let tick = 0; tick < 50; tick++) {
+        organism.move(world);
+        organism.feed(world);
+
+        if (organism.foodConsumed === 1) {
+            break;
+        }
+    }
+
+    assert.equal(organism.foodConsumed, 1);
+    assert.equal(world.food.length, 1);
+    assert.equal(world.food[0], unreachable);
+    assertApproximatelyEqual(world.totalConsumedSubstrate, 1);
 });
