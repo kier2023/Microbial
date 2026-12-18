@@ -12,6 +12,7 @@ Experiments are reproducible observations of an artificial biological model, not
 | [EXP-002](research/EXP-002/README.md) | Extended verification, ten seeds × 1,000 requested days | Numerical verification passed; all extinct by day 178 |
 | [EXP-003](research/EXP-003/README.md) | Substrate fragmentation, three diagnostic replays | Local eligibility collapse observed; causal attribution unresolved |
 | [EXP-004](research/EXP-004/README.md) | Controlled substrate aggregation, 20 matched seed pairs | Mean survival increased by 24.39%; all ecosystems eventually became extinct |
+| [EXP-005](research/EXP-005/README.md) | Observational spatial coupling of food and toxicity, 20 seeds | Mean pre-extinction enrichment increased by 39.27 percentage points in the cohort; causal attribution unresolved |
 
 ![Observed environmental deterioration](research/EXP-002/figures/substrate.svg)
 
@@ -22,6 +23,7 @@ Original experimental evidence is preserved without modification.
 - EXP-001 and EXP-002 preserve original exports under `data/raw/`.
 - EXP-003 preserves original console observations and a JSON transcription at displayed precision.
 - EXP-004 preserves pilot and full experimental evidence under `data/pilot/` and `data/full/`, including execution metadata, paired summaries and individual observations.
+- EXP-005 preserves original pilot and full spatial observations, provenance, summaries and SHA-256 manifests. Derived window analysis, exploratory replay diagnostics, PNG figures and corresponding CSV data are separate from original evidence.
 
 Derived diagnostic analyses and research figures are maintained separately from original experimental evidence. Figures may use SVG or PNG formats.
 
@@ -37,7 +39,9 @@ The checker verifies recorded provenance, snapshot invariants, the original EXP-
 
 EXP-004 verification additionally checks food-formation accounting, pre-intervention equivalence, historical control reproducibility, pilot replay consistency and diagnostic observations.
 
-The checker does not run the biological engine or independently establish the authenticity of the original observations.
+EXP-005 verification checks all 27 original evidence hashes, 20 recorded spatial runs, three byte-identical pilot replays, spatial and biological accounting, recomputed extinction-aligned analysis, source-linked diagnostic consistency, exported CSV values and PNG signatures/dimensions.
+
+The checker does not run the biological engine or independently establish the authenticity of the original observations or rendered figure pixels. The individual experiment report gives instructions for deterministic replays.
 
 ## Reproduce the experiments
 

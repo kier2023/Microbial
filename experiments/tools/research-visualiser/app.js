@@ -37,7 +37,7 @@ function populateSelect(id, options, selected) {
 }
 
 function readableField(field) {
-    if (field === "elapsedDays") {
+    if (field === "elapsedDays" || field === "day") {
         return "Elapsed biological days";
     }
 
@@ -49,7 +49,32 @@ function readableField(field) {
         return "Experimental";
     }
 
-    const text = field.split(".").at(-1).replace(/([a-z])([A-Z])/g, "$1 $2");
+    const prefix = field.split(".")[0];
+    if (["earlier", "later", "change"].includes(prefix) && field.includes(".")) {
+        const remainder = field.slice(prefix.length + 1);
+        const label = readableField(remainder);
+        return readableField(prefix) + " — " + (prefix === "change" ? label.replace("(%)", "(percentage points)") : label);
+    }
+
+    if (field === "window") {
+        return "Observation window";
+    }
+
+    const name = field.split(".").at(-1);
+    const labels = {
+        enrichmentDifference: "Spatial enrichment (percentage points)",
+        harmfulCoveragePercent: "Harmful environmental coverage (%)",
+        harmfulFoodPercent: "Food in harmful cells (%)",
+        enrichmentRatio: "Spatial enrichment ratio",
+        nearestFoodDistance: "Nearest food distance",
+        perception: "Inherited perception range"
+    };
+
+    if (labels[name]) {
+        return labels[name];
+    }
+
+    const text = name.replace(/([a-z])([A-Z])/g, "$1 $2");
 
     return text.charAt(0).toUpperCase() + text.slice(1);
 }
@@ -58,6 +83,14 @@ function selectedTable() {
     return dataset?.tables.find(
         table => table.id === element("dataset").value
     );
+}
+
+function pairedTable() {
+    return dataset?.tables.find(table => table.id === "spatial-windows" || table.id === "runs");
+}
+
+function pairedGroup(table) {
+    return table.id === "spatial-windows" ? "window" : "group";
 }
 
 function selectedYFields() {
@@ -135,10 +168,11 @@ function configureChartControls() {
     const paired = type === "paired";
     const categorical = ["bar", "box", "paired"].includes(type);
 
+    element("chart-type").querySelector('option[value="paired"]').disabled = !pairedTable();
     element("x-field").disabled = paired;
     element("group-field").disabled = paired;
     element("x-field-label").textContent = paired ? "Pair identifier" : "X-axis variable";
-    element("group-field-label").textContent = paired ? "Paired conditions" : "Group by";
+    element("group-field-label").textContent = paired ? (selectedTable().id === "spatial-windows" ? "Paired observation windows" : "Paired conditions") : "Group by";
     element("y-fields-label").textContent = paired ? "Outcome variable" : "Y-axis variables";
 
     element("markers").disabled = type === "box" || paired;
@@ -159,7 +193,9 @@ function updateAxisLabels() {
     ];
 
     if (yFields.length > 0 && yFields.every(field => durationFields.includes(field))) {
-        element("y-label").value = "Survival duration (biological days)";
+        element("y-label").value = selectedTable().id === "spatial-terminal"
+            ? "Observed duration (biological days)"
+            : "Survival duration (biological days)";
     } else if (yFields.length === 1 && yFields[0] === "survivalDifferenceDays") {
         element("y-label").value = "Survival difference (biological days)";
     } else if (yFields.length === 1 && yFields[0] === "snapshot.population") {
@@ -168,7 +204,19 @@ function updateAxisLabels() {
         element("y-label").value = yFields.map(readableField).join(", ");
     }
 
+    if (yFields.length > 0 && yFields.every(field => !field.startsWith("change.") && /(?:harmfulFoodPercent|harmfulCoveragePercent)$/.test(field))) {
+        element("y-label").value = "Percentage (%)";
+    }
+
     if (element("chart-type").value === "paired") {
+        if (selectedTable().id === "spatial-windows") {
+            element("x-label").value = "Observation window";
+            element("figure-title").value = yFields[0] === "enrichmentDifference"
+                ? "Pre-extinction spatial enrichment"
+                : "Matched observation windows — " + (element("y-label").value || "selected observations");
+            return;
+        }
+
         element("x-label").value = "Experimental condition";
         element("figure-title").value = yFields[0] === "completedDays"
             ? "Paired ecosystem survival"
@@ -211,7 +259,43 @@ function configureTable(preferredType = null) {
     let yFields;
     let group;
 
-    if (table.id === "survival") {
+    if (table.id === "spatial-windows") {
+        element("chart-type").value = "paired";
+        xField = "seed";
+        yFields = ["enrichmentDifference"];
+        group = "window";
+        element("figure-title").value = "Pre-extinction spatial enrichment";
+    } else if (table.id === "spatial-comparisons") {
+        element("chart-type").value = "bar";
+        xField = "seed";
+        yFields = ["change.enrichmentDifference"];
+        group = "";
+        element("figure-title").value = "Change in pre-extinction spatial enrichment";
+    } else if (table.id === "spatial-terminal") {
+        element("chart-type").value = "bar";
+        xField = "seed";
+        yFields = ["harmfulCoveragePercent", "harmfulFoodPercent"];
+        group = "";
+        element("figure-title").value = "Spatial distribution at the terminal observation";
+    } else if (table.id === "spatial-observations") {
+        element("chart-type").value = "line";
+        xField = "elapsedDays";
+        yFields = ["spatial.harmfulCoveragePercent", "spatial.harmfulFoodPercent"];
+        group = "";
+        element("figure-title").value = "Food and environmental toxicity through biological time";
+    } else if (table.id === "spatial-foraging") {
+        element("chart-type").value = "line";
+        xField = "day";
+        yFields = ["nearestFoodDistance", "perception"];
+        group = "";
+        element("figure-title").value = "Survivor food distance and perception";
+    } else if (table.id === "spatial-energy") {
+        element("chart-type").value = "line";
+        xField = "day";
+        yFields = ["energy"];
+        group = "";
+        element("figure-title").value = "Survivor energy through biological time";
+    } else if (table.id === "survival") {
         element("chart-type").value = "step";
         xField = "elapsedDays";
         yFields = ["survivalPercent"];
@@ -238,7 +322,12 @@ function configureTable(preferredType = null) {
     }
 
     configureXAxis(xField);
-    configureYFields(yFields);
+    const numericalFields = table.columns.filter(column => column.type === "number");
+    const availableDefaults = yFields.filter(field => numericalFields.some(column => column.field === field));
+    configureYFields(availableDefaults.length ? availableDefaults : numericalFields
+        .filter(column => column.field !== xField)
+        .slice(0, 1)
+        .map(column => column.field));
 
     populateSelect(
         "group-field",
@@ -295,7 +384,7 @@ async function loadFile(file) {
                 value: table.id,
                 label: table.label
             })),
-            dataset.type === "paired-seed" ? "observations" : "comparisons"
+            dataset.type === "paired-seed" ? "observations" : dataset.tables[0].id
         );
 
         element("controls").disabled = false;
@@ -350,7 +439,7 @@ function renderDataTable(data, labels) {
     body.replaceChildren();
 
     const columns = pairedPlot
-        ? ["Seed", "Control", "Experimental", "Difference", "Status"]
+        ? ["Seed", ...data.categories.map(readableField), "Difference", "Status"]
         : boxPlot
             ? ["Series", "X", "n", "Q1", "Median", "Q3", "Lower whisker", "Upper whisker", "Outliers"]
             : ["Series", "X", "Y"];
@@ -368,8 +457,7 @@ function renderDataTable(data, labels) {
 
             for (const value of [
                 pair.seed,
-                pair.control ?? "—",
-                pair.experimental ?? "—",
+                ...data.categories.map(group => pair[group] ?? "—"),
                 pair.difference ?? "—",
                 pair.complete ? "Complete" : "Incomplete"
             ]) {
@@ -578,20 +666,25 @@ element("chart-type").addEventListener("change", () => {
     const table = selectedTable();
     const paired = type === "paired";
 
-    // Paired plots show individual experimental runs matched by seed.
-    if (paired && table.id !== "runs") {
-        element("dataset").value = "runs";
+    // Paired plots match experimental runs or observation windows by seed.
+    const target = pairedTable();
+    if (paired && !target) {
+        configureTable();
+        return;
+    }
+    if (paired && table.id !== target.id) {
+        element("dataset").value = target.id;
         configureTable("paired");
         return;
     }
 
-    const groupByCategory = type === "box" && table.id === "runs";
+    const groupByCategory = type === "box" && ["runs", "spatial-windows"].includes(table.id);
     const previousYFields = selectedYFields();
 
-    configureXAxis(paired ? "seed" : groupByCategory ? "group" : element("x-field").value);
+    configureXAxis(paired ? "seed" : groupByCategory ? pairedGroup(table) : element("x-field").value);
 
     if (paired) {
-        element("group-field").value = "group";
+        element("group-field").value = pairedGroup(table);
     } else if (groupByCategory) {
         element("group-field").value = "";
     }

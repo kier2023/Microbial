@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { verifySpatialArchive } from "./research/EXP-005/VerifyArchive.mjs";
 
 const revision = "b4b9f19136f704ecef2acae76e081e46d302b0dd";
 const tolerance = 1e-7;
@@ -664,4 +665,15 @@ console.log(
     `${historicalControlsChecked} historical control replays, ` +
     `${aggregationDiagnostics.length} diagnostic records and ` +
     `${pilotObservationsChecked} matching pilot observations.`
+);
+
+// EXP-005 — Spatial coupling of resource availability and environmental toxicity
+const spatial = verifySpatialArchive();
+
+console.log(
+    `Verified ${spatial.runs} EXP-005 ecosystem runs, ` +
+    `${spatial.observations} observations, ${spatial.hashes} original hashes, ` +
+    `${spatial.pilotRuns} byte-identical pilot replays (${spatial.pilotObservations} observations), ` +
+    `${spatial.comparableSeeds} matched seed comparisons, ` +
+    `${spatial.foragingTicks} foraging ticks and ${spatial.figurePairs} figure/CSV pairs.`
 );

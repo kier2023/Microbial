@@ -104,7 +104,7 @@ export function createChartData(table, specification) {
                 return false;
             }
 
-            if (table.id === "runs" && row.extinct === false) {
+            if (["runs", "spatial-terminal"].includes(table.id) && row.extinct === false) {
                 return yFields.some(field =>
                     ["completedDays", "completedTicks"].includes(field)
                     && Number.isFinite(row[field])
@@ -127,7 +127,9 @@ export function createChartData(table, specification) {
         });
 
         if (censoredDuration) {
-            throw new Error("Duration box plots require fully observed extinctions. Use the Survival curves dataset for censored runs.");
+            throw new Error(table.id === "spatial-terminal"
+                ? "Duration box plots require fully observed extinctions; censored observation times are not lifetimes."
+                : "Duration box plots require fully observed extinctions. Use the Survival curves dataset for censored runs.");
         }
     }
 
