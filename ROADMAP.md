@@ -18,6 +18,7 @@ I would love the community to help shape those directions. This roadmap is an op
 
 | Release | Focus |
 | --- | --- |
+| [Observation — 1.2.1](./CHANGELOG.md#121--2026-12-18) | Spatial ecological research, observational visualisation and expanded evidence verification |
 | [Observation — 1.2.0](./CHANGELOG.md#120--2026-12-18) | Scientific research visualisation, controlled experimental comparisons, evidence exports and biological integrity improvements |
 | [Genesis — 1.0.0](./CHANGELOG.md#100--2026-12-15) | Autonomous organisms, inheritance, mutation, competition, genealogy and historical observation |
 | [Adaptation — 1.1.0](./CHANGELOG.md#110--2026-12-16) | Finite substrate, spatial nutrient cycling, decomposition, environmental toxicology and ecology analytics |
@@ -35,6 +36,9 @@ The following are conversation starters. They have no assigned priority, owner, 
 - Could organisms evolve specialised metabolisms or environmental sensing?
 - What might predation, parasitism, symbiosis or genetic recombination introduce?
 - Could distinct ecological niches emerge from interactions between simple biological rules?
+- Could decomposition-associated nutrient recovery and toxicity create self-reinforcing ecological feedback?
+- How does spatial resource distribution influence foraging success during population collapse?
+- What determines whether organisms can locate remaining food before exhausting their energy reserves?
 
 ### Observation and engineering possibilities
 

@@ -8,7 +8,7 @@
 
   <p>An autonomous artificial life and evolutionary simulation.</p>
 
-  <img src="https://img.shields.io/badge/Release-1.2.0-80c9a3?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/Release-1.2.1-80c9a3?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/JavaScript-ES6%2B-c5af76?style=flat-square" alt="JavaScript">
   <img src="https://img.shields.io/badge/Rendering-HTML5%20Canvas-395b4d?style=flat-square" alt="Canvas">
   <img src="https://img.shields.io/badge/Dependencies-0-80c9a3?style=flat-square" alt="Zero dependencies">
@@ -493,11 +493,13 @@ Further methodology, verification results and limitations are available in the [
 
 ## Research archive
 
-Explore reproducible experiments, original datasets, recorded findings and scientific figures in the [Microbial research archive](./experiments/README.md).
+Five formal investigations document baseline verification, ecosystem extinction, substrate fragmentation, local substrate aggregation and the spatial coupling of resource availability and environmental toxicity.
 
-Four formal investigations document baseline verification, ecosystem extinction, substrate fragmentation and a controlled investigation into local substrate aggregation.
+EXP-004 evaluated 20 matched random seed pairs across 40 ecosystem runs. Experimental aggregation increased mean ecosystem survival by 24.39%, although every ecosystem eventually became extinct.
 
-EXP-004 evaluated 20 matched random seed pairs across 40 ecosystem runs. Experimental aggregation increased mean ecosystem survival by 24.39%, although every ecosystem eventually became extinct. The findings support substrate accessibility as a contributing constraint without establishing it as the sole cause of extinction.
+EXP-005 observed 20 seeded ecosystems and identified a consistent increase in the spatial concentration of food within harmful environmental regions preceding extinction. Exploratory diagnostics also identified starvation despite remaining food resources outside harmful cells.
+
+These findings support multiple potential ecological constraints without establishing a single definitive cause of extinction.
 
 ### Research Visualiser
 
@@ -510,12 +512,15 @@ Introduced in Observation (v1.2.0), the Research Visualiser provides a dedicated
 - Compare matched experimental outcomes.
 - Add reference thresholds and event annotations.
 - Export high-resolution PNG figures and CSV data.
+- Compare matched observational windows and spatial measurements.
+- Investigate individual-organism foraging and energy depletion.
 
 Research data is processed locally within the browser without modifying the biological engine or original experimental evidence.
 
 [Launch Research Visualiser](https://kier2023.github.io/Microbial/experiments/tools/research-visualiser/) · [User guide](./experiments/tools/research-visualiser/README.md)
 
 ![EXP-004 ecosystem survival curves](./experiments/research/EXP-004/figures/ecosystem-survival-curves.png)
+![EXP-005 pre-extinction spatial enrichment](./experiments/research/EXP-005/figures/pre-extinction-spatial-enrichment.png)
 
 ## Documentation
 

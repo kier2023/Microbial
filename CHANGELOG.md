@@ -26,6 +26,62 @@ The biological implications of a change may be documented separately from its so
 
 Changes that alter evolutionary behaviour will be explicitly identified where appropriate.
 
+## [1.2.1] — 2026-12-18
+
+**Release designation:** Observation (maintenance)
+
+This release expands Microbial's observational research capabilities
+following the completion of EXP-005, an investigation into the spatial
+relationship between resource availability and environmental toxicity.
+
+### Added — Scientific research
+
+- Completed EXP-005 across 20 reproducible seeded ecosystems.
+- Recorded 1,025,986 biological ticks and 3,448 historical observations.
+- Verified instrumented observations against uninstrumented baseline runs.
+- Identified consistent increases in spatial food-to-toxicity enrichment
+  preceding extinction.
+- Investigated terminal resource isolation through an exploratory
+  individual-organism replay of seed 15.
+- Published six research figures with their underlying CSV datasets.
+- Preserved original evidence, execution provenance and derived analysis.
+
+### Improved — Research Visualiser
+
+- Added support for EXP-005 observational research datasets.
+- Added matched observation window comparisons.
+- Added seed-level changes and terminal spatial observations.
+- Added historical spatial time series.
+- Added individual-organism foraging and energy depletion diagnostics.
+- Extended observational dataset validation and CSV exports.
+- Documented statistical conventions and interpretation limitations.
+
+### Improved — Research integrity
+
+- Extended research archive verification to include EXP-005.
+- Verified 27 original evidence checksums.
+- Verified three byte-identical pilot replays.
+- Verified derived measurements and figure CSV data.
+- Added regression tests rejecting corrupted research archives.
+
+### Verification and limitations
+
+All 181 automated tests and the expanded research archive
+verification passed.
+
+Mean spatial enrichment increased from 7.60 to 46.87 percentage
+points between the earlier and later pre-extinction observation
+windows. All 20 ecosystems exhibited an increase.
+
+These findings establish a consistent spatial association within
+the investigated ecosystems, but do not establish causation.
+
+The exploratory seed-15 investigation identified starvation
+despite remaining food outside harmful environmental cells.
+
+No changes were introduced to the production biological engine.
+The complete causes of ecosystem extinction remain unresolved.
+
 ## [1.2.0] — 2026-12-18
 
 **Release designation:** Observation
