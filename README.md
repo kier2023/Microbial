@@ -8,7 +8,7 @@
 
   <p>An autonomous artificial life and evolutionary simulation.</p>
 
-  <img src="https://img.shields.io/badge/Release-1.1.1-80c9a3?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/Release-1.2.0-80c9a3?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/JavaScript-ES6%2B-c5af76?style=flat-square" alt="JavaScript">
   <img src="https://img.shields.io/badge/Rendering-HTML5%20Canvas-395b4d?style=flat-square" alt="Canvas">
   <img src="https://img.shields.io/badge/Dependencies-0-80c9a3?style=flat-square" alt="Zero dependencies">
@@ -22,6 +22,7 @@
   <a href="#getting-started">Getting Started</a> ·
   <a href="#features">Features</a> ·
   <a href="#research-archive">Research</a> ·
+  <a href="https://kier2023.github.io/Microbial/experiments/tools/research-visualiser/">Research Visualiser</a> ·
   <a href="#documentation">Documentation</a> ·
   <a href="#performance">Performance</a>
 
@@ -51,6 +52,10 @@ As generations pass, successful genetic characteristics may become more prevalen
 <p align="center">
   <a href="https://kier2023.github.io/Microbial/">
     <img src="https://img.shields.io/badge/LAUNCH_MICROBIAL-Explore_the_ecosystem-395b4d?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Launch Microbial">
+  </a>
+
+  <a href="https://kier2023.github.io/Microbial/experiments/tools/research-visualiser/">
+    <img src="https://img.shields.io/badge/RESEARCH_VISUALISER-Explore_the_evidence-395b4d?style=for-the-badge" alt="Launch Research Visualiser">
   </a>
 </p>
 
@@ -488,9 +493,29 @@ Further methodology, verification results and limitations are available in the [
 
 ## Research archive
 
-Explore reproducible experiments, original datasets, recorded findings and scientific charts in the [Microbial research archive](./experiments/README.md). Our first three investigations document revised baseline verification, complete ecosystem extinction and evidence for a local nutrient bottleneck without prescribing an evolutionary outcome.
+Explore reproducible experiments, original datasets, recorded findings and scientific figures in the [Microbial research archive](./experiments/README.md).
 
-The Adaptation maintenance research archive contains 15 original experimental exports, 2,228 historical observations, 72 diagnostic observations and eight SVG figures. The first five extended trajectories repeat the baseline seeds. All ten extended runs became extinct; the observed nutrient bottleneck remains an active research question, not a defect established by these results.
+Four formal investigations document baseline verification, ecosystem extinction, substrate fragmentation and a controlled investigation into local substrate aggregation.
+
+EXP-004 evaluated 20 matched random seed pairs across 40 ecosystem runs. Experimental aggregation increased mean ecosystem survival by 24.39%, although every ecosystem eventually became extinct. The findings support substrate accessibility as a contributing constraint without establishing it as the sole cause of extinction.
+
+### Research Visualiser
+
+Introduced in Observation (v1.2.0), the Research Visualiser provides a dedicated scientific workspace for exploring archived experimental evidence and producing publication-ready figures.
+
+- Import supported research JSON datasets directly.
+- Compose line, bar, scatter and step charts.
+- Generate Kaplan–Meier survival curves with right-censoring support.
+- Examine distributions using box-and-whisker plots.
+- Compare matched experimental outcomes.
+- Add reference thresholds and event annotations.
+- Export high-resolution PNG figures and CSV data.
+
+Research data is processed locally within the browser without modifying the biological engine or original experimental evidence.
+
+[Launch Research Visualiser](https://kier2023.github.io/Microbial/experiments/tools/research-visualiser/) · [User guide](./experiments/tools/research-visualiser/README.md)
+
+![EXP-004 ecosystem survival curves](./experiments/research/EXP-004/figures/ecosystem-survival-curves.png)
 
 ## Documentation
 

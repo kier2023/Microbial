@@ -195,6 +195,19 @@ A food source is detectable when its distance falls within the organism's percep
 
 When multiple food sources are detectable, the organism targets the nearest eligible source.
 
+Food targeting also accounts for geometric accessibility. Because an
+organism's centre is constrained by its inherited size and the
+environmental boundaries, some food positions may be physically
+unreachable.
+
+A food source is excluded from targeting when the minimum possible
+distance between the organism's centre and the food exceeds their
+combined feeding reach.
+
+This correction prevents organisms from repeatedly pursuing
+inaccessible food without changing inherited perception, feeding
+reach or environmental substrate distribution.
+
 ### 5.2 Movement
 
 Organisms orient towards detectable food sources.
