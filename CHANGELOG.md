@@ -26,6 +26,81 @@ The biological implications of a change may be documented separately from its so
 
 Changes that alter evolutionary behaviour will be explicitly identified where appropriate.
 
+## [1.2.0] — 2026-12-18
+
+**Release designation:** Observation
+
+Observation expands Microbial's scientific capabilities beyond
+the living ecosystem, introducing a dedicated workspace for
+examining experimental evidence, comparing outcomes and
+communicating research findings.
+
+### Added — Research Visualiser
+
+- Introduced a dependency-free scientific figure composer.
+- Added validated research JSON imports.
+- Added configurable numerical and categorical chart variables.
+- Introduced line, bar, scatter and step charts.
+- Implemented Kaplan–Meier survival estimates with right-censoring.
+- Introduced box-and-whisker distribution plots with Tukey fences.
+- Introduced paired experimental comparison plots.
+- Added configurable figure titles, labels, reference lines and annotations.
+- Added publication-light and Microbial-dark figure themes.
+- Added configurable high-resolution PNG exports.
+- Added CSV exports preserving underlying plotted observations.
+- Published the Research Visualiser through GitHub Pages.
+
+### Added — Scientific research
+
+- Completed EXP-004, a controlled investigation into substrate
+  fragmentation and local substrate aggregation.
+- Evaluated 20 matched seed pairs across 40 ecosystem runs.
+- Recorded 2,302,193 biological ticks and 7,732 historical observations.
+- Preserved experimental evidence, execution provenance and diagnostics.
+- Published six PNG research figures and the associated scientific report.
+- Extended research archive verification to include EXP-004.
+
+### Fixed — Biological engine
+
+- Corrected food targeting near environmental boundaries.
+- Prevented organisms from pursuing geometrically unreachable food.
+- Preserved targeting of reachable food within inherited perception.
+- Added seven regression tests covering geometric accessibility,
+  boundary conditions and alternative food selection.
+
+### Fixed — Research integrity
+
+- Recovered the original byte representation of two EXP-001 exports
+  affected by Git line-ending conversion.
+- Verified the recovered evidence against the original SHA-256 manifest.
+- Protected original research exports against further line-ending
+  normalisation.
+
+### Verification and limitations
+
+All 142 automated tests passed under Node.js v24.22.3.
+
+The expanded research archive verification passed, including the
+original EXP-001 hashes, 40 EXP-004 ecosystem runs, 7,732 observations
+and 3,341 matching pre-intervention observations.
+
+A separate replay comparison using the corrected targeting mechanism
+reproduced the checked summary measurements of all 40 EXP-004 runs.
+
+Production browser verification confirmed JSON import, paired
+comparison bar chart rendering, survival curve rendering, figure
+customisation, PNG downloads and CSV downloads.
+
+EXP-004 found a 24.39% increase in mean ecosystem survival under
+experimental aggregation. All ecosystems eventually became extinct.
+
+The aggregation mechanism remains isolated from the production
+biological engine. Resource fragmentation is a contributing ecological
+constraint, but the complete causes of extinction remain unresolved.
+
+The targeting correction may affect future evolutionary trajectories
+when physically inaccessible food is encountered.
+
 ## [1.1.1] — 2026-12-17
 
 **Release designation:** Adaptation (maintenance)

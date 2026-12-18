@@ -18,6 +18,7 @@ I would love the community to help shape those directions. This roadmap is an op
 
 | Release | Focus |
 | --- | --- |
+| [Observation — 1.2.0](./CHANGELOG.md#120--2026-12-18) | Scientific research visualisation, controlled experimental comparisons, evidence exports and biological integrity improvements |
 | [Genesis — 1.0.0](./CHANGELOG.md#100--2026-12-15) | Autonomous organisms, inheritance, mutation, competition, genealogy and historical observation |
 | [Adaptation — 1.1.0](./CHANGELOG.md#110--2026-12-16) | Finite substrate, spatial nutrient cycling, decomposition, environmental toxicology and ecology analytics |
 
@@ -38,9 +39,11 @@ The following are conversation starters. They have no assigned priority, owner, 
 ### Observation and engineering possibilities
 
 - More accessible heatmaps and improved small-screen layouts.
-- Exporting historical observations and preserving ecosystems between sessions.
-- Optional deterministic seeds and reproducible biological experiments.
-- Automated regression checks for biological and historical integrity.
+- Exporting observations directly from live ecosystems and preserving ecosystems between sessions.
+- Observer-facing deterministic seed configuration, complementing existing headless experimental tooling.
+- Statistical uncertainty visualisation and additional research dataset formats.
+- Continued expansion of biological regression testing and scientific verification.
+- Investigating spatial resource accessibility, physiological damage and differential responses to experimental interventions.
 - Evidence-led performance investigations, including spatial resource indexing.
 - Community observation journals and experimental findings.
 

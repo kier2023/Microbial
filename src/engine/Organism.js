@@ -98,7 +98,7 @@ export class Organism {
         return this.age / this.lifespan;
     }
 
-    findNearestFood(foodSources) {
+    findNearestFood(foodSources, world) {
         let nearest = null;
         let nearestDistance = this.perception ** 2;
 
@@ -107,17 +107,38 @@ export class Organism {
             const dy = food.y - this.y;
             const distance = dx * dx + dy * dy;
 
-            if (distance < nearestDistance) {
-                nearest = food;
-                nearestDistance = distance;
+            if (distance >= nearestDistance) {
+                continue;
             }
+
+            const closestX = Math.max(
+                this.size,
+                Math.min(world.width - this.size, food.x)
+            );
+
+            const closestY = Math.max(
+                this.size,
+                Math.min(world.height - this.size, food.y)
+            );
+
+            const minimumDistance = Math.hypot(
+                food.x - closestX,
+                food.y - closestY
+            );
+
+            if (minimumDistance > this.size + food.radius) {
+                continue;
+            }
+
+            nearest = food;
+            nearestDistance = distance;
         }
 
         return nearest;
     }
 
     move(world) {
-        const target = this.findNearestFood(world.food);
+        const target = this.findNearestFood(world.food, world);
 
         if (target) {
             const dx = target.x - this.x;
