@@ -108,7 +108,7 @@ button {
     font: inherit;
 }
 
-input:not([type="checkbox"]),
+input:not([type="checkbox"]):not([type="radio"]),
 select {
     width: 100%;
     min-width: 0;
@@ -124,7 +124,9 @@ input[type="file"] {
     font-size: .75rem;
 }
 
-input[type="checkbox"] {
+input[type="checkbox"],
+input[type="radio"] {
+    flex-shrink: 0;
     accent-color: var(--accent);
 }
 

@@ -69,11 +69,16 @@ function selectedYFields() {
 function configureXAxis(preferred) {
     const table = selectedTable();
 
-    const categorical = ["bar", "box"].includes(element("chart-type").value);
+    const type = element("chart-type").value;
+    const categorical = ["bar", "box"].includes(type);
 
-    const columns = table.columns.filter(column =>
-        categorical ? ["number", "string", "boolean"].includes(column.type) : column.type === "number"
-    );
+    const columns = table.columns.filter(column => {
+        if (type === "paired") {
+            return column.field === "seed";
+        }
+
+        return categorical ? ["number", "string", "boolean"].includes(column.type) : column.type === "number";
+    });
 
     populateSelect(
         "x-field",
@@ -90,19 +95,32 @@ function configureYFields(preferred) {
 
     container.replaceChildren();
 
-    for (const column of selectedTable().columns) {
-        if (column.type !== "number") {
-            continue;
-        }
+    const paired = element("chart-type").value === "paired";
+    container.setAttribute("role", paired ? "radiogroup" : "group");
 
+    const columns = selectedTable().columns.filter(column =>
+        column.type === "number" && (!paired || column.field !== "seed")
+    );
+
+    const chosenField = paired
+        ? preferred.find(field => columns.some(column => column.field === field))
+            ?? columns.find(column => column.field === "completedDays")?.field
+            ?? columns[0]?.field
+        : null;
+
+    for (const column of columns) {
         const label = document.createElement("label");
         label.className = "checkbox";
 
         const checkbox = document.createElement("input");
 
-        checkbox.type = "checkbox";
+        checkbox.type = paired ? "radio" : "checkbox";
         checkbox.value = column.field;
-        checkbox.checked = preferred.includes(column.field);
+        checkbox.checked = paired ? column.field === chosenField : preferred.includes(column.field);
+
+        if (paired) {
+            checkbox.name = "paired-outcome";
+        }
 
         const text = document.createElement("span");
         text.textContent = column.field;
@@ -114,9 +132,16 @@ function configureYFields(preferred) {
 
 function configureChartControls() {
     const type = element("chart-type").value;
-    const categorical = ["bar", "box"].includes(type);
+    const paired = type === "paired";
+    const categorical = ["bar", "box", "paired"].includes(type);
 
-    element("markers").disabled = type === "box";
+    element("x-field").disabled = paired;
+    element("group-field").disabled = paired;
+    element("x-field-label").textContent = paired ? "Pair identifier" : "X-axis variable";
+    element("group-field-label").textContent = paired ? "Paired conditions" : "Group by";
+    element("y-fields-label").textContent = paired ? "Outcome variable" : "Y-axis variables";
+
+    element("markers").disabled = type === "box" || paired;
     element("reference-x").disabled = categorical;
     element("reference-x-label").disabled = categorical;
 }
@@ -141,6 +166,15 @@ function updateAxisLabels() {
         element("y-label").value = "Living organisms";
     } else {
         element("y-label").value = yFields.map(readableField).join(", ");
+    }
+
+    if (element("chart-type").value === "paired") {
+        element("x-label").value = "Experimental condition";
+        element("figure-title").value = yFields[0] === "completedDays"
+            ? "Paired ecosystem survival"
+            : "Paired comparison of " + (element("y-label").value || "selected observations");
+
+        return;
     }
 
     if (element("chart-type").value === "box") {
@@ -170,7 +204,7 @@ function updateAxisLabels() {
     }
 }
 
-function configureTable() {
+function configureTable(preferredType = null) {
     const table = selectedTable();
 
     let xField;
@@ -196,7 +230,7 @@ function configureTable() {
         group = "";
         element("figure-title").value = "Paired ecosystem survival";
     } else {
-        element("chart-type").value = "bar";
+        element("chart-type").value = preferredType === "paired" ? "paired" : "bar";
         xField = "seed";
         yFields = ["completedDays"];
         group = "group";
@@ -310,19 +344,48 @@ function renderDataTable(data, labels) {
     const head = element("data-head");
     const body = element("data-rows");
     const boxPlot = data.type === "box";
+    const pairedPlot = data.type === "paired";
 
     head.replaceChildren();
     body.replaceChildren();
 
-    const columns = boxPlot
-        ? ["Series", "X", "n", "Q1", "Median", "Q3", "Lower whisker", "Upper whisker", "Outliers"]
-        : ["Series", "X", "Y"];
+    const columns = pairedPlot
+        ? ["Seed", "Control", "Experimental", "Difference", "Status"]
+        : boxPlot
+            ? ["Series", "X", "n", "Q1", "Median", "Q3", "Lower whisker", "Upper whisker", "Outliers"]
+            : ["Series", "X", "Y"];
 
     for (const label of columns) {
         const cell = document.createElement("th");
         cell.scope = "col";
         cell.textContent = label;
         head.append(cell);
+    }
+
+    if (pairedPlot) {
+        for (const pair of data.pairs.slice(0, 100)) {
+            const row = document.createElement("tr");
+
+            for (const value of [
+                pair.seed,
+                pair.control ?? "—",
+                pair.experimental ?? "—",
+                pair.difference ?? "—",
+                pair.complete ? "Complete" : "Incomplete"
+            ]) {
+                const cell = document.createElement("td");
+                cell.textContent = String(value);
+                row.append(cell);
+            }
+
+            body.append(row);
+        }
+
+        status("table-status", `Showing ${Math.min(100, data.pairs.length)} of ${data.pairs.length} pairs. `
+            + `${data.completePairCount} plotted; ${data.incompletePairCount} incomplete. CSV includes all pairs.`);
+
+        element("table-panel").hidden = false;
+        return;
     }
 
     let total = 0;
@@ -508,19 +571,32 @@ dropZone.addEventListener("drop", event => {
     loadFile(event.dataTransfer.files[0]);
 });
 
-element("dataset").addEventListener("change", configureTable);
+element("dataset").addEventListener("change", () => configureTable());
 
 element("chart-type").addEventListener("change", () => {
     const type = element("chart-type").value;
     const table = selectedTable();
+    const paired = type === "paired";
+
+    // Paired plots show individual experimental runs matched by seed.
+    if (paired && table.id !== "runs") {
+        element("dataset").value = "runs";
+        configureTable("paired");
+        return;
+    }
+
     const groupByCategory = type === "box" && table.id === "runs";
+    const previousYFields = selectedYFields();
 
-    configureXAxis(groupByCategory ? "group" : element("x-field").value);
+    configureXAxis(paired ? "seed" : groupByCategory ? "group" : element("x-field").value);
 
-    if (groupByCategory) {
+    if (paired) {
+        element("group-field").value = "group";
+    } else if (groupByCategory) {
         element("group-field").value = "";
     }
 
+    configureYFields(previousYFields);
     configureChartControls();
     updateAxisLabels();
     requestRender();

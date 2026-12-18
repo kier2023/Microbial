@@ -1,11 +1,13 @@
 import { summariseDistribution } from "./DistributionData.js";
+import { createPairedChartData } from "./PairedData.js";
 
 const SUPPORTED_TYPES = new Set([
     "line",
     "bar",
     "scatter",
     "step",
-    "box"
+    "box",
+    "paired"
 ]);
 
 function findColumn(table, field) {
@@ -89,6 +91,10 @@ export function createChartData(table, specification) {
         if (type !== "step" || yFields.length !== 1 || column.type !== "number") {
             throw new Error("Invalid censoring configuration.");
         }
+    }
+
+    if (type === "paired") {
+        return createPairedChartData(table, specification);
     }
 
     if (type === "box") {

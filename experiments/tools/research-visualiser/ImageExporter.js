@@ -46,6 +46,22 @@ function csvValue(value) {
 }
 
 export function createCsvContent(data) {
+    if (data.type === "paired") {
+        const rows = [
+            ["seed", "field", "control", "experimental", "difference", "status"],
+            ...data.pairs.map(pair => [
+                pair.seed,
+                data.yFields[0],
+                pair.control,
+                pair.experimental,
+                pair.difference,
+                pair.complete ? "complete" : "incomplete"
+            ])
+        ];
+
+        return rows.map(row => row.map(csvValue).join(",")).join("\r\n");
+    }
+
     const includeCensoring = Boolean(data.censorField);
 
     const headers = [

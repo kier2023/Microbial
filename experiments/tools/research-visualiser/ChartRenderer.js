@@ -156,7 +156,7 @@ export function renderChart(canvas, data, options = {}) {
     } = options;
 
     const colours = THEMES[theme] ?? THEMES.light;
-    const categorical = data.type === "bar" || data.type === "box";
+    const categorical = ["bar", "box", "paired"].includes(data.type);
 
     canvas.width = Math.round(width * resolution);
     canvas.height = Math.round(height * resolution);
@@ -240,6 +240,22 @@ export function renderChart(canvas, data, options = {}) {
         }
     }
 
+    if (data.type === "paired") {
+        context.font = "12px Arial, sans-serif";
+        context.fillStyle = colours.secondary;
+
+        const matched = `${data.completePairCount} matched seed ${data.completePairCount === 1 ? "pair" : "pairs"}`;
+        const omitted = data.incompletePairCount
+            ? ` ${data.incompletePairCount} incomplete ${data.incompletePairCount === 1 ? "pair" : "pairs"} excluded.`
+            : "";
+        const description = `${matched}; one line per seed; difference = experimental − control.${omitted}`;
+
+        for (const line of wrapText(context, description, width - 64)) {
+            context.fillText(line, 32, headingY, width - 64);
+            headingY += 19;
+        }
+    }
+
     const yScale = niceDomain(
         yRange?.min ?? data.yDomain.min,
         yRange?.max ?? data.yDomain.max,
@@ -267,7 +283,7 @@ export function renderChart(canvas, data, options = {}) {
     let legendRow = 0;
 
     data.series.forEach((series, index) => {
-        if (singleBoxSeries) {
+        if (singleBoxSeries || data.type === "paired") {
             return;
         }
 
@@ -395,7 +411,9 @@ export function renderChart(canvas, data, options = {}) {
         context.fillStyle = colours.foreground;
 
         const tickLabel = typeof tick === "number" ? formatNumber(tick) : String(tick);
-        const label = boxCounts ? `${tickLabel} (n=${boxCounts.get(tick) ?? 0})` : tickLabel;
+        const label = boxCounts ? `${tickLabel} (n=${boxCounts.get(tick) ?? 0})`
+            : data.type === "paired" ? (tick === "control" ? "Control" : "Experimental")
+            : tickLabel;
 
         context.fillText(
             label,
@@ -571,6 +589,37 @@ export function renderChart(canvas, data, options = {}) {
     });
 
     context.restore();
+
+    // Matched endpoints are connected only within each complete seed pair.
+    // Draw after clipping is restored to retain full markers at axis boundaries.
+    if (data.type === "paired") {
+        const controlX = mapX("control");
+        const experimentalX = mapX("experimental");
+        const completePairs = data.pairs.filter(pair => pair.complete);
+
+        context.save();
+        context.setLineDash([]);
+        context.strokeStyle = colours.secondary;
+        context.lineWidth = 1.4;
+        context.globalAlpha = 0.6;
+
+        for (const pair of completePairs) {
+            drawLine(context, controlX, mapY(pair.control), experimentalX, mapY(pair.experimental));
+        }
+
+        context.globalAlpha = 1;
+
+        // Endpoints are always visible, including when observations coincide.
+        for (const [index, group] of ["control", "experimental"].entries()) {
+            context.fillStyle = colours.palette[index];
+
+            for (const pair of completePairs) {
+                drawPoint(context, mapX(group), mapY(pair[group]), 3.4);
+            }
+        }
+
+        context.restore();
+    }
 
     // Draw box plots outside the clipping region so extreme outliers stay visible.
     if (data.type === "box") {

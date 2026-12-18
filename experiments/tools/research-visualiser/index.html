@@ -64,16 +64,17 @@
                         <option value="scatter">Scatter plot</option>
                         <option value="step">Step chart / survival curve</option>
                         <option value="box">Box-and-whisker plot</option>
+                        <option value="paired">Paired comparison plot</option>
                     </select>
 
-                    <label for="x-field">X-axis variable</label>
+                    <label id="x-field-label" for="x-field">X-axis variable</label>
                     <select id="x-field"></select>
 
-                    <span class="field-label">Y-axis variables</span>
+                    <span id="y-fields-label" class="field-label">Y-axis variables</span>
 
-                    <div id="y-fields" class="variable-list"></div>
+                    <div id="y-fields" class="variable-list" role="group" aria-labelledby="y-fields-label"></div>
 
-                    <label for="group-field">Group by</label>
+                    <label id="group-field-label" for="group-field">Group by</label>
                     <select id="group-field"></select>
                 </section>
 
