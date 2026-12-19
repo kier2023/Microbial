@@ -3,6 +3,8 @@ export class WorldOverview {
         const ids = [
             "day",
             "population",
+            "active-population",
+            "dormant-population",
             "generation",
             "food",
             "births",
@@ -20,10 +22,14 @@ export class WorldOverview {
 
     update(simulation) {
         const world = simulation.world;
+        const population = world.population;
+        const dormantPopulation = world.dormantPopulation;
 
         const values = {
             day: world.day,
-            population: world.population,
+            population,
+            "active-population": population - dormantPopulation,
+            "dormant-population": dormantPopulation,
             generation: world.highestGeneration,
             food: world.food.length,
             births: world.totalBirths,

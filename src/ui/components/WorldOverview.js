@@ -13,6 +13,16 @@ export const worldOverviewMarkup = `<section class="panel">
         </div>
 
         <div class="stat">
+            <span>Active organisms</span>
+            <strong id="active-population">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>Dormant organisms</span>
+            <strong id="dormant-population">0</strong>
+        </div>
+
+        <div class="stat">
             <span>Generation</span>
             <strong id="generation">0</strong>
         </div>
