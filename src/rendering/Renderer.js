@@ -3,7 +3,8 @@ export function drawOrganism(ctx, organism, tick = 0, deceased = false) {
 
     const size = organism.size;
     const hue = genome.get("hue");
-    const saturation = deceased ? 15 : 65;
+    const dormant = !deceased && organism.dormant === true;
+    const saturation = deceased ? 15 : dormant ? 30 : 65;
     const eyeCount = genome.get("eyeCount");
     const spikeCount = genome.get("spikeCount");
     const tailLength = genome.get("tailLength") * size;
@@ -21,8 +22,8 @@ export function drawOrganism(ctx, organism, tick = 0, deceased = false) {
     ctx.rotate(organism.direction);
 
     // Flagellum
-    const organismId = deceased ? organism.organismId : organism.id;
-    const wave = Math.sin(tick * 0.2 + organismId) * size;
+    const organismId = organism.id ?? organism.organismId;
+    const wave = dormant ? 0 : Math.sin(tick * 0.2 + organismId) * size;
 
     ctx.beginPath();
     ctx.moveTo(-radiusX, 0);
@@ -69,7 +70,7 @@ export function drawOrganism(ctx, organism, tick = 0, deceased = false) {
     ctx.fill();
 
     // Cell Membrane
-    ctx.strokeStyle = deceased ? `hsl(${hue}, 15%, 60%)` : organism.colour;
+    ctx.strokeStyle = `hsl(${hue}, ${saturation}%, 60%)`;
     ctx.lineWidth = Math.max(0.5, size * 0.1);
     ctx.stroke();
 
@@ -85,7 +86,7 @@ export function drawOrganism(ctx, organism, tick = 0, deceased = false) {
         Math.PI * 2
     );
 
-    ctx.fillStyle = `hsla(${hue}, ${deceased ? 15 : 75}%, 65%, 0.4)`;
+    ctx.fillStyle = `hsla(${hue}, ${deceased ? 15 : dormant ? 35 : 75}%, 65%, 0.4)`;
     ctx.fill();
 
     // Eyes
@@ -98,7 +99,7 @@ export function drawOrganism(ctx, organism, tick = 0, deceased = false) {
 
         ctx.beginPath();
         ctx.arc(eyeX, eyeY, eyeRadius, 0, Math.PI * 2);
-        ctx.fillStyle = deceased ? "#747c75" : "#e4f2e9";
+        ctx.fillStyle = deceased ? "#747c75" : dormant ? "#a4b9ae" : "#e4f2e9";
         ctx.fill();
 
         ctx.beginPath();
@@ -112,6 +113,25 @@ export function drawOrganism(ctx, organism, tick = 0, deceased = false) {
 
         ctx.fillStyle = "#091410";
         ctx.fill();
+    }
+
+    if (dormant) {
+        ctx.beginPath();
+
+        ctx.ellipse(
+            0,
+            0,
+            radiusX + size * 0.85,
+            radiusY + size * 0.85,
+            0,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.strokeStyle = "#d6b46c";
+        ctx.lineWidth = Math.max(0.5, size * 0.12);
+        ctx.setLineDash([size * 0.35, size * 0.25]);
+        ctx.stroke();
     }
 
     ctx.restore();
@@ -137,7 +157,7 @@ export function drawFood(ctx, food) {
 
 export function drawSelection(ctx, organism) {
     const radius = Math.max(12, organism.size * 2 + 4);
-    const colour = organism.alive ? "#80c9a3" : "#cb8076";
+    const colour = !organism.alive ? "#cb8076" : organism.dormant ? "#d6b46c" : "#80c9a3";
 
     ctx.save();
 
