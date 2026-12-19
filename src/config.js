@@ -50,7 +50,7 @@ export const CONFIG = {
     },
 
     dormancy: {
-        enabled: false,
+        enabled: true,
         energyThreshold: 0.25,
         metabolicMultiplier: 0.1,
         sensingInterval: 30
