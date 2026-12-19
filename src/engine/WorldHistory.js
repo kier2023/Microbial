@@ -85,14 +85,30 @@ export class WorldHistory {
             (sum, food) => sum + food.mass,
             0
         );
+
         const necromass = world.necromassSubstrate;
-        const totalSubstrate = nutrients + foodSubstrate + biomass
-            + storedSubstrate + fuel + necromass + waste + toxins;
+        const totalSubstrate = nutrients + foodSubstrate + biomass + storedSubstrate + fuel + necromass + waste + toxins;
+
+        const dormantPopulation = world.dormantPopulation;
+
+        const dormancy = Object.freeze({
+            activePopulation: population - dormantPopulation,
+            dormantPopulation,
+            dormantShare: population ? dormantPopulation / population * 100 : null,
+            entries: world.totalDormancyEntries,
+            reactivations: world.totalReactivations,
+            totalTicks: world.totalDormancyTicks,
+            deaths: world.totalDormantDeaths,
+            deathsByCause: Object.freeze({
+                ...world.dormantDeathsByCause
+            })
+        });
 
         const snapshot = Object.freeze({
             tick: world.tick,
             day: world.day,
             population,
+            ...(CONFIG.dormancy.enabled ? { dormancy } : {}),
             food: world.food.length,
             births: world.totalBirths,
             deaths: world.totalDeaths,

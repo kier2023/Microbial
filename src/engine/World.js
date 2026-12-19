@@ -29,6 +29,17 @@ export class World {
         this.totalToxicityDeaths = 0;
         this.totalMutations = 0;
 
+        this.totalDormancyEntries = 0;
+        this.totalReactivations = 0;
+        this.totalDormancyTicks = 0;
+        this.totalDormantDeaths = 0;
+
+        this.dormantDeathsByCause = {
+            starvation: 0,
+            "old age": 0,
+            toxicity: 0
+        };
+
         this.totalConsumedSubstrate = 0;
         this.totalMetabolicWaste = 0;
 
@@ -274,6 +285,17 @@ export class World {
         return this.organisms.length;
     }
 
+    get dormantPopulation() {
+        return this.organisms.reduce(
+            (count, organism) => count + Number(organism.dormant),
+            0
+        );
+    }
+
+    get activePopulation() {
+        return this.population - this.dormantPopulation;
+    }
+
     get extinct() {
         return this.population === 0;
     }
@@ -303,7 +325,15 @@ export class World {
                 continue;
             }
 
+            const previousEntries = organism.dormancyEntries;
+            const previousReactivations = organism.reactivations;
+            const previousDormancyTicks = organism.totalDormancyTicks;
+
             organism.update(this);
+
+            this.totalDormancyEntries += organism.dormancyEntries - previousEntries;
+            this.totalReactivations += organism.reactivations - previousReactivations;
+            this.totalDormancyTicks += organism.totalDormancyTicks - previousDormancyTicks;
 
             if (!organism.alive) {
                 this.necromass.push(new Necromass(organism, this.tick));
@@ -318,6 +348,11 @@ export class World {
 
                 if (organism.deathCause === "toxicity") {
                     this.totalToxicityDeaths++;
+                }
+
+                if (organism.diedDormant) {
+                    this.totalDormantDeaths++;
+                    this.dormantDeathsByCause[organism.deathCause]++;
                 }
 
                 this.chronicle.observeDeath(deathRecord);
