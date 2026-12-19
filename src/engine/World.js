@@ -335,6 +335,14 @@ export class World {
             this.totalReactivations += organism.reactivations - previousReactivations;
             this.totalDormancyTicks += organism.totalDormancyTicks - previousDormancyTicks;
 
+            if (organism.dormancyEntries > previousEntries) {
+                this.chronicle.observeDormancy(organism, this.tick);
+            }
+
+            if (organism.reactivations > previousReactivations) {
+                this.chronicle.observeReactivation(organism, this.tick);
+            }
+
             if (!organism.alive) {
                 this.necromass.push(new Necromass(organism, this.tick));
                 organism.assimilatedSubstrate = 0;

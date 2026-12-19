@@ -48,6 +48,20 @@ function describeEvent(event) {
                 description: `Organism #${data.organismId} is born with ${number(data.mutationCount)} recorded genetic ${data.mutationCount === 1 ? "mutation" : "mutations"}. Its ${TRAIT_LABELS[data.trait] ?? data.trait} changes from ${data.previous} to ${data.current}.`
             };
 
+        case "first-dormancy":
+            return {
+                category: "Physiological event",
+                title: "The first dormancy",
+                description: `Organism #${data.organismId}, a generation ${data.generation} member of Lineage #${data.lineageId}, becomes the first organism to enter physiological dormancy, temporarily reducing its metabolic activity.`
+            };
+
+        case "first-reactivation":
+            return {
+                category: "Physiological event",
+                title: "The first reawakening",
+                description: `Organism #${data.organismId} of Lineage #${data.lineageId} becomes the first dormant organism to return to active physiology following detection of available food.`
+            };
+
         case "first-death":
             return {
                 category: "Biological event",

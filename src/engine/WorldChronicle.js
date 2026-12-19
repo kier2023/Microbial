@@ -117,6 +117,38 @@ export class WorldChronicle {
         });
     }
 
+    observeDormancy(organism, tick) {
+        if (this.get("first-dormancy")) {
+            return;
+        }
+
+        this.record({
+            type: "first-dormancy",
+            tick,
+            data: {
+                organismId: organism.id,
+                lineageId: organism.lineageId,
+                generation: organism.generation
+            }
+        });
+    }
+
+    observeReactivation(organism, tick) {
+        if (this.get("first-reactivation")) {
+            return;
+        }
+
+        this.record({
+            type: "first-reactivation",
+            tick,
+            data: {
+                organismId: organism.id,
+                lineageId: organism.lineageId,
+                generation: organism.generation
+            }
+        });
+    }
+
     observeDeath(record) {
         if (record.alive) {
             return;
