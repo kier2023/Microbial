@@ -2,6 +2,8 @@ import { CONFIG } from "../config.js";
 import { Genome } from "./Genome.js";
 
 export class Organism {
+    #dormant = false;
+
     constructor({
         id,
         x,
@@ -29,6 +31,12 @@ export class Organism {
         this.deathCause = null;
         this.cellularDamage = 0;
         this.lastToxinExposure = null;
+
+        this.dormancyTicks = 0;
+        this.totalDormancyTicks = 0;
+        this.dormancyEntries = 0;
+        this.reactivations = 0;
+        this.diedDormant = false;
 
         this.offspringCount = 0;
         this.foodConsumed = 0;
@@ -78,12 +86,28 @@ export class Organism {
         return this.age >= CONFIG.organism.maturityAge;
     }
 
+    get dormant() {
+        return this.alive && this.#dormant;
+    }
+
+    get active() {
+        return this.alive && !this.#dormant;
+    }
+
+    get physiologicalState() {
+        if (!this.alive) {
+            return "deceased";
+        }
+
+        return this.dormant ? "dormant" : "active";
+    }
+
     get canReproduce() {
         const minimumBiomass = Organism.biomassForSize(
             CONFIG.genetics.traits.size.min
         );
 
-        return this.alive && this.mature && this.energy >= CONFIG.organism.reproductionEnergy && this.assimilatedSubstrate >= minimumBiomass;
+        return this.active && this.mature && this.energy >= CONFIG.organism.reproductionEnergy && this.assimilatedSubstrate >= minimumBiomass;
     }
 
     get reproductionProbability() {
@@ -137,8 +161,14 @@ export class Organism {
         return nearest;
     }
 
-    move(world) {
-        const target = this.findNearestFood(world.food, world);
+    move(world, target = undefined) {
+        if (!this.active) {
+            return;
+        }
+
+        if (target === undefined) {
+            target = this.findNearestFood(world.food, world);
+        }
 
         if (target) {
             const dx = target.x - this.x;
@@ -173,7 +203,7 @@ export class Organism {
     }
 
     feed(world) {
-        if (this.energy >= this.maximumEnergy) {
+        if (!this.active || this.energy >= this.maximumEnergy) {
             return;
         }
 
@@ -238,6 +268,37 @@ export class Organism {
         }
     }
 
+    #updateDormant(world, entering = false) {
+        const { metabolicMultiplier, sensingInterval } = CONFIG.dormancy;
+
+        const shouldSense = !entering && this.dormancyTicks % sensingInterval === 0;
+
+        this.dormancyTicks++;
+        this.totalDormancyTicks++;
+
+        this.applyToxinExposure(
+            world.environment.getToxinsAt(this.x, this.y)
+        );
+
+        if (!this.alive) {
+            return;
+        }
+
+        const target = shouldSense ? this.findNearestFood(world.food, world) : null;
+
+        const sizeCost = this.size / 5.5;
+        const maintenanceCost = this.metabolism * sizeCost * metabolicMultiplier;
+        const perceptionCost = entering || shouldSense ? this.perception * 0.0003 : 0;
+
+        this.metabolise(maintenanceCost + perceptionCost, world);
+
+        if (this.alive && target) {
+            this.#dormant = false;
+            this.dormancyTicks = 0;
+            this.reactivations++;
+        }
+    }
+
     update(world) {
         if (!this.alive) {
             return;
@@ -250,9 +311,30 @@ export class Organism {
             return;
         }
 
-        this.move(world);
+        if (this.dormant) {
+            this.#updateDormant(world);
+            return;
+        }
 
-        this.applyToxinExposure(world.environment.getToxinsAt(this.x, this.y));
+        const target = this.findNearestFood(world.food, world);
+
+        if (CONFIG.dormancy.enabled
+            && this.energyRatio <= CONFIG.dormancy.energyThreshold
+            && target === null) {
+
+            this.#dormant = true;
+            this.dormancyTicks = 0;
+            this.dormancyEntries++;
+
+            this.#updateDormant(world, true);
+            return;
+        }
+
+        this.move(world, target);
+
+        this.applyToxinExposure(
+            world.environment.getToxinsAt(this.x, this.y)
+        );
 
         if (!this.alive) {
             return;
@@ -297,7 +379,7 @@ export class Organism {
     }
 
     eat(amount) {
-        if (!this.alive) {
+        if (!this.active) {
             return;
         }
 
@@ -310,6 +392,8 @@ export class Organism {
             return;
         }
 
+        this.diedDormant = this.dormant;
+        this.#dormant = false;
         this.alive = false;
         this.deathCause = cause;
     }
