@@ -26,6 +26,34 @@ The biological implications of a change may be documented separately from its so
 
 Changes that alter evolutionary behaviour will be explicitly identified where appropriate.
 
+## [1.3.1] — 2026-12-20
+
+**Release designation:** Persistence — research and maintenance update
+
+The default biological behaviour remains that of v1.3.0. Toxicity-aware reactivation is an opt-in experimental mechanism, not a new default survival intervention.
+
+### Added — Experimental biological mechanism
+
+- Introduced a configurable toxicity check for an otherwise eligible dormant reactivation target, reusing the existing environmental exposure threshold.
+- Added organism-level and cumulative world accounting for prevented reactivation opportunities, including after organism mortality.
+- Retained existing sensing, metabolic expenditure, ageing, toxicity and substrate conservation; no alternative target selection or pathfinding was added.
+
+### Added — Scientific research
+
+- Completed [EXP-007](./experiments/research/EXP-007/README.md) across 20 matched seed pairs, 40 primary runs and two verification replays with a 220-day observation horizon.
+- Preserved original evidence with 44 SHA-256 hashes, the derived analysis and five PNG/CSV figure pairs.
+- Mean observed persistence increased from 196.86 to 204.05 biological days (+3.66%); five runs were right-censored.
+- The primary mean seed-level unsuccessful reactivation share increased from 38.60% to 38.73%. The predicted reduction in unfed episodes and expenditure was not supported.
+- Post-reactivation toxicity deaths decreased, while dormant mortality increased.
+
+### Improved — Research Visualiser and verification
+
+- Added validation and import support for EXP-007 reactivation analysis, including matched outcomes, mortality by physiological state and outcomes of affected dormancy episodes.
+- Extended regression coverage for toxicity-aware reactivation, threshold behaviour, prevented-opportunity accounting and deterministic conservation.
+- Recorded 231 passing automated tests during implementation. The five figure CSVs were subsequently compared with derived analysis; final release acceptance remains subject to review.
+
+This maintenance version preserves the evidence without implying statistical significance, indefinite persistence or real-world biological validity.
+
 ## [1.3.0] — 2026-12-20
 
 **Release designation:** Persistence
