@@ -268,8 +268,130 @@ function parsePairedSeed(evidence) {
     return dataset;
 }
 
+function parseDormancyAnalysis(data) {
+    requireCondition(
+        data.schemaVersion === 1
+        && data.experiment === "EXP-006"
+        && Array.isArray(data.seeds)
+        && Array.isArray(data.results)
+        && data.results.length === data.seeds.length,
+        "Invalid physiological dormancy analysis."
+    );
+
+    const comparisons = [];
+    const episodeRows = [];
+    const observationTables = [];
+
+    const seeds = new Set(data.seeds);
+
+    requireCondition(
+        seeds.size === data.seeds.length,
+        "Duplicate dormancy analysis seeds."
+    );
+
+    for (const result of data.results) {
+        const seed = result.seed;
+
+        requireCondition(
+            seeds.delete(seed),
+            `Unexpected or duplicate seed: ${seed}.`
+        );
+
+        requireCondition(
+            result.control?.summary?.condition === "control" && result.dormancy?.summary?.condition === "dormancy",
+            `Invalid dormancy conditions for seed ${seed}.`
+        );
+
+        const control = {
+            ...result.control.summary,
+            group: "control"
+        };
+
+        const experimental = {
+            ...result.dormancy.summary,
+            group: "experimental"
+        };
+
+        comparisons.push({
+            seed,
+            control,
+            experimental,
+            survivalDifferenceDays: result.observedDurationDifferenceDays
+        });
+
+        const controlRows = parseObservations({
+            summary: control,
+            observations: result.control.observations
+        }, seed, "control");
+
+        const experimentalRows = parseObservations({
+            summary: experimental,
+            observations: result.dormancy.observations
+        }, seed, "experimental");
+
+        for (const row of experimentalRows) {
+            requireCondition(
+                Number.isSafeInteger(row["snapshot.dormancy.activePopulation"])
+                && Number.isSafeInteger(row["snapshot.dormancy.dormantPopulation"])
+                && row["snapshot.dormancy.activePopulation"] >= 0
+                && row["snapshot.dormancy.dormantPopulation"] >= 0
+                && row["snapshot.dormancy.activePopulation"] + row["snapshot.dormancy.dormantPopulation"] === row["snapshot.population"],
+                `Invalid physiological population for seed ${seed}.`
+            );
+        }
+
+        observationTables.push(
+            createTable(
+                `dormancy-observations-${seed}`,
+                `Matched population observations — Seed ${seed}`,
+                [...controlRows, ...experimentalRows]
+            ),
+            createTable(
+                `dormancy-activity-${seed}`,
+                `Physiological activity — Seed ${seed}`,
+                experimentalRows
+            )
+        );
+
+        requireCondition(
+            isRecord(result.episodes?.dormancy)
+            && isRecord(result.episodes?.reactivation),
+            `Missing physiological episodes for seed ${seed}.`
+        );
+
+        episodeRows.push({
+            seed,
+            fedEpisodes: result.episodes.reactivation.fed.episodes,
+            unfedEpisodes: result.episodes.reactivation.unfed.episodes,
+            meanUnfedEnergySpent:
+                result.episodes.reactivation.unfed.metabolicEnergySpent.mean,
+            ...flattenRecord(result.episodes)
+        });
+    }
+
+    const dataset = parsePairedSummary(comparisons);
+
+    dataset.type = "dormancy-analysis";
+    dataset.label = "EXP-006 — Physiological dormancy";
+
+    dataset.tables.push(
+        createTable(
+            "dormancy-episodes",
+            "Physiological episode outcomes",
+            episodeRows
+        ),
+        ...observationTables
+    );
+
+    return dataset;
+}
+
 export function parseResearchData(input) {
     const data = typeof input === "string" ? JSON.parse(input) : input;
+
+    if (isRecord(data) && data.type === "dormancy-analysis") {
+        return parseDormancyAnalysis(data);
+    }
 
     if (Array.isArray(data)) {
         return parsePairedSummary(data);
