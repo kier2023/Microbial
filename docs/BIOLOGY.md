@@ -347,6 +347,7 @@ The mechanism provides an alternative to continuous active metabolism during per
 | Baseline metabolic multiplier | 0.10 |
 | Environmental sensing interval | 30 ticks |
 | Ageing multiplier | 1.00 |
+| Toxicity-aware reactivation (experimental) | Disabled |
 
 #### Dormancy entry
 
@@ -382,6 +383,16 @@ Reactivated organisms resume normal active biological updates on subsequent tick
 Detection of food does not guarantee successful consumption.
 
 An organism may experience multiple dormancy and reactivation episodes throughout its lifetime.
+
+#### Optional toxicity-aware reactivation
+
+Persistence v1.3.1 introduces `CONFIG.dormancy.toxicityAwareReactivation`, disabled by default. On scheduled dormant sensing ticks, the existing food-selection mechanism identifies the target. If the organism survives local toxin exposure and physiological expenditure, the experimental gate checks toxicity at the selected food location.
+
+When enabled, toxicity strictly greater than `CONFIG.toxicology.exposureThreshold` (0.01 by default) prevents reactivation. Toxicity equal to or below the threshold permits otherwise eligible reactivation. The organism remains dormant after a denied opportunity and continues its normal dormant metabolism, ageing and local toxicity exposure. The gate introduces no additional modelled energy charge, alternative target selection, route safety check or immunity.
+
+Each denied sensing opportunity increments `Organism.preventedReactivations` and is accumulated in `World.totalPreventedReactivations`, which retains prior counts following mortality. These counts represent opportunities, not unique organisms or dormancy episodes. No new historical snapshot field is introduced.
+
+[EXP-007](../experiments/research/EXP-007/README.md) did not support the predicted reduction in unsuccessful reactivation. Consequently, the existing food-dependent reactivation remains the default.
 
 #### Biological consequences
 
