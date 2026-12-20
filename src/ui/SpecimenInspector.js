@@ -38,7 +38,11 @@ export class SpecimenInspector {
             "Offspring",
             "Food consumed",
             "Distance travelled",
-            "Energy"
+            "Energy",
+            "Dormant ticks",
+            "Lifetime dormant ticks",
+            "Dormancy entries",
+            "Reactivations"
         ]);
 
         this.genomeFields = this.createFields(this.genome, [
@@ -82,7 +86,9 @@ export class SpecimenInspector {
 
         const alive = String(this.organism.alive);
 
-        const text = this.organism.alive ? "Alive" : `Deceased - ${this.organism.deathCause}`;
+        const state = this.organism.physiologicalState;
+
+        const text = !this.organism.alive ? `Deceased - ${this.organism.deathCause}` : this.organism.dormant ? "Dormant" : "Active";
 
         if (this.status.textContent !== text) {
             this.status.textContent = text;
@@ -94,6 +100,14 @@ export class SpecimenInspector {
 
         if (this.line.dataset.alive !== alive) {
             this.line.dataset.alive = alive;
+        }
+
+        if (this.status.dataset.state !== state) {
+            this.status.dataset.state = state;
+        }
+
+        if (this.line.dataset.state !== state) {
+            this.line.dataset.state = state;
         }
     }
 
@@ -108,10 +122,13 @@ export class SpecimenInspector {
         const width = this.canvas.width;
         const height = this.canvas.height;
 
+        const previewTick = organism.dormant ? 0 : organism.age;
+
         const state = [
             organism,
             organism.genome,
-            organism.age,
+            organism.physiologicalState,
+            previewTick,
             organism.x,
             organism.y,
             organism.direction,
@@ -139,7 +156,7 @@ export class SpecimenInspector {
         ctx.rotate(-organism.direction);
         ctx.translate(-organism.x, -organism.y);
 
-        drawOrganism(ctx, organism, organism.age);
+        drawOrganism(ctx, organism, previewTick, !organism.alive);
 
         ctx.restore();
 
@@ -265,7 +282,11 @@ export class SpecimenInspector {
             "Offspring": organism.offspringCount,
             "Food consumed": organism.foodConsumed,
             "Distance travelled": organism.distanceTravelled.toFixed(1),
-            "Energy": `${organism.energy.toFixed(1)} / ${organism.maximumEnergy.toFixed(1)}`
+            "Energy": `${organism.energy.toFixed(1)} / ${organism.maximumEnergy.toFixed(1)}`,
+            "Dormant ticks": organism.dormancyTicks,
+            "Lifetime dormant ticks": organism.totalDormancyTicks,
+            "Dormancy entries": organism.dormancyEntries,
+            "Reactivations": organism.reactivations
         };
 
         for (const [label, value] of Object.entries(values)) {

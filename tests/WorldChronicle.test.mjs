@@ -265,3 +265,76 @@ test("lineage bottlenecks and complete extinction are recorded correctly", () =>
     assert.equal(chronicle.length, length);
     assert.equal(chronicle.get("complete-extinction"), extinction);
 });
+
+test("first dormancy and reactivation events are recorded only once", () => {
+    const chronicle = new WorldChronicle();
+
+    const first = {
+        id: 17,
+        lineageId: 4,
+        generation: 2
+    };
+
+    const second = {
+        id: 18,
+        lineageId: 5,
+        generation: 3
+    };
+
+    chronicle.observeDormancy(first, 100);
+    chronicle.observeDormancy(second, 110);
+
+    chronicle.observeReactivation(first, 130);
+    chronicle.observeReactivation(second, 140);
+
+    const dormancy = chronicle.get("first-dormancy");
+    const reactivation = chronicle.get("first-reactivation");
+
+    assert.equal(chronicle.length, 2);
+
+    assert.equal(dormancy.tick, 100);
+    assert.equal(dormancy.data.organismId, 17);
+    assert.equal(dormancy.data.lineageId, 4);
+    assert.equal(dormancy.data.generation, 2);
+
+    assert.equal(reactivation.tick, 130);
+    assert.equal(reactivation.data.organismId, 17);
+    assert.equal(reactivation.data.lineageId, 4);
+
+    assert.ok(Object.isFrozen(dormancy));
+    assert.ok(Object.isFrozen(dormancy.data));
+    assert.ok(Object.isFrozen(reactivation));
+    assert.ok(Object.isFrozen(reactivation.data));
+});
+
+test("first reactivation may belong to a different organism from first dormancy", () => {
+    const chronicle = new WorldChronicle();
+
+    const first = {
+        id: 1,
+        lineageId: 1,
+        generation: 1
+    };
+
+    const second = {
+        id: 2,
+        lineageId: 2,
+        generation: 1
+    };
+
+    chronicle.observeDormancy(first, 100);
+    chronicle.observeDormancy(second, 110);
+    chronicle.observeReactivation(second, 140);
+
+    assert.equal(
+        chronicle.get("first-dormancy").data.organismId,
+        1
+    );
+
+    assert.equal(
+        chronicle.get("first-reactivation").data.organismId,
+        2
+    );
+
+    assert.equal(chronicle.length, 2);
+});

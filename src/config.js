@@ -49,6 +49,13 @@ export const CONFIG = {
         maximumDamage: 1
     },
 
+    dormancy: {
+        enabled: true,
+        energyThreshold: 0.25,
+        metabolicMultiplier: 0.1,
+        sensingInterval: 30
+    },
+
     organism: {
         initialEnergy: 100,
         maximumEnergy: 200,

@@ -89,6 +89,8 @@ An organism possesses:
 - Reproductive and feeding statistics.
 - A living or deceased state.
 
+Living organisms may occupy either an active or dormant physiological state. Physiological dormancy is reversible and does not constitute biological death.
+
 Each organism develops its own biological history through its interactions with the environment.
 
 Organisms do not possess consciousness, intelligence, planning capabilities or an explicit understanding of survival.
@@ -286,7 +288,7 @@ However, increased size also introduces additional metabolic expenditure.
 
 Energy expenditure is determined by several inherited biological characteristics.
 
-The energy cost per normal biological update is:
+The energy cost per normal active biological update is:
 
 $$
 C = M\left(\frac{B}{5.5}\right)+0.015S^2+0.0003P
@@ -330,6 +332,70 @@ Starvation is an irreversible biological event.
 
 No emergency energy allocation, automatic recovery or population protection mechanism is applied.
 
+### 6.6 Physiological dormancy
+
+Physiological dormancy is a reversible state of reduced biological activity introduced in Persistence (v1.3.0).
+
+The mechanism provides an alternative to continuous active metabolism during periods of limited resource availability.
+
+#### Configuration
+
+| Parameter | Default value |
+| --- | ---: |
+| Dormancy enabled | Yes |
+| Entry energy threshold | 25% of maximum energy |
+| Baseline metabolic multiplier | 0.10 |
+| Environmental sensing interval | 30 ticks |
+| Ageing multiplier | 1.00 |
+
+#### Dormancy entry
+
+An active organism becomes eligible for dormancy when both of the following conditions are satisfied:
+
+- Its energy reserve is at or below 25% of its maximum energy capacity.
+- No geometrically reachable food source is detectable within its inherited perception range.
+
+Dormancy is a physiological response rather than an inherited genetic characteristic.
+
+#### Dormant metabolism
+
+Dormant organisms do not move, feed or reproduce.
+
+Baseline metabolic expenditure is reduced according to:
+
+$$
+C_{\text{dormant}} = 0.10M\left(\frac{B}{5.5}\right)
+$$
+
+Periodic environmental sensing additionally incurs the normal perception energy cost on scheduled sensing ticks.
+
+All metabolic expenditure remains subject to the existing fuel substrate accounting mechanism.
+
+#### Reactivation
+
+Dormant organisms periodically assess their local environment for eligible food sources.
+
+Detection of eligible food permits reactivation, provided the organism survives the biological update and its associated expenditure.
+
+Reactivated organisms resume normal active biological updates on subsequent ticks.
+
+Detection of food does not guarantee successful consumption.
+
+An organism may experience multiple dormancy and reactivation episodes throughout its lifetime.
+
+#### Biological consequences
+
+Dormant organisms continue ageing and remain susceptible to starvation, toxicity and old-age mortality.
+
+They remain living members of their founding lineages and contribute to the total living population.
+
+Dormancy introduces a trade-off between reduced metabolic expenditure and the suspension of movement, feeding and reproductive activity.
+
+It does not create energy, restore depleted substrate, reverse death or guarantee evolutionary persistence.
+
+The mechanism was investigated in [EXP-006](../experiments/research/EXP-006/README.md).
+
+
 ## 7. Reproduction
 
 ### 7.1 Biological maturity
@@ -348,6 +414,7 @@ An organism must satisfy all of the following conditions:
 - It must have reached biological maturity.
 - Its energy reserve must meet the reproductive energy threshold.
 - Its stored assimilated substrate must cover the offspring's structural biomass, including any mutation in body size.
+- It must be physiologically active.
 
 The default reproductive energy threshold is 150.
 
@@ -770,31 +837,38 @@ For interpretation of the concentration scales, physiological readings and histo
 
 ```mermaid
 flowchart TD
-    A[Organism born] --> B[Inherited genome]
-    B --> C[Advance biological age]
-    C --> D{Lifespan reached?}
-    D -->|Yes| E[Death by old age]
-    D -->|No| F[Environmental perception]
-    F --> G[Movement]
-    G --> T[Environmental exposure]
-    T --> U{Fatal cellular damage?}
-    U -->|Yes| V[Death by toxicity]
-    U -->|No| H[Feeding opportunity]
-    V --> Q
-    H --> I[Metabolic expenditure]
-    I --> J{Energy depleted?}
-    J -->|Yes| K[Death by starvation]
-    J -->|No| L{Mature with sufficient energy and substrate?}
-    L -->|No| C
-    L -->|Yes| M{Reproductive assessment}
-    M -->|Unsuccessful| C
-    M -->|Successful| N[Reproductive energy cost]
-    N --> O[Inheritance and mutation]
-    O --> P[Create offspring]
-    P --> A
-    N --> C
-    E --> Q[Permanent genealogical record]
-    K --> Q
+    A[Birth and inherited genome] --> B[Advance biological age]
+    B --> C{Lifespan reached?}
+    C -->|Yes| D[Death]
+    C -->|No| E{Physiological state}
+
+    E -->|Active| F[Environmental perception]
+    F --> G{Low energy and no eligible food?}
+    G -->|Yes| H[Enter dormancy]
+    G -->|No| I[Active biological update]
+
+    E -->|Dormant| J[Dormant biological update]
+    H --> J
+
+    J --> K[Reduced metabolism and environmental exposure]
+    K --> L{Alive?}
+    L -->|No| D
+    L -->|Yes| M{Scheduled sensing detects eligible food?}
+    M -->|No| B
+    M -->|Yes| N[Reactivate]
+    N --> B
+
+    I --> O{Alive?}
+    O -->|No| D
+    O -->|Yes| P{Successful reproduction?}
+    P -->|No| B
+    P -->|Yes| Q[Inheritance and mutation]
+    Q --> A
+    Q --> B
+
+    D --> R[Permanent historical record]
+    D --> S[Necromass and decomposition]
+    S --> T[Nutrients, waste and toxins]
 ```
 
 The lifecycle continues until the organism experiences an irreversible biological death.
@@ -883,6 +957,10 @@ However, a reduction in founding lineage diversity does not necessarily represen
 
 Complete ecosystem extinction occurs when the living population reaches zero.
 
+Dormant organisms are included in the living population.
+
+An ecosystem containing dormant organisms but no active organisms has not become extinct. Biological and environmental advancement continues while at least one living organism remains.
+
 At this point:
 
 - Biological reproduction ceases.
@@ -918,6 +996,10 @@ Historical analytics allow observers to investigate:
 Significant biological events are separately recorded within the evolutionary chronicle.
 
 Historical observations describe the behaviour of the simulated ecosystem. They do not directly establish the causes of individual evolutionary outcomes.
+
+When physiological dormancy is enabled, historical observations additionally record active and dormant populations, dormant population share, cumulative dormancy entries, reactivations, dormant organism-ticks and dormant mortality by biological cause.
+
+Dormant population share is undefined following complete extinction.
 
 ## 15. Stochastic behaviour and reproducibility
 
@@ -972,6 +1054,8 @@ Its biological days, energy units and spatial measurements are simulation-specif
 Microbial provides an environment for investigating emergent computational behaviour under explicitly defined rules.
 
 It does not provide predictive biological, ecological or medical evidence.
+
+Physiological dormancy is represented as a reversible numerical state. It does not simulate molecular signalling, gene expression, endospore formation or cellular restructuring.
 
 ## 17. Further reading within Microbial
 

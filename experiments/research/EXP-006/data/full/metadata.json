@@ -1,0 +1,28 @@
+{
+    "experiment": "EXP-006",
+    "title": "Physiological dormancy",
+    "revision": "143a5a1c76bbc2207bc8fed8cf6824cf99931175",
+    "startedAt": "2026-12-19T23:36:07.821Z",
+    "node": "v24.22.3",
+    "platform": "win32",
+    "architecture": "x64",
+    "randomGenerator": "LCG32",
+    "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    "requestedDays": 220,
+    "conditions": {
+        "control": {
+            "dormancyEnabled": false
+        },
+        "dormancy": {
+            "dormancyEnabled": true
+        }
+    },
+    "primaryRuns": 10,
+    "diagnosticReplays": 5
+}

@@ -163,6 +163,67 @@ export const analyticsMarkup = `
             <p>Absolute deviation from the initial substrate budget, calculated using spatial reserves (substrate units).</p>
             <p>Latest absolute error: <strong id="ecology-conservationError">-</strong> substrate units.</p>
             <canvas id="conservation-chart" role="img" aria-label="Substrate conservation over elapsed biological days"></canvas>
+
+        </section>
+    </div>
+</section>
+
+<section class="analysis-workspace" id="dormancy-analytics" aria-labelledby="dormancy-title">
+    <header class="analysis-header">
+        <div>
+            <span class="section-eyebrow">Research &amp; observation</span>
+            <h2 id="dormancy-title">Physiological dormancy</h2>
+            <p>Observe dormancy, reactivation and biological persistence.</p>
+        </div>
+
+        <span class="analysis-status">Historical record</span>
+    </header>
+
+    <div class="analysis-summary">
+        <div class="stat">
+            <span>Peak sampled dormant population</span>
+            <strong id="dormancy-peakDormantPopulation">-</strong>
+        </div>
+
+        <div class="stat">
+            <span>Dormancy entries</span>
+            <strong id="dormancy-entries">-</strong>
+        </div>
+
+        <div class="stat">
+            <span>Reactivations</span>
+            <strong id="dormancy-reactivations">-</strong>
+        </div>
+
+        <div class="stat">
+            <span>Dormant deaths</span>
+            <strong id="dormancy-deaths">-</strong>
+        </div>
+    </div>
+
+    <div class="chart-grid">
+        <section class="panel chart-panel">
+            <h3>Population activity</h3>
+            <p>Active and dormant organisms within the living population.</p>
+            <canvas id="dormancy-population-chart" role="img" aria-label="Active and dormant populations over elapsed biological days"></canvas>
+        </section>
+
+        <section class="panel chart-panel">
+            <h3>Dormant population share</h3>
+            <p>Percentage of living organisms in dormancy. Extinction is recorded as a gap.</p>
+            <canvas id="dormancy-share-chart" role="img" aria-label="Dormant population percentage over elapsed biological days"></canvas>
+        </section>
+
+        <section class="panel chart-panel">
+            <h3>Physiological transitions</h3>
+            <p>Cumulative dormancy entries and successful reactivations, including repeated episodes.</p>
+            <canvas id="dormancy-transition-chart" role="img" aria-label="Cumulative dormancy entries and reactivations"></canvas>
+        </section>
+
+        <section class="panel chart-panel">
+            <h3>Dormant mortality</h3>
+            <p>Cumulative deaths occurring during dormancy, distinguished by biological cause.</p>
+            <canvas id="dormancy-mortality-chart" role="img" aria-label="Cumulative dormant mortality by cause"></canvas>
         </section>
     </div>
 </section>`;

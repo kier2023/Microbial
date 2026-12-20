@@ -8,7 +8,7 @@
 
   <p>An autonomous artificial life and evolutionary simulation.</p>
 
-  <img src="https://img.shields.io/badge/Release-1.2.1-80c9a3?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/Release-1.3.0-80c9a3?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/JavaScript-ES6%2B-c5af76?style=flat-square" alt="JavaScript">
   <img src="https://img.shields.io/badge/Rendering-HTML5%20Canvas-395b4d?style=flat-square" alt="Canvas">
   <img src="https://img.shields.io/badge/Dependencies-0-80c9a3?style=flat-square" alt="Zero dependencies">
@@ -233,6 +233,9 @@ The combined view above also reveals purple toxin hotspots produced by decomposi
 - Death through starvation, old age or accumulated cellular damage.
 - Permanent lineage extinction.
 - Complete ecosystem extinction.
+- Reversible physiological dormancy during resource scarcity.
+- Reduced dormant metabolism and periodic environmental sensing.
+- Food-dependent reactivation and continued biological ageing.
 
 ### Genetic inheritance
 
@@ -279,6 +282,9 @@ Select individual organisms to observe their biological characteristics, includi
 - Distance travelled.
 - Inherited genetic traits.
 - Genetic toxicity, local toxin exposure and cellular damage.
+- Active, dormant or deceased physiological status.
+- Current and cumulative dormancy duration.
+- Lifetime dormancy entries and reactivations.
 
 Deceased specimens remain inspectable after death, preserving their final biological statistics.
 
@@ -311,6 +317,15 @@ Observe evolutionary trends through the five foundational historical charts:
 
 The genetics workspace allows observers to examine changes in speed, size, metabolism, perception, fertility, lifespan and toxicity across the living population. A separate Environmental Ecology workspace contains nine charts tracking substrate stocks, recycling, toxin production and degradation, harmful coverage, peak concentration, cellular damage and conservation error. Mortality analytics identify toxicity deaths as a subset of all deaths.
 
+Persistence introduces a separate Physiological Dormancy workspace with four historical charts:
+
+- Active and dormant population dynamics.
+- Dormant population share.
+- Cumulative physiological transitions.
+- Dormant mortality by biological cause.
+
+Dormant organisms remain part of the living population. An ecosystem containing only dormant organisms continues advancing biological time.
+
 ### Evolutionary chronicle
 
 Significant biological events are automatically recorded in a chronological historical archive.
@@ -327,6 +342,8 @@ These include:
 - Population records.
 - Historical day milestones.
 - Complete extinction.
+- First physiological dormancy.
+- First reactivation.
 
 Every ecosystem develops its own unique history.
 
@@ -344,29 +361,41 @@ There are no tools for spawning organisms, modifying genomes or artificially sus
 
 ## Biological lifecycle
 
+
 ```mermaid
 flowchart TD
-    A[Birth] --> B[Inherited Genome]
-    B --> C[Environmental Perception]
-    C --> D[Movement]
-    D --> T[Environmental exposure]
-    T --> V{Fatal cellular damage?}
-    V -->|Yes| G
-    V -->|No| U[Feeding]
-    U --> E[Energy Consumption]
-    E --> F{Alive?}
-    F -->|No| G[Death]
-    F -->|Yes| H{Eligible for reproduction?}
-    H -->|No| C
-    H -->|Yes| I{Reproduction occurs?}
-    I -->|No| C
-    I -->|Yes| J[Genetic Inheritance and Mutation]
-    J --> K[New Organism]
-    J --> C
-    K --> B
-    G --> L[Permanent Historical Record]
-    G --> M[Necromass and decomposition]
-    M --> N[Recycled nutrients, waste and toxins]
+    A[Birth and inherited genome] --> B[Advance biological age]
+    B --> C{Lifespan reached?}
+    C -->|Yes| D[Death]
+    C -->|No| E{Physiological state}
+
+    E -->|Active| F[Environmental perception]
+    F --> G{Low energy and no eligible food?}
+    G -->|Yes| H[Enter dormancy]
+    G -->|No| I[Active biological update]
+
+    E -->|Dormant| J[Dormant biological update]
+    H --> J
+
+    J --> K[Reduced metabolism and environmental exposure]
+    K --> L{Alive?}
+    L -->|No| D
+    L -->|Yes| M{Scheduled sensing detects eligible food?}
+    M -->|No| B
+    M -->|Yes| N[Reactivate]
+    N --> B
+
+    I --> O{Alive?}
+    O -->|No| D
+    O -->|Yes| P{Successful reproduction?}
+    P -->|No| B
+    P -->|Yes| Q[Inheritance and mutation]
+    Q --> A
+    Q --> B
+
+    D --> R[Permanent historical record]
+    D --> S[Necromass and decomposition]
+    S --> T[Nutrients, waste and toxins]
 ```
 
 Every organism participates in a continuous biological lifecycle governed by its genome, available resources and the conditions of its environment.
@@ -493,11 +522,17 @@ Further methodology, verification results and limitations are available in the [
 
 ## Research archive
 
-Five formal investigations document baseline verification, ecosystem extinction, substrate fragmentation, local substrate aggregation and the spatial coupling of resource availability and environmental toxicity.
+Six formal investigations document baseline verification, ecosystem extinction, substrate fragmentation, local substrate aggregation, the spatial coupling of resource availability and environmental toxicity, and physiological dormancy.
 
 EXP-004 evaluated 20 matched random seed pairs across 40 ecosystem runs. Experimental aggregation increased mean ecosystem survival by 24.39%, although every ecosystem eventually became extinct.
 
 EXP-005 observed 20 seeded ecosystems and identified a consistent increase in the spatial concentration of food within harmful environmental regions preceding extinction. Exploratory diagnostics also identified starvation despite remaining food resources outside harmful cells.
+
+[EXP-006](./experiments/research/EXP-006/README.md) investigated physiological dormancy across five matched seed pairs. Mean observed ecosystem persistence increased by 16.89%, and two experimental ecosystems survived the complete 220-day observation horizon. Both retained a single living dormant organism.
+
+The surviving ecosystems were right-censored. Dormancy prolonged observed persistence but did not eliminate extinction or resolve all ecological constraints.
+
+![EXP-006 ecosystem persistence under physiological dormancy](./experiments/research/EXP-006/figures/ecosystem-persistence-under-physiological-dormancy.png)
 
 These findings support multiple potential ecological constraints without establishing a single definitive cause of extinction.
 
@@ -514,6 +549,7 @@ Introduced in Observation (v1.2.0), the Research Visualiser provides a dedicated
 - Export high-resolution PNG figures and CSV data.
 - Compare matched observational windows and spatial measurements.
 - Investigate individual-organism foraging and energy depletion.
+- Investigate physiological dormancy, reactivation and feeding outcomes.
 
 Research data is processed locally within the browser without modifying the biological engine or original experimental evidence.
 

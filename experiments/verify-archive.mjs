@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { verifySpatialArchive } from "./research/EXP-005/VerifyArchive.mjs";
+import { verifyDormancyArchive } from "./research/EXP-006/VerifyArchive.mjs";
 
 const revision = "b4b9f19136f704ecef2acae76e081e46d302b0dd";
 const tolerance = 1e-7;
@@ -676,4 +677,19 @@ console.log(
     `${spatial.pilotRuns} byte-identical pilot replays (${spatial.pilotObservations} observations), ` +
     `${spatial.comparableSeeds} matched seed comparisons, ` +
     `${spatial.foragingTicks} foraging ticks and ${spatial.figurePairs} figure/CSV pairs.`
+);
+
+// EXP-006 — Physiological dormancy and ecosystem persistence
+const dormancy = verifyDormancyArchive();
+
+console.log(
+    `Verified ${dormancy.runs} EXP-006 ecosystem runs, ` +
+    `${dormancy.observations} observations, ` +
+    `${dormancy.hashes} original hashes, ` +
+    `${dormancy.replays} matching diagnostic replays ` +
+    `(${dormancy.replayObservations} observations), ` +
+    `${dormancy.dormantEpisodes} dormant episodes, ` +
+    `${dormancy.activeEpisodes} reactivation episodes, ` +
+    `${dormancy.censoredRuns} censored runs and ` +
+    `${dormancy.figurePairs} figure/CSV pairs.`
 );

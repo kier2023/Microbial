@@ -2,6 +2,7 @@ import { CONFIG } from "../config.js";
 import { drawLineChart } from "../rendering/ChartRenderer.js";
 import { buildHistoricalSummary } from "./AnalyticsSummary.js";
 import { buildEnvironmentalCharts, buildEnvironmentalSummary } from "./EnvironmentalAnalytics.js";
+import { buildDormancyCharts, buildDormancySummary } from "./DormancyAnalytics.js";
 
 const GENETIC_TRAITS = Object.freeze({
     speed: "Mean inherited movement speed.",
@@ -112,8 +113,11 @@ export class Analytics {
         };
 
         this.environmentSummaryElements = Object.fromEntries(
-            ["nutrients", "toxins", "toxicityDeaths", "totalSubstrate", "conservationError"]
-                .map(key => [key, document.getElementById(`ecology-${key}`)])
+            ["nutrients", "toxins", "toxicityDeaths", "totalSubstrate", "conservationError"].map(key => [key, document.getElementById(`ecology-${key}`)])
+        );
+
+        this.dormancySummaryElements = Object.fromEntries(
+            ["peakDormantPopulation", "entries", "reactivations", "deaths"].map(key => [key, document.getElementById(`dormancy-${key}`)])
         );
 
         const ids = [
@@ -122,7 +126,8 @@ export class Analytics {
             "mortality-chart",
             "lineage-chart",
             "genetics-chart",
-            ...Object.keys(buildEnvironmentalCharts([]))
+            ...Object.keys(buildEnvironmentalCharts([])),
+            ...Object.keys(buildDormancyCharts([]))
         ];
 
         this.canvases = Object.fromEntries(
@@ -168,7 +173,8 @@ export class Analytics {
 
         this.chartOptions = {
             ...buildEcosystemCharts(history.snapshots),
-            ...buildEnvironmentalCharts(history.snapshots)
+            ...buildEnvironmentalCharts(history.snapshots),
+            ...buildDormancyCharts(history.snapshots)
         };
 
         this.chartOptions["genetics-chart"] = buildGeneticsChart(
@@ -178,6 +184,7 @@ export class Analytics {
 
         this.updateSummary();
         this.updateEnvironmentalSummary();
+        this.updateDormancySummary();
 
         this.scheduleRedraw();
     }
@@ -212,6 +219,20 @@ export class Analytics {
                 });
 
             const element = this.environmentSummaryElements[key];
+
+            if (element.textContent !== text) {
+                element.textContent = text;
+            }
+        }
+    }
+
+    updateDormancySummary() {
+        const summary = buildDormancySummary(this.history.snapshots);
+
+        for (const [key, value] of Object.entries(summary)) {
+            const text = value === null ? "-" : value.toLocaleString("en-GB");
+
+            const element = this.dormancySummaryElements[key];
 
             if (element.textContent !== text) {
                 element.textContent = text;

@@ -10,6 +10,8 @@ const CHRONICLE_FILTERS = Object.freeze({
         "genesis",
         "first-reproduction",
         "first-mutation",
+        "first-dormancy",
+        "first-reactivation",
         "first-death",
         "complete-extinction"
     ].includes(event.type),

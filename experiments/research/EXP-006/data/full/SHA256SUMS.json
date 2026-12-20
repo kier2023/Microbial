@@ -1,0 +1,70 @@
+[
+    {
+        "file": "metadata.json",
+        "sha256": "342cd6327c07e590f7d337fb446dc0df82edea631c4a54602be2f9365be0bfe9"
+    },
+    {
+        "file": "raw/seed-1-control.json",
+        "sha256": "d21a84361b625b14691bb0c4f40942063d2227f3c4ba7934675c48ba09426602"
+    },
+    {
+        "file": "raw/seed-1-dormancy.json",
+        "sha256": "139be579fc0717977a3a6ff4651c7c9b4f14b8344cd36e404e24dd6aeac3f86e"
+    },
+    {
+        "file": "raw/seed-1-diagnostics.json",
+        "sha256": "5da8bf0c7a391c1fadcbba0d82ecf11849e1d6a879c2bc015c464a44fffca45d"
+    },
+    {
+        "file": "raw/seed-2-control.json",
+        "sha256": "7cdf10708700796dbab64c4e96f6f26018560242569c0130034394a12ff1c6bc"
+    },
+    {
+        "file": "raw/seed-2-dormancy.json",
+        "sha256": "93041fabf714bc85071c2c74e4451637ff1fc4d90823f0bc8f2a9dc819959a6b"
+    },
+    {
+        "file": "raw/seed-2-diagnostics.json",
+        "sha256": "8f5435e99ff53feb84ea0e28629ab9ceddecba6a15d3b3d5b8da07abd3eb56e4"
+    },
+    {
+        "file": "raw/seed-3-control.json",
+        "sha256": "8bbca6e1059286d0d5477122cff57a60f5f23dd22034055e52073f9af8d1cd5d"
+    },
+    {
+        "file": "raw/seed-3-dormancy.json",
+        "sha256": "026233045fa8728df49f1ebdcc021d1e1648847bb4fc3a1edefb750c790f4d4e"
+    },
+    {
+        "file": "raw/seed-3-diagnostics.json",
+        "sha256": "5938968ceab015dc7d3ff85275a994d1c7731515613e3b9c4739ba22c3301bfd"
+    },
+    {
+        "file": "raw/seed-4-control.json",
+        "sha256": "8f28077e77e152c42883c4efe553239691735c10a3c7d46461801a353e697a65"
+    },
+    {
+        "file": "raw/seed-4-dormancy.json",
+        "sha256": "e6814fd7d455a5f510b5c7412e5c2c8bace31ed6602b74882bd918a2242c6709"
+    },
+    {
+        "file": "raw/seed-4-diagnostics.json",
+        "sha256": "8dd8f151291586f6833604bf5e1044f36154e655693ec149648034dc61ea6880"
+    },
+    {
+        "file": "raw/seed-5-control.json",
+        "sha256": "dd3c1053e1e76035f3170c0d410d4b4127970d3539c044edc7ff9ae9986f9a57"
+    },
+    {
+        "file": "raw/seed-5-dormancy.json",
+        "sha256": "696110583a6d0b2408320d885c993f876d3eebbab2077ea37cfeb62c07c793a3"
+    },
+    {
+        "file": "raw/seed-5-diagnostics.json",
+        "sha256": "7d3fee5081dca35055115b914e14f32bd95c8be9143e3a53a26c93387eabb423"
+    },
+    {
+        "file": "summary.json",
+        "sha256": "78cdc74ae4f231e7cf6b32253046fc8de04167c918d5800dd88a8fdec4e5d10f"
+    }
+]
