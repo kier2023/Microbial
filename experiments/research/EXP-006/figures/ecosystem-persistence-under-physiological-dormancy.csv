@@ -1,0 +1,12 @@
+"series","group","field","x","y","censored"
+"control","control","survivalPercent",0,100,0
+"control","control","survivalPercent",166.34333333333333,80,0
+"control","control","survivalPercent",169.90333333333334,60.00000000000001,0
+"control","control","survivalPercent",170.69666666666666,40.00000000000001,0
+"control","control","survivalPercent",175.08666666666667,20.000000000000004,0
+"control","control","survivalPercent",177.11333333333334,0,0
+"experimental","experimental","survivalPercent",0,100,0
+"experimental","experimental","survivalPercent",184.22,80,0
+"experimental","experimental","survivalPercent",188.10333333333332,60.00000000000001,0
+"experimental","experimental","survivalPercent",191.92,40.00000000000001,0
+"experimental","experimental","survivalPercent",220,40.00000000000001,2
