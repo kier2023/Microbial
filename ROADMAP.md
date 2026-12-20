@@ -16,14 +16,7 @@ I would love the community to help shape those directions. This roadmap is an op
 
 ## Where we are today
 
-| Release | Focus |
-| --- | --- |
-| [Observation — 1.2.1](./CHANGELOG.md#121--2026-12-18) | Spatial ecological research, observational visualisation and expanded evidence verification |
-| [Observation — 1.2.0](./CHANGELOG.md#120--2026-12-18) | Scientific research visualisation, controlled experimental comparisons, evidence exports and biological integrity improvements |
-| [Genesis — 1.0.0](./CHANGELOG.md#100--2026-12-15) | Autonomous organisms, inheritance, mutation, competition, genealogy and historical observation |
-| [Adaptation — 1.1.0](./CHANGELOG.md#110--2026-12-16) | Finite substrate, spatial nutrient cycling, decomposition, environmental toxicology and ecology analytics |
-
-The [changelog](./CHANGELOG.md) records what has actually been developed and released.
+Microbial supports autonomous artificial organisms, finite spatial resources, environmental toxicity, physiological dormancy, historical observation and open computational research. The [changelog](./CHANGELOG.md) records released changes; [issues](https://github.com/kier2023/Microbial/issues) track specific proposals and investigations.
 
 ## Ideas worth exploring
 

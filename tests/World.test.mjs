@@ -335,3 +335,109 @@ test("identical seeds reproduce dormancy-enabled ecosystem observations", (t) =>
         second.genealogy.getAll()
     );
 });
+
+test("prevented reactivations remain accounted for following organism mortality", (t) => {
+    const world = createDormancyWorld(t);
+
+    const previous = CONFIG.dormancy.toxicityAwareReactivation;
+
+    CONFIG.dormancy.toxicityAwareReactivation = true;
+
+    t.after(() => {
+        CONFIG.dormancy.toxicityAwareReactivation = previous;
+    });
+
+    assert.equal(world.totalPreventedReactivations, 0);
+
+    world.step();
+
+    const organism = world.organisms[0];
+
+    const food = world.spawnFood();
+
+    assert.ok(food);
+
+    food.x = organism.x < world.width / 2 ? organism.x + 20 : organism.x - 20;
+
+    food.y = organism.y;
+
+    t.mock.method(world.environment, "getToxinsAt", (x, y) => {
+        return x === food.x && y === food.y ? CONFIG.toxicology.exposureThreshold * 2 : 0;
+    });
+
+    advanceWorld(world, CONFIG.dormancy.sensingInterval * 3);
+
+    assert.equal(world.population, 1);
+    assert.equal(world.dormantPopulation, 1);
+    assert.equal(world.totalDormancyEntries, 1);
+    assert.equal(world.totalReactivations, 0);
+    assert.equal(world.totalPreventedReactivations, 3);
+    assert.equal(organism.preventedReactivations, 3);
+
+    assertDormancyAccounting(world.history.record(world));
+
+    organism.age = Math.ceil(organism.lifespan) - 1;
+
+    world.step();
+
+    assert.equal(world.extinct, true);
+    assert.equal(world.totalDormantDeaths, 1);
+    assert.equal(world.totalPreventedReactivations, 3);
+    assert.equal(world.organisms.length, 0);
+
+    assertDormancyAccounting(world.history.latest);
+});
+
+test("toxicity-aware ecosystems preserve conservation and deterministic reproducibility", (t) => {
+    enableDormancy(t);
+
+    const previous = CONFIG.dormancy.toxicityAwareReactivation;
+
+    CONFIG.dormancy.toxicityAwareReactivation = true;
+
+    t.after(() => {
+        CONFIG.dormancy.toxicityAwareReactivation = previous;
+    });
+
+    let random = createSeededRandom(42);
+
+    t.mock.method(Math, "random", () => random());
+
+    const duration = CONFIG.world.ticksPerDay * 10;
+
+    const first = new World();
+
+    advanceWorld(first, duration);
+
+    random = createSeededRandom(42);
+
+    const second = new World();
+
+    advanceWorld(second, duration);
+
+    assert.equal(first.tick, second.tick);
+
+    assert.equal(
+        first.totalPreventedReactivations,
+        second.totalPreventedReactivations
+    );
+
+    assert.deepEqual(
+        first.history.snapshots,
+        second.history.snapshots
+    );
+
+    assert.deepEqual(
+        first.genealogy.getAll(),
+        second.genealogy.getAll()
+    );
+
+    for (const snapshot of first.history.snapshots) {
+        assertDormancyAccounting(snapshot);
+
+        assert.equal(
+            snapshot.population,
+            snapshot.births - snapshot.deaths
+        );
+    }
+});

@@ -1,0 +1,48 @@
+{
+    "experiment": "EXP-007",
+    "title": "Environmental toxicity and physiological reactivation",
+    "revision": "842b23103f556c0022967c133c6e6fa686df9cde",
+    "startedAt": "2026-12-20T20:40:20.270Z",
+    "node": "v24.22.3",
+    "platform": "win32",
+    "architecture": "x64",
+    "randomGenerator": "LCG32",
+    "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+    ],
+    "requestedDays": 220,
+    "conditions": {
+        "control": {
+            "dormancyEnabled": true,
+            "toxicityAwareReactivation": false
+        },
+        "toxicity-aware": {
+            "dormancyEnabled": true,
+            "toxicityAwareReactivation": true
+        }
+    },
+    "primaryRuns": 40,
+    "verificationReplays": 2,
+    "verificationReplaySeeds": [
+        1
+    ]
+}

@@ -36,6 +36,7 @@ export class Organism {
         this.totalDormancyTicks = 0;
         this.dormancyEntries = 0;
         this.reactivations = 0;
+        this.preventedReactivations = 0;
         this.diedDormant = false;
 
         this.offspringCount = 0;
@@ -269,7 +270,7 @@ export class Organism {
     }
 
     #updateDormant(world, entering = false) {
-        const { metabolicMultiplier, sensingInterval } = CONFIG.dormancy;
+        const { metabolicMultiplier, sensingInterval, toxicityAwareReactivation } = CONFIG.dormancy;
 
         const shouldSense = !entering && this.dormancyTicks % sensingInterval === 0;
 
@@ -293,6 +294,18 @@ export class Organism {
         this.metabolise(maintenanceCost + perceptionCost, world);
 
         if (this.alive && target) {
+            if (toxicityAwareReactivation) {
+                const targetToxicity = world.environment.getToxinsAt(
+                    target.x,
+                    target.y
+                );
+
+                if (targetToxicity > CONFIG.toxicology.exposureThreshold) {
+                    this.preventedReactivations++;
+                    return;
+                }
+            }
+
             this.#dormant = false;
             this.dormancyTicks = 0;
             this.reactivations++;

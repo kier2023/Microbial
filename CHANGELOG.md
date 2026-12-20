@@ -26,6 +26,17 @@ The biological implications of a change may be documented separately from its so
 
 Changes that alter evolutionary behaviour will be explicitly identified where appropriate.
 
+## [1.3.1] — 2026-12-20
+
+**Release designation:** Persistence — research and maintenance update
+
+- Added optional toxicity-aware reactivation and cumulative accounting for denied sensing opportunities. It remains disabled by default; default biological behaviour is unchanged.
+- Added support for reactivation analysis datasets in the Research Visualiser.
+- Extended regression coverage and completed [EXP-007](./experiments/research/EXP-007/README.md), including original evidence, analysis and figure exports. Findings are preserved in the research report.
+- Consolidated standing documentation, indexed its authoritative guides and archived historical benchmarks and verification records.
+
+The author's final local regression run passed all 231 tests; archive verification and dedicated EXP-007 analysis completed successfully. See [historical verification](./docs/archive/VERIFICATION-HISTORY.md) for the recorded scope and limitations.
+
 ## [1.3.0] — 2026-12-20
 
 **Release designation:** Persistence
