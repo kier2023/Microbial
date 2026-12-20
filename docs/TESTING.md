@@ -466,6 +466,31 @@ The archive verifier does not execute the biological engine or independently aut
 
 The recorded execution duration is not a performance benchmark.
 
+## 13.2 Persistence v1.3.1 — research and maintenance verification
+
+Eight regression tests were added for toxicity-aware reactivation: six organism-level tests and two world-level tests. They cover disabled behaviour, harmful targets, the inclusive threshold boundary, scheduled denial counting, later reactivation when toxicity subsides, starvation during sensing, retention of counters after mortality, conservation and deterministic reproducibility.
+
+| Check | Recorded result |
+| --- | --- |
+| Automated regression tests during implementation | 231 passed, 0 failed |
+| EXP-007 original evidence hashes | 44 verified by the dedicated analysis script |
+| Matched genesis | 20 pairs |
+| Verification replays | 2 matching (seed 1, both conditions) |
+| Figure CSV comparison | 5 files, 95 numerical rows matched derived analysis |
+| Maximum substrate and toxin accounting error | Below 10⁻⁷ across both conditions |
+
+Final regression execution after the visualiser patch and browser acceptance remain to be confirmed during release review. The figure CSV comparison does not validate rendered pixels.
+
+Verify and recompute EXP-007 separately from the existing EXP-001–006 archive checker:
+
+```sh
+node --test
+node experiments/verify-archive.mjs
+node experiments/research/EXP-007/analyse.mjs
+```
+
+See [EXP-007](../experiments/research/EXP-007/README.md) for its protocol, evidence, reproduction procedure and limitations.
+
 ## 14. Related documentation
 
 - [Biological model](./BIOLOGY.md)
