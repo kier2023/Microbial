@@ -75,6 +75,8 @@ flowchart TD
 
 ## 5. Regression coverage
 
+The following table records the historical Adaptation component-level regression baseline. Subsequent releases extend this coverage.
+
 | Test suite | Tests | Primary responsibility |
 | --- | ---: | --- |
 | Genome | 18 | Genetic inheritance and mutation |
@@ -162,6 +164,24 @@ Historical verification includes:
 - Chronological event ordering.
 - Evolutionary milestones.
 - Terminal extinction observations.
+
+### 5.6 Physiological dormancy
+
+Persistence extends regression coverage to verify:
+
+- Dormancy entry and reactivation eligibility.
+- Disabled-dormancy compatibility.
+- Dormant metabolic expenditure and substrate accounting.
+- Suppression of dormant movement, feeding and reproduction.
+- Scheduled environmental sensing.
+- Continued ageing and susceptibility to biological mortality.
+- Repeated physiological transitions.
+- Living population and dormancy transition accounting.
+- Immutable physiological historical observations.
+- Deterministic seeded ecosystem reproduction.
+- Dormancy analytics, missing observations and chronicle milestones.
+- Research analysis and visualiser dataset imports.
+- Correct treatment of right-censored observations.
 
 ## 6. Deterministic experimentation
 
@@ -421,6 +441,30 @@ The browser acceptance result is author-confirmed; individual browser
 versions and check-by-check results were not supplied. The author also
 confirmed completion of visual inspection of the GitHub research charts.
 See the [changelog](../CHANGELOG.md) for release scope and limitations.
+
+## 13.1 Persistence release acceptance
+
+The Persistence acceptance run on 20 December 2026 recorded:
+
+| Check | Recorded result |
+| --- | --- |
+| Automated tests | 223 passed |
+| Failed tests | 0 |
+| Cancelled tests | 0 |
+| Skipped tests | 0 |
+| Todo tests | 0 |
+| Execution duration | 3840.9879 ms |
+| Research archive verification | EXP-001 through EXP-006 passed |
+| EXP-006 original evidence hashes | 17 verified |
+| EXP-006 diagnostic replays | 5 matching replays |
+| EXP-006 figure/CSV pairs | 7 verified |
+| Browser acceptance | Completed by the author |
+
+EXP-006 archive verification additionally recomputes derived analysis, checks physiological accounting and compares exported numerical figure observations against archived evidence.
+
+The archive verifier does not execute the biological engine or independently authenticate original experimental execution.
+
+The recorded execution duration is not a performance benchmark.
 
 ## 14. Related documentation
 

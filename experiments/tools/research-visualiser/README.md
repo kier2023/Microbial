@@ -25,10 +25,15 @@ Choose or drop a JSON file (maximum 30 MiB). The supported formats are:
 | EXP-005 spatial analysis (schema version 1) | Matched observation windows, seed-level changes, terminal observations |
 | EXP-005 individual spatial seed evidence | Historical spatial observations |
 | EXP-005 exploratory foraging diagnostic replay | Per-tick foraging trace, survivor energy including the terminal state |
+| EXP-006 physiological dormancy analysis (schema version 1) | Matched experimental comparisons, survival curves, physiological episode outcomes and seed-level historical population activity |
 
 In the EXP-004 research checkout, import [the full summary](../../research/EXP-004/data/full/summary.json) for cross-seed comparisons, or a `seed-*.json` file from the same directory for biological time series. The tool validates experimental identities, survival differences and chronological observations. Nested scalar fields are exposed using dot-separated names.
 
 For EXP-005, import [the derived analysis](../../research/EXP-005/data/analysis.json), any individual seed file under `data/full/raw/`, or [the exploratory seed-15 diagnostic](../../research/EXP-005/data/seed-15-diagnostics.json). These are observational datasets, not treatment groups. The import checks the documented schema, spatial counts and measurements, observation order, replay verification metadata and matched-window differences. It does not independently re-run the engine or verify source checksums; use the research archive verification procedure for evidence integrity.
+
+For EXP-006, import [the derived dormancy analysis](../../research/EXP-006/data/analysis.json).
+
+The fourteen available datasets include paired comparisons, individual experimental runs, Kaplan–Meier survival curves, physiological episode outcomes and matched or physiological historical observations for each of the five experimental seeds.
 
 Metadata files, arbitrary JSON structures and standalone diagnostic arrays without the supported replay envelope are not accepted as chart datasets.
 
@@ -53,6 +58,9 @@ Metadata files, arbitrary JSON structures and standalone diagnostic arrays witho
 | Observational seed changes | Seed-level window changes; `seed` vs `change.enrichmentDifference`; no grouping |
 | Spatial time series | Historical spatial observations; `elapsedDays` vs `spatial.harmfulFoodPercent` and `spatial.harmfulCoveragePercent` |
 | Foraging and energy | Foraging trace; `day` vs `nearestFoodDistance` and `perception`; or survivor energy; `day` vs `energy` |
+| Physiological activity | Physiological activity dataset; `elapsedDays` vs `snapshot.dormancy.activePopulation` and `snapshot.dormancy.dormantPopulation` |
+| Reactivation feeding outcomes | Physiological episode outcomes; `seed` vs `fedEpisodes` and `unfedEpisodes` |
+| Unfed metabolic expenditure | Physiological episode outcomes; `seed` vs `meanUnfedEnergySpent` |
 
 Line, step and bar charts reject duplicate X values within a series; box plots aggregate repeated categorical X values, and scatter plots permit repeated numerical X values. Missing numerical observations are represented as gaps or excluded from the relevant calculation, not replaced with zero.
 
@@ -63,6 +71,7 @@ Line, step and bar charts reject duplicate X values within a series; box plots a
 - **Matched comparisons:** A line connects only a numerical control and experimental outcome with the same seed. Signed differences are experimental minus control. Incomplete numerical pairs are retained in the table and CSV but omitted from the plot; duplicate identities are rejected.
 - **Observational windows:** The EXP-005 analysis already computes the earlier and later extinction-aligned windows, excluding the terminal observation. Each plotted value is a seed-level window mean; the signed difference is later minus earlier. Non-comparable seeds are excluded from the window dataset but retained in seed-level changes (null outcomes) and terminal observations. Valid-observation counts are exposed alongside means. Spatial enrichment difference is in percentage points, not percent change; ratio values can be undefined when harmful coverage is zero.
 - **Exploratory trace:** Each foraging row is a pre-step observation. The separate energy dataset appends the actual final post-step energy at the terminal tick (300 ticks per biological day for EXP-005). No interpolation or synthetic final foraging observation is introduced.
+- **Physiological episodes:** Feeding success is calculated using completed reactivation episodes. Censored episodes are reported separately. Episode counts describe repeated biological transitions and must not be interpreted as independent ecosystem replicates.
 
 Censored observation times are not completed extinction lifetimes. Box plots of completed durations and paired differences, and paired plots of completed durations or extinction ticks, reject relevant censored observations; use survival curves for experimental datasets with censored runs instead. Other generic charts can display observed run durations, but these must not be interpreted as uncensored extinction times. The visualiser provides descriptive figures, not hypothesis tests, confidence intervals or causal attribution.
 

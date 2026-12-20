@@ -26,6 +26,72 @@ The biological implications of a change may be documented separately from its so
 
 Changes that alter evolutionary behaviour will be explicitly identified where appropriate.
 
+## [1.3.0] — 2026-12-20
+
+**Release designation:** Persistence
+
+Persistence introduces reversible physiological dormancy, allowing organisms to temporarily reduce biological activity when available energy is low and detectable food is absent.
+
+This release changes the biological behaviour of the production engine.
+
+### Added — Physiological dormancy
+
+- Introduced active and dormant physiological states.
+- Enabled dormancy entry in response to low energy reserves and the absence of detectable, geometrically reachable food.
+- Reduced dormant baseline metabolic expenditure to 10% of its normal value.
+- Introduced periodic environmental sensing and food-dependent reactivation.
+- Prevented movement, feeding and reproduction during dormancy.
+- Preserved biological ageing, toxicity exposure and irreversible mortality.
+- Maintained existing fuel substrate and environmental accounting.
+- Enabled physiological dormancy by default.
+
+### Added — Observation and historical analytics
+
+- Introduced a distinct visual representation of dormant organisms.
+- Added active and dormant population counts to the world overview.
+- Extended specimen inspection with physiological state and dormancy statistics.
+- Introduced four historical dormancy charts covering population activity, dormant population share, physiological transitions and dormant mortality.
+- Recorded the first dormancy and first reactivation within the evolutionary chronicle.
+- Preserved dormant organisms as living members of their founding lineages.
+
+### Added — Scientific research
+
+- Completed EXP-006 using five matched seed pairs across ten primary ecosystem runs.
+- Performed five matching instrumented diagnostic replays.
+- Recorded 17,804 dormancy episodes and 16,949 reactivation episodes.
+- Investigated feeding outcomes and metabolic expenditure following reactivation.
+- Published seven research figures and corresponding CSV datasets.
+- Preserved original experimental evidence and reproducible statistical analysis.
+
+### Improved — Research Visualiser and verification
+
+- Added support for EXP-006 physiological dormancy analysis.
+- Introduced fourteen research datasets covering experimental comparisons, survival, physiological outcomes and historical population activity.
+- Extended regression coverage for dormancy, historical accounting, analytics and research data imports.
+- Extended research archive verification to include EXP-006 original evidence, derived analysis, diagnostic replays and figure data.
+
+### Experimental findings
+
+Mean observed ecosystem persistence increased from 171.83 to 200.85 biological days, an improvement of 29.02 days (16.89%) within the 220-day observation horizon.
+
+All five matched experimental ecosystems demonstrated increased observed persistence.
+
+Two experimental ecosystems remained alive at the observation limit, each containing a single dormant organism. These ecosystems were right-censored rather than recorded as extinct.
+
+Three experimental ecosystems nevertheless became extinct despite remaining environmental resources.
+
+Approximately 40.70% of completed reactivation episodes ended without food consumption, identifying a measurable energetic cost associated with unsuccessful reactivation.
+
+### Verification and limitations
+
+All 223 automated regression tests and the expanded research archive verification passed.
+
+Physiological dormancy does not prevent ageing, guarantee survival or restore extinct ecosystems.
+
+The experimental cohort is limited to five matched seed pairs, and two experimental durations are right-censored. The results do not establish indefinite survival, statistical significance or equivalent behaviour in natural microorganisms.
+
+See [EXP-006](./experiments/research/EXP-006/README.md) for the original protocol, experimental evidence, research figures and scientific limitations.
+
 ## [1.2.1] — 2026-12-18
 
 **Release designation:** Observation (maintenance)
