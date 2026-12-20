@@ -14,6 +14,7 @@ Experiments are reproducible observations of an artificial biological model, not
 | [EXP-004](research/EXP-004/README.md) | Controlled substrate aggregation, 20 matched seed pairs | Mean survival increased by 24.39%; all ecosystems eventually became extinct |
 | [EXP-005](research/EXP-005/README.md) | Observational spatial coupling of food and toxicity, 20 seeds | Mean pre-extinction enrichment increased by 39.27 percentage points in the cohort; causal attribution unresolved |
 | [EXP-006](research/EXP-006/README.md) | Controlled physiological dormancy, five matched seed pairs | Mean observed persistence increased by 16.89%; two experimental ecosystems survived the 220-day observation limit |
+| [EXP-007](research/EXP-007/README.md) | Controlled toxicity-aware reactivation, 20 matched seed pairs | Primary unfed share increased by 0.13 percentage points; mean observed persistence increased by 3.66% within 220 days; five runs right-censored |
 
 ![Observed environmental deterioration](research/EXP-002/figures/substrate.svg)
 
@@ -26,6 +27,8 @@ Original experimental evidence is preserved without modification.
 - EXP-004 preserves pilot and full experimental evidence under `data/pilot/` and `data/full/`, including execution metadata, paired summaries and individual observations.
 - EXP-005 preserves original pilot and full spatial observations, provenance, summaries and SHA-256 manifests. Derived window analysis, exploratory replay diagnostics, PNG figures and corresponding CSV data are separate from original evidence.
 - EXP-006 preserves ten primary ecosystem runs, five instrumented diagnostic replays, execution metadata, matched summaries and a SHA-256 manifest under `data/full/`. Derived statistical analysis and seven PNG/CSV figure pairs are maintained separately.
+
+- EXP-007 preserves 40 primary runs, two uninstrumented verification replays, execution metadata, matched summaries and 44 original evidence hashes under `data/full/`. The derived analysis and five PNG/CSV figure pairs are separate.
 
 Derived diagnostic analyses and research figures are maintained separately from original experimental evidence. Figures may use SVG or PNG formats.
 
@@ -44,6 +47,8 @@ EXP-004 verification additionally checks food-formation accounting, pre-interven
 EXP-005 verification checks all 27 original evidence hashes, 20 recorded spatial runs, three byte-identical pilot replays, spatial and biological accounting, recomputed extinction-aligned analysis, source-linked diagnostic consistency, exported CSV values and PNG signatures/dimensions.
 
 EXP-006 verification checks all 17 original evidence hashes, ten primary ecosystem runs, five matching diagnostic replays, population and substrate accounting, physiological transition accounting, recomputed statistical analysis and seven figure/CSV pairs.
+
+EXP-007 currently uses its own evidence verification and analysis procedure: `node experiments/research/EXP-007/analyse.mjs`. See the [experiment report](research/EXP-007/README.md) for independent reproduction instructions. It is not yet included in the general archive checker.
 
 The checker does not run the biological engine or independently establish the authenticity of the original observations or rendered figure pixels. The individual experiment report gives instructions for deterministic replays.
 
