@@ -1,0 +1,13 @@
+"series","group","field","x","y"
+"control","control","deaths","dormant: starvation",582
+"control","control","deaths","dormant: old age",1598
+"control","control","deaths","dormant: toxicity",1074
+"control","control","deaths","post-reactivation: starvation",493
+"control","control","deaths","post-reactivation: old age",980
+"control","control","deaths","post-reactivation: toxicity",1839
+"experimental","experimental","deaths","dormant: starvation",726
+"experimental","experimental","deaths","dormant: old age",1862
+"experimental","experimental","deaths","dormant: toxicity",1267
+"experimental","experimental","deaths","post-reactivation: starvation",523
+"experimental","experimental","deaths","post-reactivation: old age",1037
+"experimental","experimental","deaths","post-reactivation: toxicity",1320
