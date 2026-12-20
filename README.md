@@ -8,7 +8,7 @@
 
   <p>An autonomous artificial life and evolutionary simulation.</p>
 
-  <img src="https://img.shields.io/badge/Release-1.3.0-80c9a3?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/Release-1.3.1-80c9a3?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/JavaScript-ES6%2B-c5af76?style=flat-square" alt="JavaScript">
   <img src="https://img.shields.io/badge/Rendering-HTML5%20Canvas-395b4d?style=flat-square" alt="Canvas">
   <img src="https://img.shields.io/badge/Dependencies-0-80c9a3?style=flat-square" alt="Zero dependencies">
@@ -522,7 +522,7 @@ Further methodology, verification results and limitations are available in the [
 
 ## Research archive
 
-Six formal investigations document baseline verification, ecosystem extinction, substrate fragmentation, local substrate aggregation, the spatial coupling of resource availability and environmental toxicity, and physiological dormancy.
+Seven formal investigations document baseline verification, ecosystem extinction, substrate fragmentation, local substrate aggregation, the spatial coupling of resource availability and environmental toxicity, physiological dormancy, and toxicity-aware physiological reactivation.
 
 EXP-004 evaluated 20 matched random seed pairs across 40 ecosystem runs. Experimental aggregation increased mean ecosystem survival by 24.39%, although every ecosystem eventually became extinct.
 
@@ -533,6 +533,8 @@ EXP-005 observed 20 seeded ecosystems and identified a consistent increase in th
 The surviving ecosystems were right-censored. Dormancy prolonged observed persistence but did not eliminate extinction or resolve all ecological constraints.
 
 ![EXP-006 ecosystem persistence under physiological dormancy](./experiments/research/EXP-006/figures/ecosystem-persistence-under-physiological-dormancy.png)
+
+[EXP-007](./experiments/research/EXP-007/README.md) compared toxicity-aware reactivation against ordinary food-dependent reactivation across 20 matched seed pairs. Mean observed persistence increased by 3.66% within 220 days, but the primary mean seed-level unfed reactivation share increased from 38.60% to 38.73%. Recorded post-reactivation toxicity deaths fell while dormant mortality increased. The experimental gate remains disabled by default.
 
 These findings support multiple potential ecological constraints without establishing a single definitive cause of extinction.
 
