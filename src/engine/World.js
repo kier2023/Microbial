@@ -31,6 +31,7 @@ export class World {
 
         this.totalDormancyEntries = 0;
         this.totalReactivations = 0;
+        this.totalPreventedReactivations = 0;
         this.totalDormancyTicks = 0;
         this.totalDormantDeaths = 0;
 
@@ -327,12 +328,14 @@ export class World {
 
             const previousEntries = organism.dormancyEntries;
             const previousReactivations = organism.reactivations;
+            const previousPreventedReactivations = organism.preventedReactivations;
             const previousDormancyTicks = organism.totalDormancyTicks;
 
             organism.update(this);
 
             this.totalDormancyEntries += organism.dormancyEntries - previousEntries;
             this.totalReactivations += organism.reactivations - previousReactivations;
+            this.totalPreventedReactivations += organism.preventedReactivations - previousPreventedReactivations;
             this.totalDormancyTicks += organism.totalDormancyTicks - previousDormancyTicks;
 
             if (organism.dormancyEntries > previousEntries) {

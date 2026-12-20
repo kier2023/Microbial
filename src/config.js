@@ -53,7 +53,8 @@ export const CONFIG = {
         enabled: true,
         energyThreshold: 0.25,
         metabolicMultiplier: 0.1,
-        sensingInterval: 30
+        sensingInterval: 30,
+        toxicityAwareReactivation: false
     },
 
     organism: {

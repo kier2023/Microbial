@@ -1,4 +1,3 @@
-
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -17,13 +16,16 @@ function assertApproximatelyEqual(actual, expected) {
     );
 }
 
-function createExperiment(t, energy = 50, enabled = true) {
+function createExperiment(t, energy = 50, enabled = true, toxicityAwareReactivation = false) {
     const previousEnabled = CONFIG.dormancy.enabled;
+    const previousToxicityAwareReactivation = CONFIG.dormancy.toxicityAwareReactivation;
 
     CONFIG.dormancy.enabled = enabled;
+    CONFIG.dormancy.toxicityAwareReactivation = toxicityAwareReactivation;
 
     t.after(() => {
         CONFIG.dormancy.enabled = previousEnabled;
+        CONFIG.dormancy.toxicityAwareReactivation = previousToxicityAwareReactivation;
     });
 
     const genome = new Genome({
@@ -343,4 +345,137 @@ test("deceased dormant organisms cannot reactivate", (t) => {
     assert.equal(organism.age, age);
     assert.equal(organism.totalDormancyTicks, duration);
     assert.equal(world.food.length, 1);
+});
+
+test("disabled toxicity-aware reactivation permits reactivation towards harmful food", (t) => {
+    const { organism, world } = createExperiment(t);
+
+    organism.update(world);
+
+    world.food.push(new Food(140, 100));
+    world.environment.depositToxins(140, 100, 1);
+
+    for (let i = 0; i < CONFIG.dormancy.sensingInterval; i++) {
+        organism.update(world);
+    }
+
+    assert.equal(organism.active, true);
+    assert.equal(organism.reactivations, 1);
+    assert.equal(organism.preventedReactivations, 0);
+});
+
+test("toxicity-aware reactivation prevents reactivation towards harmful food", (t) => {
+    const { organism, world } = createExperiment(t, 50, true, true);
+
+    organism.update(world);
+
+    world.food.push(new Food(140, 100));
+    world.environment.depositToxins(140, 100, 1);
+
+    for (let i = 0; i < CONFIG.dormancy.sensingInterval; i++) {
+        organism.update(world);
+    }
+
+    assert.equal(organism.alive, true);
+    assert.equal(organism.dormant, true);
+    assert.equal(organism.reactivations, 0);
+    assert.equal(organism.preventedReactivations, 1);
+    assert.equal(organism.dormancyTicks, 31);
+    assert.equal(organism.age, 31);
+    assert.equal(organism.foodConsumed, 0);
+    assert.equal(organism.distanceTravelled, 0);
+
+    assertApproximatelyEqual(organism.energy, 49.636);
+});
+
+test("toxicity-aware reactivation permits food at or below the exposure threshold", (t) => {
+    const { organism, world } = createExperiment(t, 50, true, true);
+
+    organism.update(world);
+
+    world.food.push(new Food(140, 100));
+
+    t.mock.method(world.environment, "getToxinsAt", (x, y) => {
+        return x === 140 && y === 100 ? CONFIG.toxicology.exposureThreshold : 0;
+    });
+
+    for (let i = 0; i < CONFIG.dormancy.sensingInterval; i++) {
+        organism.update(world);
+    }
+
+    assert.equal(organism.active, true);
+    assert.equal(organism.reactivations, 1);
+    assert.equal(organism.preventedReactivations, 0);
+});
+
+test("prevented reactivations are counted once per scheduled sensing opportunity", (t) => {
+    const { organism, world } = createExperiment(t, 50, true, true);
+
+    organism.update(world);
+
+    world.food.push(new Food(140, 100));
+    world.environment.depositToxins(140, 100, 1);
+
+    for (let i = 0; i < CONFIG.dormancy.sensingInterval * 3; i++) {
+        organism.update(world);
+    }
+
+    assert.equal(organism.dormant, true);
+    assert.equal(organism.dormancyEntries, 1);
+    assert.equal(organism.reactivations, 0);
+    assert.equal(organism.preventedReactivations, 3);
+});
+
+test("dormant organisms may reactivate when target toxicity subsides", (t) => {
+    const { organism, world } = createExperiment(t, 50, true, true);
+
+    organism.update(world);
+
+    world.food.push(new Food(140, 100));
+
+    let targetToxicity = CONFIG.toxicology.exposureThreshold * 2;
+
+    t.mock.method(world.environment, "getToxinsAt", (x, y) => {
+        return x === 140 && y === 100 ? targetToxicity : 0;
+    });
+
+    for (let i = 0; i < CONFIG.dormancy.sensingInterval; i++) {
+        organism.update(world);
+    }
+
+    assert.equal(organism.dormant, true);
+    assert.equal(organism.preventedReactivations, 1);
+
+    targetToxicity = 0;
+
+    for (let i = 0; i < CONFIG.dormancy.sensingInterval; i++) {
+        organism.update(world);
+    }
+
+    assert.equal(organism.active, true);
+    assert.equal(organism.reactivations, 1);
+    assert.equal(organism.preventedReactivations, 1);
+});
+
+test("starvation during sensing does not count as a prevented reactivation", (t) => {
+    const { organism, world } = createExperiment(t, 50, true, true);
+
+    organism.update(world);
+
+    world.food.push(new Food(140, 100));
+    world.environment.depositToxins(140, 100, 1);
+
+    for (let i = 1; i < CONFIG.dormancy.sensingInterval; i++) {
+        organism.update(world);
+    }
+
+    organism.energy = 0.005;
+
+    organism.update(world);
+
+    assert.equal(organism.alive, false);
+    assert.equal(organism.deathCause, "starvation");
+    assert.equal(organism.diedDormant, true);
+    assert.equal(organism.reactivations, 0);
+    assert.equal(organism.preventedReactivations, 0);
 });
