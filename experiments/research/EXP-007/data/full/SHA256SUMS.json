@@ -1,0 +1,178 @@
+[
+    {
+        "file": "metadata.json",
+        "sha256": "6e9d393acc5d62478b07364d1c5a0c9bc2eda68acf180f07aa876d93297ad7b9"
+    },
+    {
+        "file": "raw/seed-1-control.json",
+        "sha256": "737dad4766025a092571468610aca780a88e8938439ffa53bbfa333978cf6193"
+    },
+    {
+        "file": "raw/seed-1-toxicity-aware.json",
+        "sha256": "9acb37c1902839fc13e78129e6483b2895ff9673e6ba9542e9179ac31ac69f90"
+    },
+    {
+        "file": "raw/seed-1-control-verification.json",
+        "sha256": "2ee00454548b922e948c9e2eb5bd6fe32b10da9f965c7ab6e0a4fd7d94e93cc4"
+    },
+    {
+        "file": "raw/seed-1-toxicity-aware-verification.json",
+        "sha256": "f0ec49472485d96329ebd485fbfb203d82cf661327021c1a7a8e98ad49c715f1"
+    },
+    {
+        "file": "raw/seed-2-control.json",
+        "sha256": "6136f298a63b2e6c680e9af6a1c7d48409e278ec1c8c30f7c3e6a54e95588b8e"
+    },
+    {
+        "file": "raw/seed-2-toxicity-aware.json",
+        "sha256": "c37d92f6b3ea34c6f58b4dc531431b2bce709cc83584404caa5e7f7f436e1cb0"
+    },
+    {
+        "file": "raw/seed-3-control.json",
+        "sha256": "0fd92c0dd070f65f2a436b6b8025a06d2128380e6584bbca663dd48fd8894918"
+    },
+    {
+        "file": "raw/seed-3-toxicity-aware.json",
+        "sha256": "c2e5b01804b1c4e99c8c8b1c95a1dd322b65cf37d13926ec01cf26b4b4bb2bbd"
+    },
+    {
+        "file": "raw/seed-4-control.json",
+        "sha256": "ba207a2218f78d139c9157b2d9c44f3d82452066478d125db95c6d03a6686539"
+    },
+    {
+        "file": "raw/seed-4-toxicity-aware.json",
+        "sha256": "cd966aebddfe58daa226a77cac71ad623b36d5a5702d72d6ff9cd1c96d29013d"
+    },
+    {
+        "file": "raw/seed-5-control.json",
+        "sha256": "ad4564a3c6c42530dbdedc48d55bbba157c9aa05e87126808756e689e9ef8001"
+    },
+    {
+        "file": "raw/seed-5-toxicity-aware.json",
+        "sha256": "2c281a8e634a9500600fe848e4afb6642f173e34f35b0d4a4c94383c839d3c73"
+    },
+    {
+        "file": "raw/seed-6-control.json",
+        "sha256": "8d56bb0aafe8be75a74396c3830b9e3fc3f16c6d157f85faa3e63d1727c63abd"
+    },
+    {
+        "file": "raw/seed-6-toxicity-aware.json",
+        "sha256": "eb771d8b0958a2494c138f88e82ac036bb27b0d4cde7480f1931162a624c04c7"
+    },
+    {
+        "file": "raw/seed-7-control.json",
+        "sha256": "4852e126f506d1dd55179478a6fa4d69636a4afb2aff7d2e6f095779e03a8267"
+    },
+    {
+        "file": "raw/seed-7-toxicity-aware.json",
+        "sha256": "d3f5054b4bb2e0eade1b9628faf9980f85ba9e1d4dec36bd52bac37ebb0899d0"
+    },
+    {
+        "file": "raw/seed-8-control.json",
+        "sha256": "18779ddd1135a1af3a1faa90bdaab7885c99a0430505b50f6b19ad83d3d3d71a"
+    },
+    {
+        "file": "raw/seed-8-toxicity-aware.json",
+        "sha256": "b975e09730feb6ea3836f83e6aaac31cfce3d70ba9983e2e5e53d311e500918d"
+    },
+    {
+        "file": "raw/seed-9-control.json",
+        "sha256": "77a86b7fb68fab6eb283f75d4e9ffbe7ac9c4373cf96b659a15c4e7998341fbb"
+    },
+    {
+        "file": "raw/seed-9-toxicity-aware.json",
+        "sha256": "c84d566972f2ba3e1675daa0cd60e7a688f2d7631deb9fca38213aa4a27ae28a"
+    },
+    {
+        "file": "raw/seed-10-control.json",
+        "sha256": "9d866ab7d01968bab427c2532f1bb38fbaf95529a59a491eaa35d3ea461bcc52"
+    },
+    {
+        "file": "raw/seed-10-toxicity-aware.json",
+        "sha256": "9c8b3975eccab5db8a4e49d7f7ffa5fc7a97487021f89c29ebc810fdfd09a7c3"
+    },
+    {
+        "file": "raw/seed-11-control.json",
+        "sha256": "cd4d1cd6092a42edcd49f7d2b94d9a67c7111e71838847ac360c46aaef335c97"
+    },
+    {
+        "file": "raw/seed-11-toxicity-aware.json",
+        "sha256": "351fbb85b374705a03c70898d875a422adbc67cf1621985cbf29882d3b91471d"
+    },
+    {
+        "file": "raw/seed-12-control.json",
+        "sha256": "8b760a63319520a445909593396f93fe1c20c43e39e6b4d05ade644e172a60ab"
+    },
+    {
+        "file": "raw/seed-12-toxicity-aware.json",
+        "sha256": "13c8bbfa16140bd22a23d922371503c19ce138bb4267b3829ba75f8541311546"
+    },
+    {
+        "file": "raw/seed-13-control.json",
+        "sha256": "94ec0810bd29a18252e441c82bc931314dad57f8e1ec430d57180ef0e54e13f2"
+    },
+    {
+        "file": "raw/seed-13-toxicity-aware.json",
+        "sha256": "3b48e733f7d93ed5446dd9c7df636ed410f160759f659dceb624302bcd2fcc96"
+    },
+    {
+        "file": "raw/seed-14-control.json",
+        "sha256": "6251687912a6b2fa1f6f49c5bf29df8e57fa023255d19c9faa1862e6db99d426"
+    },
+    {
+        "file": "raw/seed-14-toxicity-aware.json",
+        "sha256": "9169ea7789829bde40e1a7de57070015faea06e8b7f3a3d114b530c4dd990ff4"
+    },
+    {
+        "file": "raw/seed-15-control.json",
+        "sha256": "062c90be1e7bc79ab93770158f103595b953dc21c9bb8ddee7ba4afe489b2a2c"
+    },
+    {
+        "file": "raw/seed-15-toxicity-aware.json",
+        "sha256": "fd5bd81b3317128ca6856e4a5ce850f15448d8c1a9db160b5bb9b070063e56cb"
+    },
+    {
+        "file": "raw/seed-16-control.json",
+        "sha256": "e0e7412e1b5ed6578efb091fa9e2b53309159a91829f17e68f740cf140d25916"
+    },
+    {
+        "file": "raw/seed-16-toxicity-aware.json",
+        "sha256": "80bfc8ac9b7de05e806781610c4d3bda9087556c8a5aa6469914e20be6825a5a"
+    },
+    {
+        "file": "raw/seed-17-control.json",
+        "sha256": "4bcbbe4121d28bf45aafbeaab090cf554066dab9bedae6f93622a39309319cc8"
+    },
+    {
+        "file": "raw/seed-17-toxicity-aware.json",
+        "sha256": "1f38aa35ccfe6603429bffa22b241428f78038fe11fac82faf48a5fb23beb5c1"
+    },
+    {
+        "file": "raw/seed-18-control.json",
+        "sha256": "c9a1382e6e87ea8aa4018fcb0ccacd37769f79421eb5c02078379bda5ea43ec8"
+    },
+    {
+        "file": "raw/seed-18-toxicity-aware.json",
+        "sha256": "df614fe43d244a475fe5a3d88b8bbb013b2d1ea3d8245c4948c8511f4d56401e"
+    },
+    {
+        "file": "raw/seed-19-control.json",
+        "sha256": "082c735dfbb557133219d9a67a7ebf2943f0b2234e3d7233faa3a08401a48754"
+    },
+    {
+        "file": "raw/seed-19-toxicity-aware.json",
+        "sha256": "cb6f8e720762ec2fbc9533be1ab9b1d4cfc8f5df75b417c81b33200f6831b92d"
+    },
+    {
+        "file": "raw/seed-20-control.json",
+        "sha256": "87b518eb384572cbb584713c24bb352f6d71b653f472456815ce5d44ac5c9c85"
+    },
+    {
+        "file": "raw/seed-20-toxicity-aware.json",
+        "sha256": "41f2400b1af0cd6254b94cc983bb993dfb9edc7847e6a3a27d75e632a7711e99"
+    },
+    {
+        "file": "summary.json",
+        "sha256": "e32050d1d615bfc1e7fdb7bacae6f64662d99fd18e17a33739a754c34e270950"
+    }
+]
