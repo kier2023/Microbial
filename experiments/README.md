@@ -43,6 +43,8 @@ EXP-004 verification additionally checks food-formation accounting, pre-interven
 
 EXP-005 verification checks all 27 original evidence hashes, 20 recorded spatial runs, three byte-identical pilot replays, spatial and biological accounting, recomputed extinction-aligned analysis, source-linked diagnostic consistency, exported CSV values and PNG signatures/dimensions.
 
+EXP-006 verification checks all 17 original evidence hashes, ten primary ecosystem runs, five matching diagnostic replays, population and substrate accounting, physiological transition accounting, recomputed statistical analysis and seven figure/CSV pairs.
+
 The checker does not run the biological engine or independently establish the authenticity of the original observations or rendered figure pixels. The individual experiment report gives instructions for deterministic replays.
 
 ## Reproduce the experiments
