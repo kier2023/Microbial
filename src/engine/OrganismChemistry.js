@@ -104,6 +104,147 @@ export class OrganismChemistry {
         this.#profile.respire(this.#reserve, this.#budget, extent);
     }
 
+    respireFrom(source, maximumExtent) {
+        return this.#reactFrom(
+            source,
+            maximumExtent,
+            REACTIONS.aerobicRespiration,
+            (inventory, budget, extent) => {
+                this.#profile.respire(inventory, budget, extent);
+            }
+        );
+    }
+
+    synthesiseFrom(source, maximumExtent, minimumUsableEnergy = 0) {
+        this.#assertLiving();
+
+        if (!(source instanceof ChemicalInventory)) {
+            throw new TypeError("Source chemical inventory expected");
+        }
+
+        if (!Number.isFinite(maximumExtent) || maximumExtent <= 0) {
+            throw new RangeError("Invalid maximum biosynthesis extent");
+        }
+
+        if (!Number.isFinite(minimumUsableEnergy) || minimumUsableEnergy < 0) {
+            throw new RangeError("Invalid minimum usable energy");
+        }
+
+        const availableEnergy = Math.max(
+            0,
+            this.usableEnergy - minimumUsableEnergy
+        );
+
+        if (availableEnergy === 0) {
+            return 0;
+        }
+
+        const energyLimit = availableEnergy / this.#profile.biosynthesisEnergyCostPerExtent;
+
+        const extent = Math.min(
+            maximumExtent,
+            energyLimit * (1 - Number.EPSILON * 4)
+        );
+
+        if (extent <= 0) {
+            return 0;
+        }
+
+        return this.#reactFrom(
+            source,
+            extent,
+            REACTIONS.biomassSynthesis,
+            (inventory, budget, reactionExtent) => {
+                this.#profile.synthesise(
+                    inventory,
+                    budget,
+                    reactionExtent
+                );
+            }
+        );
+    }
+
+    #reactFrom(source, maximumExtent, reaction, execute) {
+        this.#assertLiving();
+
+        if (!(source instanceof ChemicalInventory)) {
+            throw new TypeError("Source chemical inventory expected");
+        }
+
+        if (!Number.isFinite(maximumExtent) || maximumExtent <= 0) {
+            throw new RangeError("Invalid maximum respiration extent");
+        }
+
+        const reactants = reaction.reactants;
+
+        let extent = maximumExtent;
+
+        for (const [compoundId, coefficient] of Object.entries(reactants)) {
+            const available = this.#reserve.get(compoundId) + source.get(compoundId);
+
+            extent = Math.min(
+                extent,
+                available / coefficient
+            );
+        }
+
+        if (extent <= 0) {
+            return 0;
+        }
+
+        for (const [compoundId, coefficient] of Object.entries(reactants)) {
+            const required = coefficient * extent;
+
+            const needed = Math.max(
+                0,
+                required - this.#reserve.get(compoundId)
+            );
+
+            if (needed > source.get(compoundId)) {
+                extent *= 1 - Number.EPSILON;
+                break;
+            }
+        }
+
+        if (extent <= 0) {
+            return 0;
+        }
+
+        const previewSource = new ChemicalInventory(
+            source.snapshot()
+        );
+
+        const previewReserve = new ChemicalInventory(
+            this.#reserve.snapshot()
+        );
+
+        const withdrawals = {};
+
+        for (const [compoundId, coefficient] of Object.entries(reactants)) {
+            withdrawals[compoundId] = Math.max(
+                0,
+                coefficient * extent - previewReserve.get(compoundId)
+            );
+        }
+
+        previewSource.transferManyTo(
+            previewReserve,
+            withdrawals
+        );
+
+        execute(previewReserve, this.#budget, extent);
+
+        source.applyChanges(
+            Object.fromEntries(
+                Object.entries(withdrawals).map(([compoundId, quantity]) => [compoundId, -quantity])
+            )
+        );
+
+        this.#reserve = previewReserve;
+
+        return extent;
+    }
+
     synthesise(extent = 1) {
         this.#assertLiving();
         this.#profile.synthesise(this.#reserve, this.#budget, extent);
@@ -143,6 +284,24 @@ export class OrganismChemistry {
     releaseTo(target, quantities) {
         this.#assertLiving();
         this.#reserve.transferManyTo(target, quantities);
+    }
+
+    excreteProductsTo(target, fraction = 1) {
+        this.#assertLiving();
+
+        if (!Number.isFinite(fraction) || fraction < 0 || fraction > 1) {
+            throw new RangeError("Invalid metabolic excretion fraction");
+        }
+
+        const quantities = {};
+
+        for (const compoundId of Object.keys(REACTIONS.aerobicRespiration.products)) {
+            quantities[compoundId] = this.#reserve.get(compoundId) * fraction;
+        }
+
+        this.releaseTo(target, quantities);
+
+        return Object.freeze(quantities);
     }
 
     releaseRemains() {

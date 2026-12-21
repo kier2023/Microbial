@@ -49,6 +49,21 @@ export class MetabolicProfile {
         return this.#energyModel;
     }
 
+    get biosynthesisEnergyCostPerExtent() {
+        const released = this.#energyModel.reactionEnergy(
+            REACTIONS.biomassSynthesis
+        );
+
+        const reactionCost = released < 0 ? -released / this.#biosynthesisEfficiency : 0;
+        const cost = this.#biosynthesisCost + reactionCost;
+
+        if (!Number.isFinite(cost) || cost <= 0) {
+            throw new RangeError("Invalid biosynthesis energy requirement");
+        }
+
+        return cost;
+    }
+
     #validateEfficiency(efficiency) {
         if (!Number.isFinite(efficiency) || efficiency <= 0 || efficiency >= 1) {
             throw new RangeError("Invalid metabolic efficiency");
