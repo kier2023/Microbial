@@ -97,6 +97,37 @@ export class ChemicalEnvironment {
         return this.#cells[this.indexAt(x, y)];
     }
 
+    adjacentPositions(x, y) {
+        const index = this.indexAt(x, y);
+        const column = index % this.columns;
+        const row = Math.floor(index / this.columns);
+
+        const neighbours = [
+            [column - 1, row],
+            [column + 1, row],
+            [column, row - 1],
+            [column, row + 1]
+        ];
+
+        const positions = [];
+
+        for (const [c, r] of neighbours) {
+            if (c < 0 || r < 0 || c >= this.columns || r >= this.rows) {
+                continue;
+            }
+
+            const left = c * this.cellSize;
+            const top = r * this.cellSize;
+
+            positions.push(Object.freeze({
+                x: left + Math.min(this.cellSize, this.width - left) / 2,
+                y: top + Math.min(this.cellSize, this.height - top) / 2
+            }));
+        }
+
+        return Object.freeze(positions);
+    }
+
     compoundTotals() {
         const totals = new ChemicalInventory();
         for (const cell of this.#cells) {

@@ -5,10 +5,10 @@ export class Genome {
         this.traits = Object.freeze({ ...traits });
     }
 
-    static random() {
+    static random(genetics = CONFIG.genetics) {
         const traits = {};
 
-        for (const [name, range] of Object.entries(CONFIG.genetics.traits)) {
+        for (const [name, range] of Object.entries(genetics.traits)) {
             if (range.integer) {
                 traits[name] = Math.floor(Math.random() * (range.max - range.min + 1)) + range.min;
             } else {
@@ -21,12 +21,12 @@ export class Genome {
         return new Genome(traits);
     }
 
-    reproduce() {
+    reproduce(genetics = CONFIG.genetics) {
         const traits = { ...this.traits };
         const mutations = [];
 
-        for (const [name, range] of Object.entries(CONFIG.genetics.traits)) {
-            if (Math.random() >= CONFIG.genetics.mutationChance) {
+        for (const [name, range] of Object.entries(genetics.traits)) {
+            if (Math.random() >= genetics.mutationChance) {
                 continue;
             }
 
@@ -36,7 +36,7 @@ export class Genome {
             if (range.integer) {
                 current = previous + (Math.random() < 0.5 ? -1 : 1);
             } else {
-                const variation = (Math.random() * 2 - 1) * CONFIG.genetics.mutationStrength;
+                const variation = (Math.random() * 2 - 1) * genetics.mutationStrength;
 
                 if (range.mutationMode === "additive") {
                     current = previous + variation * (range.max - range.min);
@@ -56,7 +56,7 @@ export class Genome {
             }
         }
 
-        if (Math.random() < CONFIG.genetics.mutationChance) {
+        if (Math.random() < genetics.mutationChance) {
             const previous = traits.hue;
             const variation = (Math.random() * 2 - 1) * 15;
 

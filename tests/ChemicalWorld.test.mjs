@@ -4,8 +4,9 @@ import assert from "node:assert/strict";
 import { ChemicalWorld } from "../src/engine/ChemicalWorld.js";
 import { ChemicalEnergyModel } from "../src/chemistry/ChemicalEnergyModel.js";
 import { MetabolicProfile } from "../src/chemistry/MetabolicProfile.js";
+import { ChemicalGenetics } from "../src/engine/ChemicalGenetics.js";
 
-function createWorld(overrides = {}, additionalCompounds = {}) {
+function createWorld(overrides = {}, additionalCompounds = {}, founderGenome = null) {
     const energyModel = new ChemicalEnergyModel({
         glucose: 100,
         oxygen: 0,
@@ -41,6 +42,7 @@ function createWorld(overrides = {}, additionalCompounds = {}) {
                     x: 10,
                     y: 10,
                     biomass: 2,
+                    genome: founderGenome,
                     respirationExtent: 1
                 }
             ]
@@ -544,4 +546,266 @@ test("reproducing chemical populations preserve conservation", () => {
     }
 
     assert.ok(world.totalBirths > 1);
+});
+
+test("organisms move towards greater respiratory resource availability", () => {
+    const world = createWorld({
+        movement: {
+            speed: 20,
+            energyPerDistance: 0.5
+        }
+    });
+
+    const source = world.environment.inventoryAt(10, 10);
+    const target = world.environment.inventoryAt(30, 10);
+
+    source.transferManyTo(target, {
+        glucose: 0.5,
+        oxygen: 3
+    });
+
+    const observation = world.step();
+    const organism = world.organisms[0];
+
+    assert.equal(organism.x, 30);
+    assert.equal(organism.y, 10);
+
+    assert.equal(observation.energy.usable, 50);
+    assert.equal(observation.energy.dissipated, 50);
+    assert.equal(observation.energy.total, 620);
+});
+
+test("movement respects configured biological speed", () => {
+    const world = createWorld({
+        movement: {
+            speed: 5,
+            energyPerDistance: 0.5
+        }
+    });
+
+    const source = world.environment.inventoryAt(10, 10);
+    const target = world.environment.inventoryAt(30, 10);
+
+    source.transferManyTo(target, {
+        glucose: 0.5,
+        oxygen: 3
+    });
+
+    world.step();
+
+    assert.equal(world.organisms[0].x, 15);
+    assert.equal(world.organisms[0].y, 10);
+    assert.equal(world.observe().energy.usable, 57.5);
+});
+
+test("organisms cannot move without sufficient usable energy", () => {
+    const world = createWorld({
+        movement: {
+            speed: 20,
+            energyPerDistance: 10
+        }
+    });
+
+    const source = world.environment.inventoryAt(10, 10);
+    const target = world.environment.inventoryAt(30, 10);
+
+    source.transferManyTo(target, {
+        glucose: 0.5,
+        oxygen: 3
+    });
+
+    world.step();
+
+    assert.equal(world.organisms[0].x, 10);
+    assert.equal(world.organisms[0].y, 10);
+    assert.equal(world.observe().energy.usable, 60);
+});
+
+test("chemotaxis considers oxygen independently of glucose", () => {
+    const world = createWorld({
+        movement: {
+            speed: 20,
+            energyPerDistance: 0.5
+        }
+    });
+
+    const candidate = world.environment.inventoryAt(30, 10);
+    const distant = world.environment.inventoryAt(30, 30);
+
+    distant.transferTo(candidate, "glucose", 1);
+    candidate.transferTo(distant, "oxygen", 6);
+
+    world.step();
+
+    assert.equal(world.organisms[0].x, 10);
+    assert.equal(world.organisms[0].y, 10);
+});
+
+test("organisms do not expend movement energy in uniform environments", () => {
+    const world = createWorld({
+        movement: {
+            speed: 20,
+            energyPerDistance: 0.5
+        }
+    });
+
+    world.step();
+
+    assert.equal(world.organisms[0].x, 10);
+    assert.equal(world.organisms[0].y, 10);
+    assert.equal(world.observe().energy.usable, 60);
+});
+
+test("chemical worlds reject invalid movement parameters", () => {
+    for (const movement of [
+        { speed: 0, energyPerDistance: 1 },
+        { speed: 5, energyPerDistance: 0 },
+        { speed: Infinity, energyPerDistance: 1 }
+    ]) {
+        assert.throws(
+            () => createWorld({ movement }),
+            RangeError
+        );
+    }
+});
+
+function createGeneticWorld(overrides = {}, traitOverrides = {}, mutationChance = 0) {
+    const genetics = new ChemicalGenetics({
+        mutationChance,
+        mutationStrength: 0.2,
+        traits: {
+            size: { min: 1, max: 10 },
+            speed: { min: 1, max: 20 },
+            metabolism: { min: 1, max: 40 },
+            perception: { min: 1, max: 100 },
+            lifespan: { min: 1, max: 1000 }
+        }
+    });
+
+    return createWorld({genetics, ...overrides}, {ammonia: 4}, {
+        size: 2,
+        speed: 5,
+        metabolism: 10,
+        perception: 40,
+        lifespan: 100,
+        hue: 120,
+        ...traitOverrides
+    });
+}
+
+test("chemical organisms inherit individual maintenance requirements", () => {
+    const world = createGeneticWorld();
+
+    world.step();
+
+    assert.equal(world.observe().energy.usable, 70);
+});
+
+test("chemical organisms inherit their biological lifespan", () => {
+    const world = createGeneticWorld({}, {
+        lifespan: 1
+    });
+
+    world.step();
+
+    assert.equal(world.extinct, true);
+    assert.equal(world.totalDeaths, 1);
+});
+
+test("chemical offspring inherit parental genomes", () => {
+    const world = createGeneticWorld({
+        biosynthesisExtentPerTick: 0.1,
+        reproduction: {
+            biomass: 2,
+            energy: 10
+        }
+    });
+
+    world.step();
+
+    const [parent, offspring] = world.organisms;
+
+    assert.deepEqual(offspring.genome.traits, parent.genome.traits);
+    assert.equal(world.totalMutations, 0);
+});
+
+test("mutated offspring receive biomass matching inherited size", (t) => {
+    t.mock.method(Math, "random", () => 0.75);
+
+    const world = createGeneticWorld({
+        biosynthesisExtentPerTick: 0.1,
+        reproduction: {
+            biomass: 2,
+            energy: 10
+        }
+    }, {}, 1);
+
+    world.step();
+
+    const offspring = world.organisms[1];
+
+    assert.ok(Math.abs(offspring.genome.get("size") - 2.2) <= 1e-12);
+
+    assert.equal(
+        offspring.chemistry.structure.biomass,
+        offspring.genome.get("size")
+    );
+
+    assert.equal(world.totalMutations, 6);
+
+    assert.ok(
+        Math.abs(world.observe().energy.total - world.initial.energy) <= 1e-10
+    );
+});
+
+test("unaffordable offspring mutations do not consume matter or energy", (t) => {
+    t.mock.method(Math, "random", () => 0.75);
+
+    const world = createGeneticWorld({
+        biosynthesisExtentPerTick: 0.05,
+        reproduction: {
+            biomass: 2,
+            energy: 10
+        }
+    }, {}, 1);
+
+    world.step();
+
+    assert.equal(world.population, 1);
+    assert.equal(world.totalBirths, 1);
+    assert.equal(world.totalMutations, 0);
+
+    assert.equal(world.organisms[0].chemistry.reserves.biomass, 2);
+    assert.equal(world.organisms[0].chemistry.energy.usable, 68);
+});
+
+test("inherited perception constrains chemical resource sensing", () => {
+    const world = createGeneticWorld({
+        movement: {
+            speed: 20,
+            energyPerDistance: 0.5
+        }
+    }, {
+        perception: 5
+    });
+
+    world.environment.inventoryAt(10, 10).transferManyTo(
+        world.environment.inventoryAt(30, 10),
+        {
+            glucose: 0.5,
+            oxygen: 3
+        }
+    );
+
+    world.step();
+
+    assert.equal(world.organisms[0].x, 10);
+    assert.equal(world.organisms[0].y, 10);
+});
+
+test("founding structural biomass must match inherited size", () => {
+    assert.throws(
+        () => createGeneticWorld({}, { size: 5 }),
+        RangeError
+    );
 });
