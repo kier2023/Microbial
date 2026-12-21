@@ -5,6 +5,7 @@ import { EnergyBudget } from "../src/chemistry/EnergyBudget.js";
 import { ChemicalInventory } from "../src/chemistry/ChemicalInventory.js";
 import { ChemicalReaction } from "../src/chemistry/ChemicalReaction.js";
 import { ChemicalEnergyModel } from "../src/chemistry/ChemicalEnergyModel.js";
+import { REACTIONS } from "../src/chemistry/REACTIONS.js";
 
 test("energy budgets initialise without dissipated energy", () => {
     const budget = new EnergyBudget(100);
@@ -286,4 +287,91 @@ test("metabolic reactions reject invalid efficiencies", () => {
 
     assert.equal(inventory.get("glucose"), 1);
     assert.equal(budget.usable, 0);
+});
+
+test("biomass synthesis consumes usable energy without capturing additional energy", () => {
+    for (const extent of [1, 0.5]) {
+        const model = createEnergyModel();
+        const budget = new EnergyBudget(50);
+
+        const inventory = new ChemicalInventory({
+            glucose: 7,
+            ammonia: 8
+        });
+
+        const before = totalEnergy(inventory, budget, model);
+        const elements = inventory.elementalTotals();
+
+        budget.applyReaction(
+            inventory,
+            REACTIONS.biomassSynthesis,
+            model,
+            {
+                extent,
+                efficiency: 0.8,
+                processCost: 20,
+                captureEnergy: false
+            }
+        );
+
+        assert.equal(inventory.get("biomass"), 40 * extent);
+        assert.equal(budget.usable, 50 - 20 * extent);
+        assert.equal(budget.dissipated, 240 * extent);
+
+        assert.equal(totalEnergy(inventory, budget, model), before);
+        assert.deepEqual(inventory.elementalTotals(), elements);
+    }
+});
+
+test("biomass synthesis cannot occur without sufficient process energy", () => {
+    const model = createEnergyModel();
+    const budget = new EnergyBudget(10);
+
+    const inventory = new ChemicalInventory({
+        glucose: 7,
+        ammonia: 8
+    });
+
+    const matterBefore = inventory.snapshot();
+    const energyBefore = budget.snapshot();
+
+    assert.throws(() => {
+        budget.applyReaction(
+            inventory,
+            REACTIONS.biomassSynthesis,
+            model,
+            {
+                efficiency: 0.8,
+                processCost: 20,
+                captureEnergy: false
+            }
+        );
+    }, RangeError);
+
+    assert.deepEqual(inventory.snapshot(), matterBefore);
+    assert.deepEqual(budget.snapshot(), energyBefore);
+});
+
+test("chemical energy may be dissipated without being captured", () => {
+    const model = createEnergyModel();
+    const budget = new EnergyBudget();
+
+    const inventory = new ChemicalInventory({
+        glucose: 1,
+        oxygen: 6
+    });
+
+    budget.applyReaction(
+        inventory,
+        createRespiration(),
+        model,
+        {
+            efficiency: 0.8,
+            captureEnergy: false
+        }
+    );
+
+    assert.equal(budget.usable, 0);
+    assert.equal(budget.dissipated, 100);
+    assert.equal(totalEnergy(inventory, budget, model), 100);
 });

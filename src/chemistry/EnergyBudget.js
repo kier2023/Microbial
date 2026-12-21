@@ -48,7 +48,17 @@ export class EnergyBudget {
         this.#dissipated = dissipated;
     }
 
-    applyReaction(inventory, reaction, model, { extent = 1, efficiency } = {}) {
+    applyReaction(
+        inventory,
+        reaction,
+        model,
+        {
+            extent = 1,
+            efficiency,
+            processCost = 0,
+            captureEnergy = true
+        } = {}
+    ) {
         if (!(inventory instanceof ChemicalInventory)) {
             throw new TypeError("Chemical inventory is required");
         }
@@ -69,22 +79,50 @@ export class EnergyBudget {
             throw new RangeError("Reaction efficiency must be between zero and one");
         }
 
+        this.#validateEnergy(processCost);
+
+        if (typeof captureEnergy !== "boolean") {
+            throw new TypeError("Energy capture must be a boolean");
+        }
+
+        const expenditure = processCost * extent;
+
+        this.#validateEnergy(expenditure);
+
+        if (processCost > 0 && expenditure === 0) {
+            throw new RangeError("Process cost exceeds numerical precision");
+        }
+
+        if (expenditure > this.#usable) {
+            throw new RangeError("Insufficient energy for reaction process cost");
+        }
+
+        if (expenditure > 0 && this.#usable - expenditure === this.#usable) {
+            throw new RangeError("Process cost exceeds numerical precision");
+        }
+
         const released = model.reactionEnergy(reaction) * extent;
 
         if (!Number.isFinite(released) || released === 0) {
             throw new RangeError("Invalid reaction energy difference");
         }
 
-        const usableChange = released > 0 ? released * efficiency : released / efficiency;
-        const energyLoss = released - usableChange;
+        const reactionEnergyChange = released > 0 ? (captureEnergy ? released * efficiency : 0) : released / efficiency;
 
+        const usableChange = reactionEnergyChange - expenditure;
+        const energyLoss = released - reactionEnergyChange + expenditure;
         const updatedUsable = this.#usable + usableChange;
         const updatedDissipated = this.#dissipated + energyLoss;
 
         this.#validateEnergy(updatedUsable);
         this.#validateEnergy(updatedDissipated);
 
-        if (!Number.isFinite(energyLoss) || energyLoss <= 0 || updatedUsable === this.#usable || updatedDissipated === this.#dissipated) {
+        if (
+            !Number.isFinite(energyLoss) ||
+            energyLoss <= 0 ||
+            (usableChange !== 0 && updatedUsable === this.#usable) ||
+            updatedDissipated === this.#dissipated
+        ) {
             throw new RangeError("Invalid reaction energy expenditure");
         }
 
