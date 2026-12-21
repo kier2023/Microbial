@@ -375,3 +375,76 @@ test("chemical energy may be dissipated without being captured", () => {
     assert.equal(budget.dissipated, 100);
     assert.equal(totalEnergy(inventory, budget, model), 100);
 });
+
+test("usable energy transfers conserve total accounted energy", () => {
+    const parent = new EnergyBudget(100);
+    const offspring = new EnergyBudget();
+
+    parent.spend(20);
+    parent.transferTo(offspring, 30);
+
+    assert.equal(parent.usable, 50);
+    assert.equal(parent.dissipated, 20);
+
+    assert.equal(offspring.usable, 30);
+    assert.equal(offspring.dissipated, 0);
+
+    assert.equal(
+        parent.usable + parent.dissipated + offspring.usable + offspring.dissipated,
+        100
+    );
+});
+
+test("insufficient energy transfers leave both budgets unchanged", () => {
+    const source = new EnergyBudget(20);
+    const target = new EnergyBudget(10);
+
+    const sourceBefore = source.snapshot();
+    const targetBefore = target.snapshot();
+
+    assert.throws(
+        () => source.transferTo(target, 30),
+        RangeError
+    );
+
+    assert.deepEqual(source.snapshot(), sourceBefore);
+    assert.deepEqual(target.snapshot(), targetBefore);
+});
+
+test("energy transfers cannot recover previously dissipated energy", () => {
+    const source = new EnergyBudget(100);
+    const target = new EnergyBudget();
+
+    source.spend(100);
+
+    assert.throws(
+        () => source.transferTo(target, 1),
+        RangeError
+    );
+
+    assert.equal(source.dissipated, 100);
+    assert.equal(target.usable, 0);
+});
+
+test("energy transfers reject quantities lost to numerical precision", () => {
+    const source = new EnergyBudget(10);
+    const target = new EnergyBudget(Number.MAX_VALUE);
+
+    assert.throws(
+        () => source.transferTo(target, 1),
+        RangeError
+    );
+
+    assert.equal(source.usable, 10);
+    assert.equal(target.usable, Number.MAX_VALUE);
+});
+
+test("zero-energy transfers leave both budgets unchanged", () => {
+    const source = new EnergyBudget(100);
+    const target = new EnergyBudget(20);
+
+    source.transferTo(target, 0);
+
+    assert.equal(source.usable, 100);
+    assert.equal(target.usable, 20);
+});

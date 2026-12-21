@@ -54,6 +54,14 @@ export class ChemicalInventory {
     }
 
     transferTo(target, compoundId, quantity) {
+        this.#validateCompound(compoundId);
+
+        this.transferManyTo(target, {
+            [compoundId]: quantity
+        });
+    }
+
+    transferManyTo(target, quantities) {
         if (!(target instanceof ChemicalInventory)) {
             throw new TypeError("Target must be a ChemicalInventory");
         }
@@ -62,28 +70,44 @@ export class ChemicalInventory {
             throw new RangeError("Cannot transfer to the same inventory");
         }
 
-        this.#validateCompound(compoundId);
-        this.#validateQuantity(quantity);
-
-        const sourceQuantity = this.#quantities[compoundId];
-        const targetQuantity = target.#quantities[compoundId];
-
-        if (quantity > sourceQuantity) {
-            throw new RangeError(`Insufficient ${compoundId} in source inventory`);
+        if (!quantities || typeof quantities !== "object" || Array.isArray(quantities)) {
+            throw new TypeError("Chemical quantities expected");
         }
 
-        const sourceRemaining = sourceQuantity - quantity;
-        const targetUpdated = targetQuantity + quantity;
+        const sourceUpdated = { ...this.#quantities };
+        const targetUpdated = { ...target.#quantities };
 
-        this.#validateQuantity(sourceRemaining);
-        this.#validateQuantity(targetUpdated);
+        for (const [compoundId, quantity] of Object.entries(quantities)) {
+            this.#validateCompound(compoundId);
+            this.#validateQuantity(quantity);
 
-        if (quantity > 0 && sourceRemaining === sourceQuantity || targetUpdated === targetQuantity) {
-            throw new RangeError("Transfer exceeds numerical precision");
+            if (quantity === 0) {
+                continue;
+            }
+
+            const sourceQuantity = sourceUpdated[compoundId];
+            const targetQuantity = targetUpdated[compoundId];
+
+            if (quantity > sourceQuantity) {
+                throw new RangeError(`Insufficient ${compoundId} in source inventory`);
+            }
+
+            const remaining = sourceQuantity - quantity;
+            const received = targetQuantity + quantity;
+
+            this.#validateQuantity(remaining);
+            this.#validateQuantity(received);
+
+            if (remaining === sourceQuantity || received === targetQuantity) {
+                throw new RangeError("Transfer exceeds numerical precision");
+            }
+
+            sourceUpdated[compoundId] = remaining;
+            targetUpdated[compoundId] = received;
         }
 
-        this.#quantities[compoundId] = sourceRemaining;
-        target.#quantities[compoundId] = targetUpdated;
+        this.#quantities = sourceUpdated;
+        target.#quantities = targetUpdated;
     }
 
     applyChanges(changes) {

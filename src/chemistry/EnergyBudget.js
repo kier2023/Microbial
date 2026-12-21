@@ -48,6 +48,39 @@ export class EnergyBudget {
         this.#dissipated = dissipated;
     }
 
+    transferTo(target, energy) {
+        if (!(target instanceof EnergyBudget)) {
+            throw new TypeError("Target must be an EnergyBudget");
+        }
+
+        if (target === this) {
+            throw new RangeError("Cannot transfer energy to the same budget");
+        }
+
+        this.#validateEnergy(energy);
+
+        if (energy === 0) {
+            return;
+        }
+
+        if (energy > this.#usable) {
+            throw new RangeError("Insufficient usable energy");
+        }
+
+        const remaining = this.#usable - energy;
+        const received = target.#usable + energy;
+
+        this.#validateEnergy(remaining);
+        this.#validateEnergy(received);
+
+        if (remaining === this.#usable || received === target.#usable) {
+            throw new RangeError("Energy transfer exceeds numerical precision");
+        }
+
+        this.#usable = remaining;
+        target.#usable = received;
+    }
+
     applyReaction(
         inventory,
         reaction,

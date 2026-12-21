@@ -263,3 +263,86 @@ test("elemental accounting rejects numerical overflow", () => {
         RangeError
     );
 });
+
+test("zero-quantity transfers leave inventories unchanged", () => {
+    const source = new ChemicalInventory({
+        glucose: 10
+    });
+
+    const target = new ChemicalInventory();
+
+    source.transferTo(target, "glucose", 0);
+
+    assert.equal(source.get("glucose"), 10);
+    assert.equal(target.get("glucose"), 0);
+});
+
+test("compound batches can be transferred atomically", () => {
+    const source = new ChemicalInventory({
+        glucose: 10,
+        oxygen: 20,
+        ammonia: 5
+    });
+
+    const target = new ChemicalInventory();
+
+    source.transferManyTo(target, {
+        glucose: 4,
+        oxygen: 12,
+        ammonia: 2
+    });
+
+    assert.equal(source.get("glucose"), 6);
+    assert.equal(source.get("oxygen"), 8);
+    assert.equal(source.get("ammonia"), 3);
+
+    assert.equal(target.get("glucose"), 4);
+    assert.equal(target.get("oxygen"), 12);
+    assert.equal(target.get("ammonia"), 2);
+});
+
+test("insufficient compound batches leave both inventories unchanged", () => {
+    const source = new ChemicalInventory({
+        glucose: 10,
+        oxygen: 2
+    });
+
+    const target = new ChemicalInventory();
+
+    const sourceBefore = source.snapshot();
+    const targetBefore = target.snapshot();
+
+    assert.throws(() => {
+        source.transferManyTo(target, {
+            glucose: 5,
+            oxygen: 10
+        });
+    }, RangeError);
+
+    assert.deepEqual(source.snapshot(), sourceBefore);
+    assert.deepEqual(target.snapshot(), targetBefore);
+});
+
+test("numerically invalid compound batches leave both inventories unchanged", () => {
+    const source = new ChemicalInventory({
+        glucose: 10,
+        oxygen: 5
+    });
+
+    const target = new ChemicalInventory({
+        oxygen: Number.MAX_VALUE
+    });
+
+    const sourceBefore = source.snapshot();
+    const targetBefore = target.snapshot();
+
+    assert.throws(() => {
+        source.transferManyTo(target, {
+            glucose: 5,
+            oxygen: 1
+        });
+    }, RangeError);
+
+    assert.deepEqual(source.snapshot(), sourceBefore);
+    assert.deepEqual(target.snapshot(), targetBefore);
+});
