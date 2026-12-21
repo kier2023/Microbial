@@ -6,6 +6,7 @@ import { ChemicalEnergyModel } from "../src/chemistry/ChemicalEnergyModel.js";
 import { MetabolicProfile } from "../src/chemistry/MetabolicProfile.js";
 import { OrganismChemistry } from "../src/engine/OrganismChemistry.js";
 import { createChemicalGenesis } from "../src/engine/ChemicalGenesis.js";
+import { observeChemicalSystem, assertChemicalConservation } from "../src/engine/ChemicalAccounting.js";
 
 function createModel() {
     return new ChemicalEnergyModel({
@@ -304,4 +305,120 @@ test("chemical genesis consumes no randomness", (t) => {
         first.founders.map(founder => founder.chemistry.snapshot()),
         second.founders.map(founder => founder.chemistry.snapshot())
     );
+});
+
+function observeGenesis(genesis, profile) {
+    return observeChemicalSystem({
+        environment: genesis.environment,
+        organisms: genesis.founders.map(founder => founder.chemistry),
+        energyModel: profile.energyModel
+    });
+}
+
+test("chemical accounting observes all initial ecosystem stocks", () => {
+    const options = createGenesisOptions();
+    const genesis = createChemicalGenesis(options);
+    const observation = observeGenesis(genesis, options.profile);
+
+    assert.equal(observation.stocks.environment.biomass, 5);
+    assert.equal(observation.stocks.structure.biomass, 5);
+    assert.equal(observation.stocks.necromass.biomass, 0);
+    assert.equal(observation.energy.chemical, 320);
+    assert.equal(observation.energy.usable, 240);
+    assert.equal(observation.energy.dissipated, 60);
+    assert.equal(observation.energy.total, 620);
+
+    assert.ok(assertChemicalConservation(genesis.initial, observation));
+});
+
+test("chemical accounting detects missing elemental matter", () => {
+    const options = createGenesisOptions();
+    const genesis = createChemicalGenesis(options);
+
+    genesis.environment.inventoryAt(10, 10).remove("oxygen", 1);
+
+    const observation = observeGenesis(genesis, options.profile);
+
+    assert.throws(
+        () => assertChemicalConservation(genesis.initial, observation),
+        /O conservation violated/
+    );
+});
+
+test("chemical accounting detects spontaneously introduced energy", () => {
+    const options = createGenesisOptions();
+    const genesis = createChemicalGenesis(options);
+
+    const observation = observeChemicalSystem({
+        environment: genesis.environment,
+        organisms: genesis.founders.map(founder => founder.chemistry),
+        energyModel: options.profile.energyModel,
+        archivedDissipatedEnergy: 10
+    });
+
+    assert.throws(
+        () => assertChemicalConservation(genesis.initial, observation),
+        /Energy conservation violated/
+    );
+});
+
+test("chemical accounting preserves conservation following mortality", () => {
+    const options = createGenesisOptions();
+    const genesis = createChemicalGenesis(options);
+    const deceased = genesis.founders[0].chemistry;
+    const survivor = genesis.founders[1].chemistry;
+    const remains = deceased.releaseRemains();
+    const observation = observeChemicalSystem({
+        environment: genesis.environment,
+        organisms: [survivor],
+        energyModel: options.profile.energyModel,
+        necromass: [remains.inventory],
+        archivedDissipatedEnergy: remains.dissipatedEnergy
+    });
+
+    assert.equal(observation.stocks.necromass.biomass, 2);
+    assert.equal(observation.stocks.structure.biomass, 3);
+    assert.equal(observation.energy.usable, 160);
+    assert.equal(observation.energy.dissipated, 140);
+    assert.equal(observation.energy.total, 620);
+
+    assert.ok(assertChemicalConservation(genesis.initial, observation));
+});
+
+test("chemical accounting rejects duplicate organism observations", () => {
+    const options = createGenesisOptions();
+    const genesis = createChemicalGenesis(options);
+    const organism = genesis.founders[0].chemistry;
+
+    assert.throws(() => {
+        observeChemicalSystem({
+            environment: genesis.environment,
+            organisms: [organism, organism],
+            energyModel: options.profile.energyModel
+        });
+    }, RangeError);
+});
+
+test("chemical accounting observations remain immutable and independent", () => {
+    const options = createGenesisOptions();
+    const genesis = createChemicalGenesis(options);
+    const observation = observeGenesis(genesis, options.profile);
+    const before = JSON.stringify(observation);
+
+    genesis.founders[0].chemistry.spendEnergy(10);
+
+    assert.ok(Object.isFrozen(observation));
+    assert.ok(Object.isFrozen(observation.stocks));
+    assert.ok(Object.isFrozen(observation.stocks.structure));
+    assert.ok(Object.isFrozen(observation.elements));
+    assert.ok(Object.isFrozen(observation.energy));
+
+    assert.equal(JSON.stringify(observation), before);
+
+    const updated = observeGenesis(genesis, options.profile);
+
+    assert.equal(updated.energy.usable, 230);
+    assert.equal(updated.energy.dissipated, 70);
+
+    assert.ok(assertChemicalConservation(genesis.initial, updated));
 });

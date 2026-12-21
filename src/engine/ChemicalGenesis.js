@@ -2,6 +2,7 @@ import { ChemicalInventory } from "../chemistry/ChemicalInventory.js";
 import { MetabolicProfile } from "../chemistry/MetabolicProfile.js";
 import { ChemicalEnvironment } from "./ChemicalEnvironment.js";
 import { OrganismChemistry } from "./OrganismChemistry.js";
+import { observeChemicalSystem, assertChemicalConservation } from "./ChemicalAccounting.js";
 
 export function createChemicalGenesis({width, height, cellSize, initialCompounds, profile, founders}) {
     if (!(profile instanceof MetabolicProfile)) {
@@ -55,6 +56,14 @@ export function createChemicalGenesis({width, height, cellSize, initialCompounds
     for (const founder of population) {
         environment.indexAt(founder.x, founder.y);
     }
+
+    const observation = observeChemicalSystem({
+        environment,
+        organisms: population.map(founder => founder.chemistry),
+        energyModel: profile.energyModel
+    });
+
+    assertChemicalConservation(initial, observation);
 
     return Object.freeze({
         initial,
