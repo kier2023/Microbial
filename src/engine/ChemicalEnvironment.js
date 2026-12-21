@@ -1,0 +1,112 @@
+import { ChemicalInventory } from "../chemistry/ChemicalInventory.js";
+import { COMPOUND_IDS } from "../chemistry/Compounds.js";
+import { diffuseGrid } from "./Diffusion.js";
+
+export class ChemicalEnvironment {
+    #cells;
+
+    constructor(width, height, cellSize) {
+        for (const value of [width, height, cellSize]) {
+            if (!Number.isFinite(value) || value <= 0) {
+                throw new RangeError("Invalid environment dimensions");
+            }
+        }
+
+        this.width = width;
+        this.height = height;
+        this.cellSize = cellSize;
+
+        this.columns = Math.ceil(width / cellSize);
+        this.rows = Math.ceil(height / cellSize);
+        this.cellCount = this.columns * this.rows;
+
+        if (!Number.isSafeInteger(this.cellCount)) {
+            throw new RangeError("Invalid environmental cell count");
+        }
+
+        this.#cells = Array.from({ length: this.cellCount }, () => new ChemicalInventory());
+
+        Object.freeze(this);
+    }
+
+    indexAt(x, y) {
+        if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x > this.width || y > this.height) {
+            throw new RangeError("Invalid environmental coordinates");
+        }
+
+        const column = Math.min(this.columns - 1, Math.floor(x / this.cellSize));
+        const row = Math.min(this.rows - 1, Math.floor(y / this.cellSize));
+        return row * this.columns + column;
+    }
+
+    inventoryAt(x, y) {
+        return this.#cells[this.indexAt(x, y)];
+    }
+
+    compoundTotals() {
+        const totals = new ChemicalInventory();
+        for (const cell of this.#cells) {
+            for (const compoundId of COMPOUND_IDS) {
+                totals.add(compoundId, cell.get(compoundId));
+            }
+        }
+
+        return totals.snapshot();
+    }
+
+    elementalTotals() {
+        const inventory = new ChemicalInventory(this.compoundTotals());
+
+        return inventory.elementalTotals();
+    }
+
+    diffuseCompound(compoundId, rate) {
+        const source = new Float64Array(this.cellCount);
+        const target = new Float64Array(this.cellCount);
+
+        for (let index = 0; index < this.cellCount; index++) {
+            source[index] = this.#cells[index].get(compoundId);
+        }
+
+        if (rate === 0) {
+            return;
+        }
+
+        diffuseGrid(source, target, this.columns, this.rows, rate);
+
+        let before = 0;
+        let after = 0;
+
+        for (let index = 0; index < this.cellCount; index++) {
+            const quantity = target[index];
+
+            if (!Number.isFinite(quantity) || quantity < 0) {
+                throw new RangeError("Invalid chemical diffusion quantity");
+            }
+
+            before += source[index];
+            after += quantity;
+        }
+
+        if (!Number.isFinite(before) || !Number.isFinite(after)) {
+            throw new RangeError("Chemical diffusion exceeds numeric limits");
+        }
+
+        const scale = Math.max(before, after);
+
+        if (scale > 0 && Math.abs(before - after) / scale > 1e-12) {
+            throw new RangeError("Chemical diffusion violates mass conservation");
+        }
+
+        for (let index = 0; index < this.cellCount; index++) {
+            if (source[index] === target[index]) {
+                continue;
+            }
+
+            const cell = this.#cells[index];
+
+            cell.remove(compoundId, source[index]);
+            cell.add(compoundId, target[index]);
+        }
+    }
+}
