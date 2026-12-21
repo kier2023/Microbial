@@ -24,6 +24,19 @@ export const REACTIONS = Object.freeze({
             carbonDioxide: 2,
             water: 18
         }
+    }),
+
+    biomassOxidation: new ChemicalReaction({
+        id: "biomassOxidation",
+        reactants: {
+            biomass: 1,
+            oxygen: 1.05
+        },
+        products: {
+            carbonDioxide: 1,
+            water: 0.6,
+            ammonia: 0.2
+        }
     })
 });
 

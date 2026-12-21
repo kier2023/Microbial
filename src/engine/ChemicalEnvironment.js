@@ -1,6 +1,9 @@
 import { ChemicalInventory } from "../chemistry/ChemicalInventory.js";
 import { COMPOUND_IDS } from "../chemistry/Compounds.js";
 import { diffuseGrid } from "./Diffusion.js";
+import { ChemicalEnergyModel } from "../chemistry/ChemicalEnergyModel.js";
+import { EnergyBudget } from "../chemistry/EnergyBudget.js";
+import { REACTIONS } from "../chemistry/Reactions.js";
 
 export class ChemicalEnvironment {
     #cells;
@@ -193,5 +196,65 @@ export class ChemicalEnvironment {
             cell.remove(compoundId, source[index]);
             cell.add(compoundId, target[index]);
         }
+    }
+
+    oxidiseBiomass(budget, model, maximumExtent) {
+        if (!(budget instanceof EnergyBudget)) {
+            throw new TypeError("Environmental energy budget expected");
+        }
+
+        if (!(model instanceof ChemicalEnergyModel)) {
+            throw new TypeError("Chemical energy model expected");
+        }
+
+        if (!Number.isFinite(maximumExtent) || maximumExtent <= 0) {
+            throw new RangeError("Invalid biomass oxidation extent");
+        }
+
+        const reaction = REACTIONS.biomassOxidation;
+
+        if (model.reactionEnergy(reaction) <= 0) {
+            throw new RangeError("Biomass oxidation must release chemical energy");
+        }
+
+        let totalOxidised = 0;
+
+        for (const cell of this.#cells) {
+            let extent = maximumExtent;
+
+            for (const [compoundId, coefficient] of Object.entries(reaction.reactants)) {
+                extent = Math.min(
+                    extent,
+                    cell.get(compoundId) / coefficient
+                );
+            }
+
+            if (extent <= 0) {
+                continue;
+            }
+
+            if (extent * reaction.reactants.oxygen > cell.get("oxygen")) {
+                extent *= 1 - Number.EPSILON;
+            }
+
+            if (extent <= 0) {
+                continue;
+            }
+
+            budget.applyReaction(
+                cell,
+                reaction,
+                model,
+                {
+                    extent,
+                    efficiency: 0.5,
+                    captureEnergy: false
+                }
+            );
+
+            totalOxidised += extent;
+        }
+
+        return totalOxidised;
     }
 }

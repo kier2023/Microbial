@@ -809,3 +809,233 @@ test("founding structural biomass must match inherited size", () => {
         RangeError
     );
 });
+
+function createDormantChemicalWorld(overrides = {}) {
+    const world = createWorld({
+        respirationExtentPerTick: 0.25,
+        dormancy: {
+            energyThreshold: 80,
+            metabolicMultiplier: 0.1,
+            sensingInterval: 2,
+            minimumRespirationExtent: 0.25
+        },
+        ...overrides
+    });
+
+    world.environment.inventoryAt(10, 10).transferTo(
+        world.environment.inventoryAt(30, 10),
+        "oxygen",
+        6
+    );
+
+    return world;
+}
+
+test("chemical organisms enter dormancy under respiratory substrate scarcity", () => {
+    const world = createDormantChemicalWorld();
+    const observation = world.step();
+
+    assert.equal(world.population, 1);
+    assert.equal(world.activePopulation, 0);
+    assert.equal(world.dormantPopulation, 1);
+    assert.equal(world.totalDormancyEntries, 1);
+    assert.equal(world.totalDormancyTicks, 1);
+    assert.equal(world.extinct, false);
+    assert.equal(observation.energy.usable, 78);
+    assert.equal(observation.energy.dissipated, 22);
+    assert.equal(observation.energy.total, 620);
+});
+
+test("available glucose and oxygen prevent unnecessary dormancy", () => {
+    const world = createWorld({
+        respirationExtentPerTick: 0.25,
+        dormancy: {
+            energyThreshold: 80,
+            metabolicMultiplier: 0.1,
+            sensingInterval: 2,
+            minimumRespirationExtent: 0.25
+        }
+    });
+
+    world.step();
+
+    assert.equal(world.activePopulation, 1);
+    assert.equal(world.totalDormancyEntries, 0);
+});
+
+test("dormant chemical organisms cannot move or synthesise biomass", () => {
+    const world = createDormantChemicalWorld({
+        movement: {
+            speed: 20,
+            energyPerDistance: 0.5
+        },
+        biosynthesisExtentPerTick: 0.1
+    });
+
+    world.step();
+
+    assert.equal(world.organisms[0].x, 10);
+    assert.equal(world.organisms[0].y, 10);
+    assert.equal(world.organisms[0].chemistry.reserves.biomass, 0);
+    assert.equal(world.organisms[0].chemistry.energy.usable, 78);
+});
+
+test("chemical reactivation occurs only on scheduled sensing ticks", () => {
+    const world = createDormantChemicalWorld();
+
+    world.step();
+
+    world.environment.inventoryAt(30, 10).transferTo(
+        world.environment.inventoryAt(10, 10),
+        "oxygen",
+        6
+    );
+
+    world.step();
+
+    assert.equal(world.dormantPopulation, 1);
+    assert.equal(world.totalReactivations, 0);
+
+    world.step();
+
+    assert.equal(world.activePopulation, 1);
+    assert.equal(world.totalReactivations, 1);
+    assert.equal(world.totalDormancyTicks, 3);
+    assert.equal(world.observe().energy.usable, 74);
+
+    world.step();
+
+    assert.equal(world.activePopulation, 1);
+    assert.equal(world.observe().energy.usable, 74);
+});
+
+test("dormant chemical organisms remain subject to ageing", () => {
+    const world = createDormantChemicalWorld({
+        lifespan: 2
+    });
+
+    world.step();
+    world.step();
+
+    assert.equal(world.extinct, true);
+    assert.equal(world.totalDormantDeaths, 1);
+    assert.equal(world.totalDormancyTicks, 2);
+    assert.equal(world.totalReactivations, 0);
+});
+
+test("dormant chemical organisms remain subject to starvation", () => {
+    const world = createDormantChemicalWorld({
+        dormancy: {
+            energyThreshold: 80,
+            metabolicMultiplier: 0.5,
+            sensingInterval: 2,
+            minimumRespirationExtent: 0.25
+        }
+    });
+
+    for (let tick = 0; tick < 8; tick++) {
+        world.step();
+    }
+
+    assert.equal(world.extinct, true);
+    assert.equal(world.totalDormantDeaths, 1);
+    assert.equal(world.observe().energy.total, 620);
+});
+
+test("environmental biomass oxidation releases chemically identifiable products", () => {
+    const world = createWorld({
+        biomassOxidationExtentPerTick: 1
+    });
+
+    const observation = world.step();
+
+    assert.equal(observation.stocks.environment.biomass, 4);
+    assert.equal(observation.stocks.environment.carbonDioxide, 4);
+    assert.ok(Math.abs(observation.stocks.environment.water - 2.4) <= 1e-10);
+    assert.ok(Math.abs(observation.stocks.environment.ammonia - 0.8) <= 1e-10);
+
+    assert.equal(world.environmentalDissipatedEnergy, 48);
+    assert.equal(observation.energy.dissipated, 88);
+    assert.equal(observation.energy.total, 620);
+});
+
+test("environmental biomass oxidation consumes oxygen", () => {
+    const world = createWorld({
+        biomassOxidationExtentPerTick: 1
+    });
+
+    const before = world.observe().stocks.environment.oxygen;
+    const observation = world.step();
+    const after = observation.stocks.environment.oxygen;
+
+    assert.ok(Math.abs(before - after - 4.2) <= 1e-10);
+});
+
+test("environmental biomass oxidation is limited by local oxygen availability", () => {
+    const world = createWorld({
+        biomassOxidationExtentPerTick: 1
+    });
+
+    const source = world.environment.inventoryAt(10, 10);
+    const target = world.environment.inventoryAt(30, 10);
+
+    source.transferTo(target, "oxygen", 6);
+
+    world.step();
+
+    assert.equal(source.get("biomass"), 2);
+    assert.equal(target.get("biomass"), 1);
+    assert.equal(source.get("ammonia"), 0);
+});
+
+test("environmental decomposition continues after ecosystem extinction", () => {
+    const world = createWorld({
+        lifespan: 1,
+        biomassOxidationExtentPerTick: 1
+    });
+
+    for (let tick = 0; tick < 6; tick++) {
+        world.step();
+    }
+
+    const observation = world.observe();
+
+    assert.equal(world.extinct, true);
+    assert.equal(world.necromassCount, 0);
+    assert.equal(observation.stocks.environment.biomass, 0);
+
+    assert.equal(observation.energy.usable, 0);
+
+    assert.ok(Math.abs(observation.energy.dissipated - 220) <= 1e-10);
+    assert.ok(Math.abs(observation.energy.chemical - 400) <= 1e-10);
+    assert.ok(Math.abs(observation.energy.total - 620) <= 1e-10);
+});
+
+test("biomass oxidation conserves individual elements and accounted energy", () => {
+    const world = createWorld({
+        biomassOxidationExtentPerTick: 0.25,
+        diffusionRates: {
+            oxygen: 0.2,
+            ammonia: 0.15,
+            carbonDioxide: 0.1
+        }
+    });
+
+    for (let tick = 0; tick < 20; tick++) {
+        const observation = world.step();
+
+        for (const element of Object.keys(world.initial.elements)) {
+            assert.ok(
+                Math.abs(
+                    observation.elements[element] -
+                    world.initial.elements[element]
+                ) <= 1e-10
+            );
+        }
+
+        assert.ok(
+            Math.abs(observation.energy.total - world.initial.energy)
+                <= 1e-10
+        );
+    }
+});

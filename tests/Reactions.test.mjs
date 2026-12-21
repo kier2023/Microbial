@@ -8,7 +8,8 @@ import { ChemicalReaction } from "../src/chemistry/ChemicalReaction.js";
 test("metabolic registry defines the initial biological reactions", () => {
     assert.deepEqual(REACTION_IDS, [
         "aerobicRespiration",
-        "biomassSynthesis"
+        "biomassSynthesis",
+        "biomassOxidation"
     ]);
 
     for (const reaction of Object.values(REACTIONS)) {

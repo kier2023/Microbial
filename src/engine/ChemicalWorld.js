@@ -4,6 +4,7 @@ import { observeChemicalSystem, assertChemicalConservation } from "./ChemicalAcc
 import { COMPOUNDS } from "../chemistry/Compounds.js";
 import { REACTIONS } from "../chemistry/Reactions.js";
 import { ChemicalGenetics } from "./ChemicalGenetics.js";
+import { EnergyBudget } from "../chemistry/EnergyBudget.js";
 
 export class ChemicalWorld {
     #tick = 0;
@@ -14,6 +15,11 @@ export class ChemicalWorld {
     #totalDeaths = 0;
     #nextOrganismId = 1;
     #totalMutations = 0;
+    #totalDormancyEntries = 0;
+    #totalReactivations = 0;
+    #totalDormancyTicks = 0;
+    #totalDormantDeaths = 0;
+    #environmentalBudget = new EnergyBudget();
 
     constructor({
         genesis,
@@ -27,7 +33,9 @@ export class ChemicalWorld {
         biosynthesisExtentPerTick = 0,
         reproduction = null,
         movement = null,
-        genetics = null
+        genetics = null,
+        dormancy = null,
+        biomassOxidationExtentPerTick = 0
     }) {
         if (!Number.isFinite(maintenanceCost) || maintenanceCost <= 0) {
             throw new RangeError("Invalid maintenance energy cost");
@@ -89,6 +97,32 @@ export class ChemicalWorld {
             throw new TypeError("ChemicalGenetics expected");
         }
 
+        if (dormancy !== null) {
+            if (typeof dormancy !== "object" || Array.isArray(dormancy)) {
+                throw new TypeError("Dormancy parameters expected");
+            }
+
+            if (!Number.isFinite(dormancy.energyThreshold) || dormancy.energyThreshold <= 0) {
+                throw new RangeError("Invalid dormancy energy threshold");
+            }
+
+            if (!Number.isFinite(dormancy.metabolicMultiplier) || dormancy.metabolicMultiplier <= 0 || dormancy.metabolicMultiplier >= 1) {
+                throw new RangeError("Invalid dormant metabolic multiplier");
+            }
+
+            if (!Number.isSafeInteger(dormancy.sensingInterval) || dormancy.sensingInterval <= 0) {
+                throw new RangeError("Invalid dormant sensing interval");
+            }
+
+            if (!Number.isFinite(dormancy.minimumRespirationExtent) || dormancy.minimumRespirationExtent <= 0) {
+                throw new RangeError("Invalid reactivation requirement");
+            }
+        }
+
+        if (!Number.isFinite(biomassOxidationExtentPerTick) || biomassOxidationExtentPerTick < 0) {
+            throw new RangeError("Invalid biomass oxidation rate");
+        }
+
         for (const [compoundId, rate] of Object.entries(diffusionRates)) {
             if (!Object.hasOwn(COMPOUNDS, compoundId)) {
                 throw new RangeError(`Unknown diffusion compound: ${compoundId}`);
@@ -113,6 +147,12 @@ export class ChemicalWorld {
         this.decompositionDuration = decompositionDuration;
         this.biosynthesisExtentPerTick = biosynthesisExtentPerTick;
         this.#energyModel = genesis.profile.energyModel;
+        this.biomassOxidationExtentPerTick = biomassOxidationExtentPerTick;
+
+        if (biomassOxidationExtentPerTick > 0 && this.#energyModel.reactionEnergy(REACTIONS.biomassOxidation) <= 0) {
+            throw new RangeError("Environmental biomass oxidation must release energy");
+        }
+
         this.genetics = genetics;
         this.#organisms = established.founders.map(
             (founder, index) => {
@@ -132,7 +172,9 @@ export class ChemicalWorld {
                     birthTick: 0,
                     genome,
                     mutations: Object.freeze([]),
-                    chemistry: founder.chemistry
+                    chemistry: founder.chemistry,
+                    dormant: false,
+                    dormantSince: null,
                 });
             }
         );
@@ -140,6 +182,12 @@ export class ChemicalWorld {
         this.#nextOrganismId = this.#organisms.length + 1;
         this.reproduction = reproduction === null ? null : Object.freeze({biomass: reproduction.biomass, energy: reproduction.energy});
         this.movement = movement === null ? null : Object.freeze({speed: movement.speed, energyPerDistance: movement.energyPerDistance});
+        this.dormancy = dormancy === null ? null : Object.freeze({
+            energyThreshold: dormancy.energyThreshold,
+            metabolicMultiplier: dormancy.metabolicMultiplier,
+            sensingInterval: dormancy.sensingInterval,
+            minimumRespirationExtent: dormancy.minimumRespirationExtent
+        });
 
         Object.freeze(this);
     }
@@ -158,6 +206,33 @@ export class ChemicalWorld {
 
     get totalMutations() {
         return this.#totalMutations;
+    }
+
+    get dormantPopulation() {
+        return this.#organisms.reduce(
+            (count, organism) => count + Number(organism.dormant),
+            0
+        );
+    }
+
+    get activePopulation() {
+        return this.population - this.dormantPopulation;
+    }
+
+    get totalDormancyEntries() {
+        return this.#totalDormancyEntries;
+    }
+
+    get totalReactivations() {
+        return this.#totalReactivations;
+    }
+
+    get totalDormancyTicks() {
+        return this.#totalDormancyTicks;
+    }
+
+    get totalDormantDeaths() {
+        return this.#totalDormantDeaths;
     }
 
     get organisms() {
@@ -181,6 +256,10 @@ export class ChemicalWorld {
         return this.#necromass.length;
     }
 
+    get environmentalDissipatedEnergy() {
+        return this.#environmentalBudget.dissipated;
+    }
+
     observe() {
         return observeChemicalSystem({
             environment: this.environment,
@@ -191,7 +270,7 @@ export class ChemicalWorld {
                 remains => remains.inventory
             ),
             energyModel: this.#energyModel,
-            archivedDissipatedEnergy: this.#archivedDissipatedEnergy
+            archivedDissipatedEnergy: this.#archivedDissipatedEnergy + this.#environmentalBudget.dissipated
         });
     }
 
@@ -216,6 +295,84 @@ export class ChemicalWorld {
         }
 
         return potential;
+    }
+
+    #canRespire(organism) {
+        const inventory = this.environment.inventoryAt(
+            organism.x,
+            organism.y
+        );
+
+        const reserves = organism.chemistry.snapshot().reserves;
+
+        let potential = this.respirationExtentPerTick;
+
+        for (const [compoundId, coefficient] of Object.entries(REACTIONS.aerobicRespiration.reactants)) {
+            potential = Math.min(
+                potential,
+                (inventory.get(compoundId) + reserves[compoundId]) / coefficient
+            );
+        }
+
+        return potential >= this.dormancy.minimumRespirationExtent;
+    }
+
+    #considerDormancy(organism) {
+        if (this.dormancy === null || organism.dormant) {
+            return organism;
+        }
+
+        if (organism.chemistry.usableEnergy > this.dormancy.energyThreshold || this.#canRespire(organism)) {
+            return organism;
+        }
+
+        this.#totalDormancyEntries++;
+
+        return Object.freeze({
+            ...organism,
+            dormant: true,
+            dormantSince: this.#tick
+        });
+    }
+
+    #advanceDormant(organism) {
+        const chemistry = organism.chemistry;
+
+        const maintenanceCost = this.#maintenanceFor(organism) * this.dormancy.metabolicMultiplier;
+
+        if (!Number.isFinite(maintenanceCost) || maintenanceCost <= 0) {
+            throw new RangeError("Invalid dormant maintenance cost");
+        }
+
+        this.#totalDormancyTicks++;
+
+        chemistry.spendEnergy(
+            Math.min(
+                chemistry.usableEnergy,
+                maintenanceCost
+            )
+        );
+
+        const age = this.#tick - organism.birthTick;
+
+        if (chemistry.usableEnergy <= 0 || age >= this.#lifespanFor(organism)) {
+            this.#recordDeath(organism);
+            return null;
+        }
+
+        const elapsed = this.#tick - organism.dormantSince;
+
+        if (elapsed > 0 && elapsed % this.dormancy.sensingInterval === 0 && this.#canRespire(organism)) {
+            this.#totalReactivations++;
+
+            return Object.freeze({
+                ...organism,
+                dormant: false,
+                dormantSince: null
+            });
+        }
+
+        return organism;
     }
 
     #moveOrganism(organism) {
@@ -343,7 +500,9 @@ export class ChemicalWorld {
             birthTick: this.#tick,
             genome,
             mutations,
-            chemistry: offspringChemistry
+            chemistry: offspringChemistry,
+            dormant: false,
+            dormantSince: null,
         });
     }
 
@@ -361,6 +520,10 @@ export class ChemicalWorld {
         this.#necromass.push(necromass);
         this.#archivedDissipatedEnergy += remains.dissipatedEnergy;
         this.#totalDeaths++;
+
+        if (organism.dormant) {
+            this.#totalDormantDeaths++;
+        }
     }
 
     step() {
@@ -369,6 +532,18 @@ export class ChemicalWorld {
         const survivors = [];
 
         for (let organism of this.#organisms) {
+            organism = this.#considerDormancy(organism);
+
+            if (organism.dormant) {
+                const survivor = this.#advanceDormant(organism);
+
+                if (survivor !== null) {
+                    survivors.push(survivor);
+                }
+
+                continue;
+            }
+
             organism = this.#moveOrganism(organism);
 
             const chemistry = organism.chemistry;
@@ -447,6 +622,14 @@ export class ChemicalWorld {
         this.#necromass = this.#necromass.filter(
             remains => !remains.decomposed
         );
+
+        if (this.biomassOxidationExtentPerTick > 0) {
+            this.environment.oxidiseBiomass(
+                this.#environmentalBudget,
+                this.#energyModel,
+                this.biomassOxidationExtentPerTick
+            );
+        }
 
         if (this.#tick % this.diffusionInterval === 0) {
             for (const [compoundId, rate] of Object.entries(this.diffusionRates)) {
