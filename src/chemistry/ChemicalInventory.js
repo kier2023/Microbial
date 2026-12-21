@@ -86,6 +86,30 @@ export class ChemicalInventory {
         target.#quantities[compoundId] = targetUpdated;
     }
 
+    applyChanges(changes) {
+        const updated = { ...this.#quantities };
+
+        for (const [compoundId, change] of Object.entries(changes)) {
+            this.#validateCompound(compoundId);
+
+            if (!Number.isFinite(change)) {
+                throw new RangeError(`Invalid chemical change: ${change}`);
+            }
+
+            const quantity = updated[compoundId] + change;
+
+            this.#validateQuantity(quantity);
+
+            if (change !== 0 && quantity === updated[compoundId]) {
+                throw new RangeError("Chemical change exceeds numerical precision");
+            }
+
+            updated[compoundId] = quantity;
+        }
+
+        this.#quantities = updated;
+    }
+
     elementalTotals() {
         const totals = Object.fromEntries(
             ELEMENT_SYMBOLS.map(symbol => [symbol, 0])
