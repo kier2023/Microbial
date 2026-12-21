@@ -8,7 +8,7 @@ Use a modern Node.js version supporting native test mocking (recorded environmen
 
 ```sh
 node --test
-node --test tests/World.test.mjs tests/Dormancy.test.mjs
+node --test tests/engine/World.test.mjs tests/engine/Dormancy.test.mjs
 ```
 
 Use individual test files to isolate a mechanism; execute the full suite before submitting changes. See `tests/` for available coverage.
