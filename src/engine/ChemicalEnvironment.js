@@ -20,13 +20,67 @@ export class ChemicalEnvironment {
         this.rows = Math.ceil(height / cellSize);
         this.cellCount = this.columns * this.rows;
 
-        if (!Number.isSafeInteger(this.cellCount)) {
+        if (!Number.isSafeInteger(this.cellCount) || this.cellCount <= 0) {
             throw new RangeError("Invalid environmental cell count");
         }
 
         this.#cells = Array.from({ length: this.cellCount }, () => new ChemicalInventory());
 
         Object.freeze(this);
+    }
+
+    static fromInventory(width, height, cellSize, source) {
+        if (!(source instanceof ChemicalInventory)) {
+            throw new TypeError("Source chemical inventory expected");
+        }
+
+        const environment = new ChemicalEnvironment(
+            width,
+            height,
+            cellSize
+        );
+
+        const initial = source.snapshot();
+        const remaining = new ChemicalInventory(initial);
+
+        for (let index = 0; index < environment.cellCount; index++) {
+            const cellsRemaining = environment.cellCount - index;
+
+            const quantities = Object.fromEntries(
+                COMPOUND_IDS.map(compoundId => [
+                    compoundId,
+                    remaining.get(compoundId) / cellsRemaining
+                ])
+            );
+
+            remaining.transferManyTo(
+                environment.#cells[index],
+                quantities
+            );
+        }
+
+        const distributed = environment.compoundTotals();
+
+        for (const compoundId of COMPOUND_IDS) {
+            const before = initial[compoundId];
+            const after = distributed[compoundId];
+            const scale = Math.max(before, after);
+
+            if (scale > 0 && Math.abs(before - after) / scale > 1e-12) {
+                throw new RangeError("Environmental allocation violates conservation");
+            }
+        }
+
+        source.applyChanges(
+            Object.fromEntries(
+                COMPOUND_IDS.map(compoundId => [
+                    compoundId,
+                    -initial[compoundId]
+                ])
+            )
+        );
+
+        return environment;
     }
 
     indexAt(x, y) {

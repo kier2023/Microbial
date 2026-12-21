@@ -1,6 +1,7 @@
 import { ChemicalInventory } from "../chemistry/ChemicalInventory.js";
 import { EnergyBudget } from "../chemistry/EnergyBudget.js";
 import { MetabolicProfile } from "../chemistry/MetabolicProfile.js";
+import { REACTIONS } from "../chemistry/Reactions.js";
 
 export class OrganismChemistry {
     #reserve;
@@ -18,6 +19,43 @@ export class OrganismChemistry {
         this.#reserve = new ChemicalInventory();
         this.#structure = new ChemicalInventory();
         this.#budget = new EnergyBudget();
+    }
+
+    static createFounder(source, profile, { biomass, respirationExtent}) {
+        if (!(source instanceof ChemicalInventory)) {
+            throw new TypeError("Source chemical inventory expected");
+        }
+
+        if (!Number.isFinite(biomass) || biomass <= 0) {
+            throw new RangeError("Founder requires positive structural biomass");
+        }
+
+        if (!Number.isFinite(respirationExtent) || respirationExtent <= 0) {
+            throw new RangeError("Founder requires positive respiration extent");
+        }
+
+        const founder = new OrganismChemistry(profile);
+
+        const withdrawals = {biomass};
+
+        for (const [compoundId, coefficient] of Object.entries(REACTIONS.aerobicRespiration.reactants)) {
+            withdrawals[compoundId] = coefficient * respirationExtent;
+        }
+
+        const preview = new ChemicalInventory(source.snapshot());
+
+        preview.transferManyTo(founder.#reserve, withdrawals);
+
+        founder.allocateStructuralBiomass(biomass);
+        founder.respire(respirationExtent);
+
+        const changes = Object.fromEntries(
+            Object.entries(withdrawals).map(([compoundId, quantity]) => [compoundId, -quantity])
+        );
+
+        source.applyChanges(changes);
+
+        return founder;
     }
 
     get terminated() {

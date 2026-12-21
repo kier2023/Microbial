@@ -287,3 +287,99 @@ test("failed chemical diffusion leaves inventories unchanged", () => {
     assert.deepEqual(environment.compoundTotals(), before);
     assert.equal(cell.get("glucose"), Number.MIN_VALUE);
 });
+
+test("environmental genesis distributes finite compound reserves", () => {
+    const source = new ChemicalInventory({
+        glucose: 100,
+        oxygen: 200
+    });
+
+    const environment = ChemicalEnvironment.fromInventory(
+        40,
+        40,
+        20,
+        source
+    );
+
+    for (const [x, y] of [
+        [10, 10],
+        [30, 10],
+        [10, 30],
+        [30, 30]
+    ]) {
+        const cell = environment.inventoryAt(x, y);
+
+        assert.equal(cell.get("glucose"), 25);
+        assert.equal(cell.get("oxygen"), 50);
+    }
+
+    assert.equal(source.get("glucose"), 0);
+    assert.equal(source.get("oxygen"), 0);
+});
+
+test("environmental genesis conserves individual elements", () => {
+    const source = new ChemicalInventory({
+        glucose: 100,
+        oxygen: 200,
+        ammonia: 80,
+        water: 400
+    });
+
+    const before = source.elementalTotals();
+
+    const environment = ChemicalEnvironment.fromInventory(
+        40,
+        40,
+        20,
+        source
+    );
+
+    assert.deepEqual(environment.elementalTotals(), before);
+
+    assert.deepEqual(
+        source.snapshot(),
+        new ChemicalInventory().snapshot()
+    );
+});
+
+test("environmental genesis supports fractional compound allocations", () => {
+    const source = new ChemicalInventory({
+        glucose: 1,
+        ammonia: 0.5
+    });
+
+    const environment = ChemicalEnvironment.fromInventory(
+        60,
+        60,
+        20,
+        source
+    );
+
+    const totals = environment.compoundTotals();
+
+    assert.ok(Math.abs(totals.glucose - 1) <= 1e-12);
+    assert.ok(Math.abs(totals.ammonia - 0.5) <= 1e-12);
+
+    assert.equal(source.get("glucose"), 0);
+    assert.equal(source.get("ammonia"), 0);
+});
+
+test("failed environmental genesis leaves source reserves unchanged", () => {
+    const source = new ChemicalInventory({
+        glucose: 100,
+        oxygen: 200
+    });
+
+    const before = source.snapshot();
+
+    assert.throws(() => {
+        ChemicalEnvironment.fromInventory(
+            0,
+            40,
+            20,
+            source
+        );
+    }, RangeError);
+
+    assert.deepEqual(source.snapshot(), before);
+});

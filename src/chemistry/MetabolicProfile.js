@@ -45,6 +45,10 @@ export class MetabolicProfile {
         this.#biosynthesisCost = synthesisCost;
     }
 
+    get energyModel() {
+        return this.#energyModel;
+    }
+
     #validateEfficiency(efficiency) {
         if (!Number.isFinite(efficiency) || efficiency <= 0 || efficiency >= 1) {
             throw new RangeError("Invalid metabolic efficiency");
