@@ -366,3 +366,36 @@ test("respiration defers when energy dissipation cannot be represented", () => {
         1
     );
 });
+// A pre-existing biomass reserve makes very small synthesis increments
+// inaccurate, even when they are large enough to alter its stored value.
+test("biosynthesis defers when a positive biomass increment is inaccurate", () => {
+    const organism = createChemistry();
+    const preparation = new ChemicalInventory({ glucose: 1e-12, oxygen: 6e-12, biomass: 0.3784765808774294 });
+    organism.respireFrom(preparation, 1e-12);
+    organism.excreteProductsTo(new ChemicalInventory());
+    organism.receiveFrom(preparation, "biomass", 0.3784765808774294);
+
+    const extent = 9.155700672760934e-17;
+    const source = new ChemicalInventory({ glucose: 7 * extent, ammonia: 8 * extent });
+    const matterBefore = source.snapshot();
+    const organismBefore = organism.snapshot();
+
+    assert.equal(organism.synthesiseFrom(source, extent), 0);
+    assert.deepEqual(source.snapshot(), matterBefore);
+    assert.deepEqual(organism.snapshot(), organismBefore);
+});
+
+test("respiration defers when a positive environmental withdrawal is inaccurate", () => {
+    const organism = createChemistry();
+    const source = new ChemicalInventory({ glucose: 1e-14, oxygen: 4 });
+    const requestedOxygen = 6e-14;
+
+    // A conventional nonzero-change check would allow this transfer.
+    assert.notEqual(4 - requestedOxygen, 4);
+    const before = source.snapshot();
+    const organismBefore = organism.snapshot();
+
+    assert.equal(organism.respireFrom(source, 1), 0);
+    assert.deepEqual(source.snapshot(), before);
+    assert.deepEqual(organism.snapshot(), organismBefore);
+});

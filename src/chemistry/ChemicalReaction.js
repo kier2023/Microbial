@@ -1,6 +1,8 @@
 import { COMPOUND_IDS } from "./Compounds.js";
 import { ELEMENT_SYMBOLS } from "./Elements.js";
 import { ChemicalInventory } from "./ChemicalInventory.js";
+import { NumericalPrecisionError } from "./NumericalPrecisionError.js";
+import { assertRepresentableChange } from "./ReactionPrecision.js";
 
 const BALANCE_TOLERANCE = 1e-12;
 
@@ -32,8 +34,12 @@ export class ChemicalReaction {
         for (const [compoundId, coefficient] of Object.entries(this.reactants)) {
             const required = coefficient * extent;
 
-            if (!Number.isFinite(required) || required <= 0) {
+            if (!Number.isFinite(required)) {
                 throw new RangeError("Invalid reactant quantity");
+            }
+
+            if (required === 0) {
+                throw new NumericalPrecisionError("Reactant quantity underflows numerical precision");
             }
 
             if (inventory.get(compoundId) < required) {
@@ -55,10 +61,22 @@ export class ChemicalReaction {
 
             const change = coefficient * extent;
 
-            if (!Number.isFinite(change) || change === 0) {
+            if (!Number.isFinite(change)) {
                 throw new RangeError("Invalid reaction quantity");
             }
 
+            if (change === 0) {
+                throw new NumericalPrecisionError("Reaction quantity underflows numerical precision");
+            }
+
+            const before = inventory.get(compoundId);
+            const after = before + change;
+
+            if (!Number.isFinite(after) || after < 0) {
+                throw new RangeError("Invalid reaction product quantity");
+            }
+
+            assertRepresentableChange(before, after, change, compoundId);
             changes[compoundId] = change;
         }
 

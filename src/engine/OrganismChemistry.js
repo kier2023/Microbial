@@ -3,6 +3,7 @@ import { EnergyBudget } from "../chemistry/EnergyBudget.js";
 import { MetabolicProfile } from "../chemistry/MetabolicProfile.js";
 import { REACTIONS } from "../chemistry/Reactions.js";
 import { NumericalPrecisionError } from "../chemistry/NumericalPrecisionError.js";
+import { assertRepresentableChange } from "../chemistry/ReactionPrecision.js";
 
 export class OrganismChemistry {
     #reserve;
@@ -235,6 +236,17 @@ export class OrganismChemistry {
                 previewReserve,
                 withdrawals
             );
+
+            for (const [compoundId, quantity] of Object.entries(withdrawals)) {
+                assertRepresentableChange(
+                    source.get(compoundId), previewSource.get(compoundId),
+                    -quantity, `environmental ${compoundId}`
+                );
+                assertRepresentableChange(
+                    this.#reserve.get(compoundId), previewReserve.get(compoundId),
+                    quantity, `intracellular ${compoundId}`
+                );
+            }
 
             execute(
                 previewReserve,

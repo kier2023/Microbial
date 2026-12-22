@@ -5,6 +5,7 @@ import { EnergyBudget } from "../../src/chemistry/EnergyBudget.js";
 import { ChemicalInventory } from "../../src/chemistry/ChemicalInventory.js";
 import { ChemicalReaction } from "../../src/chemistry/ChemicalReaction.js";
 import { ChemicalEnergyModel } from "../../src/chemistry/ChemicalEnergyModel.js";
+import { NumericalPrecisionError } from "../../src/chemistry/NumericalPrecisionError.js";
 import { REACTIONS } from "../../src/chemistry/Reactions.js";
 
 test("energy budgets initialise without dissipated energy", () => {
@@ -465,4 +466,97 @@ test("cloned energy budgets preserve independent expenditure histories", () => {
     assert.equal(original.dissipated, 25);
     assert.equal(cloned.usable, 60);
     assert.equal(cloned.dissipated, 40);
+});
+
+test("observed pilot biosynthesis is rejected atomically when rounded biomass is inaccurate", () => {
+    const extent = 9.155700672760934e-17;
+    const inventory = new ChemicalInventory({
+        glucose: 7 * extent,
+        ammonia: 8 * extent,
+        biomass: 0.3784765808774294
+    });
+    const budget = new EnergyBudget(1e-12);
+    const matterBefore = inventory.snapshot();
+    const energyBefore = budget.snapshot();
+
+    assert.throws(
+        () => budget.applyReaction(inventory, REACTIONS.biomassSynthesis, createEnergyModel(), {
+            extent, efficiency: 0.8, processCost: 40, captureEnergy: false
+        }),
+        error => error instanceof NumericalPrecisionError && /biomass/.test(error.message)
+    );
+
+    assert.deepEqual(inventory.snapshot(), matterBefore);
+    assert.deepEqual(budget.snapshot(), energyBefore);
+});
+
+test("reaction energy rounding is rejected even when both energy stocks change", () => {
+    const extent = 1.0353759530588892e-15;
+    const inventory = new ChemicalInventory({ glucose: extent, oxygen: 6 * extent });
+    const budget = new EnergyBudget(240);
+    const before = inventory.snapshot();
+
+    assert.throws(
+        () => budget.applyReaction(inventory, REACTIONS.aerobicRespiration, createEnergyModel(), {
+            extent, efficiency: 0.8
+        }),
+        NumericalPrecisionError
+    );
+
+    assert.deepEqual(inventory.snapshot(), before);
+    assert.deepEqual(budget.snapshot(), { usable: 240, dissipated: 0 });
+});
+
+test("inconsistent energy models remain hard errors rather than numerical deferrals", () => {
+    class InconsistentModel extends ChemicalEnergyModel {
+        reactionEnergy(reaction) {
+            return super.reactionEnergy(reaction) * 2;
+        }
+    }
+
+    const model = new InconsistentModel({
+        glucose: 100, oxygen: 0, water: 0, carbonDioxide: 0,
+        ammonia: 0, lacticAcid: 45, aceticAcid: 30, biomass: 12
+    });
+    const inventory = new ChemicalInventory({ glucose: 1, oxygen: 6 });
+    const budget = new EnergyBudget();
+    const before = inventory.snapshot();
+
+    assert.throws(
+        () => budget.applyReaction(inventory, REACTIONS.aerobicRespiration, model, {
+            efficiency: 0.8
+        }),
+        error => error instanceof RangeError
+            && !(error instanceof NumericalPrecisionError)
+            && /violates chemical energy accounting/.test(error.message)
+    );
+    assert.deepEqual(inventory.snapshot(), before);
+    assert.deepEqual(budget.snapshot(), { usable: 0, dissipated: 0 });
+});
+
+test("a reaction producing unexpected matter is not treated as a precision limitation", () => {
+    class InconsistentReaction extends ChemicalReaction {
+        applyMatter(inventory, extent) {
+            super.applyMatter(inventory, extent);
+            inventory.add("water", 1);
+        }
+    }
+
+    const reaction = new InconsistentReaction({
+        id: "inconsistent",
+        reactants: { glucose: 1, oxygen: 6 },
+        products: { carbonDioxide: 6, water: 6 }
+    });
+    const inventory = new ChemicalInventory({ glucose: 1, oxygen: 6 });
+    const budget = new EnergyBudget();
+    const before = inventory.snapshot();
+
+    assert.throws(
+        () => budget.applyReaction(inventory, reaction, createEnergyModel(), { efficiency: 0.8 }),
+        error => error instanceof RangeError
+            && !(error instanceof NumericalPrecisionError)
+            && /violates stoichiometric accounting/.test(error.message)
+    );
+    assert.deepEqual(inventory.snapshot(), before);
+    assert.deepEqual(budget.snapshot(), { usable: 0, dissipated: 0 });
 });

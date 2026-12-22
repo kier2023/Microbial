@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 
 import { ChemicalEnvironment } from "../../src/engine/ChemicalEnvironment.js";
 import { ChemicalInventory } from "../../src/chemistry/ChemicalInventory.js";
+import { EnergyBudget } from "../../src/chemistry/EnergyBudget.js";
+import { ChemicalEnergyModel } from "../../src/chemistry/ChemicalEnergyModel.js";
 
 test("chemical environments define a spatial grid", () => {
     const environment = new ChemicalEnvironment(100, 60, 20);
@@ -382,4 +384,25 @@ test("failed environmental genesis leaves source reserves unchanged", () => {
     }, RangeError);
 
     assert.deepEqual(source.snapshot(), before);
+});
+test("unrepresentable biomass oxidation defers without preventing neighbouring reactions", () => {
+    const environment = new ChemicalEnvironment(40, 20, 20);
+    const trace = environment.inventoryAt(10, 10);
+    trace.add("biomass", 1e-20);
+    trace.add("oxygen", 4);
+    const normal = environment.inventoryAt(30, 10);
+    normal.add("biomass", 1);
+    normal.add("oxygen", 4);
+
+    const energy = new EnergyBudget();
+    const model = new ChemicalEnergyModel({
+        glucose: 100, oxygen: 0, water: 0, carbonDioxide: 0,
+        ammonia: 0, lacticAcid: 45, aceticAcid: 30, biomass: 12
+    });
+    const before = trace.snapshot();
+
+    assert.equal(environment.oxidiseBiomass(energy, model, 1), 1);
+    assert.deepEqual(trace.snapshot(), before);
+    assert.equal(normal.get("biomass"), 0);
+    assert.equal(energy.dissipated, 12);
 });

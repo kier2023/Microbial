@@ -4,6 +4,7 @@ import { diffuseGrid } from "./Diffusion.js";
 import { ChemicalEnergyModel } from "../chemistry/ChemicalEnergyModel.js";
 import { EnergyBudget } from "../chemistry/EnergyBudget.js";
 import { REACTIONS } from "../chemistry/Reactions.js";
+import { NumericalPrecisionError } from "../chemistry/NumericalPrecisionError.js";
 
 export class ChemicalEnvironment {
     #cells;
@@ -241,16 +242,24 @@ export class ChemicalEnvironment {
                 continue;
             }
 
-            budget.applyReaction(
-                cell,
-                reaction,
-                model,
-                {
-                    extent,
-                    efficiency: 0.5,
-                    captureEnergy: false
+            try {
+                budget.applyReaction(
+                    cell,
+                    reaction,
+                    model,
+                    {
+                        extent,
+                        efficiency: 0.5,
+                        captureEnergy: false
+                    }
+                );
+            } catch (error) {
+                if (error instanceof NumericalPrecisionError) {
+                    continue;
                 }
-            );
+
+                throw error;
+            }
 
             totalOxidised += extent;
         }

@@ -2,6 +2,7 @@ import { ChemicalInventory } from "./ChemicalInventory.js";
 import { ChemicalReaction } from "./ChemicalReaction.js";
 import { ChemicalEnergyModel } from "./ChemicalEnergyModel.js";
 import { NumericalPrecisionError } from "./NumericalPrecisionError.js";
+import { REACTION_TOLERANCE, relativeDifference, assertRepresentableChange } from "./ReactionPrecision.js";
 
 export class EnergyBudget {
     #usable;
@@ -135,7 +136,12 @@ export class EnergyBudget {
             throw new NumericalPrecisionError("Process cost exceeds numerical precision");
         }
 
-        const released = model.reactionEnergy(reaction) * extent;
+        const releasePerExtent = model.reactionEnergy(reaction);
+        const released = releasePerExtent * extent;
+
+        if (released === 0 && releasePerExtent !== 0) {
+            throw new NumericalPrecisionError("Reaction energy underflows numerical precision");
+        }
 
         if (!Number.isFinite(released) || released === 0) {
             throw new RangeError("Invalid reaction energy difference");
@@ -171,6 +177,9 @@ export class EnergyBudget {
             );
         }
 
+        assertRepresentableChange(this.#usable, updatedUsable, usableChange, "usable energy");
+        assertRepresentableChange(this.#dissipated, updatedDissipated, energyLoss, "dissipated energy");
+
         const before = inventory.snapshot();
         const preview = new ChemicalInventory(before);
 
@@ -179,19 +188,40 @@ export class EnergyBudget {
         const after = preview.snapshot();
 
         let observedRelease = 0;
+        let plannedRelease = 0;
+        const changes = {};
 
         for (const compoundId of Object.keys(before)) {
-            observedRelease += (before[compoundId] - after[compoundId]) * model.get(compoundId);
+            const coefficient = (reaction.products[compoundId] ?? 0)
+                - (reaction.reactants[compoundId] ?? 0);
+            const change = coefficient * extent;
+
+            if (after[compoundId] !== before[compoundId] + change) {
+                throw new RangeError("Reaction violates stoichiometric accounting");
+            }
+
+            if (change !== 0) {
+                changes[compoundId] = change;
+            }
+
+            const value = model.get(compoundId);
+            plannedRelease -= change * value;
+            observedRelease += (before[compoundId] - after[compoundId]) * value;
         }
 
-        const discrepancy = Math.abs(observedRelease - released);
-        const scale = Math.max(Math.abs(observedRelease), Math.abs(released));
-
-        if (!Number.isFinite(observedRelease) || discrepancy / scale > 1e-10) {
+        if (!Number.isFinite(plannedRelease) || !Number.isFinite(observedRelease)
+            || relativeDifference(plannedRelease, released) > REACTION_TOLERANCE) {
             throw new RangeError("Reaction violates chemical energy accounting");
         }
 
-        reaction.applyMatter(inventory, extent);
+        // The actual rounded inventory was verified against the exact
+        // reaction plan above. If its energy delta cannot meet the existing
+        // accuracy requirement, leave the whole reaction uncommitted.
+        if (relativeDifference(observedRelease, released) > REACTION_TOLERANCE) {
+            throw new NumericalPrecisionError("Reaction energy delta exceeds numerical precision");
+        }
+
+        inventory.applyChanges(changes);
 
         this.#usable = updatedUsable;
         this.#dissipated = updatedDissipated;

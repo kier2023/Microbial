@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import { ChemicalReaction } from "../../src/chemistry/ChemicalReaction.js";
 import { ChemicalInventory } from "../../src/chemistry/ChemicalInventory.js";
+import { NumericalPrecisionError } from "../../src/chemistry/NumericalPrecisionError.js";
 
 function respiration() {
     return {
@@ -221,5 +222,17 @@ test("chemical reactions reject invalid reaction extents", () => {
         );
     }
 
+    assert.deepEqual(inventory.snapshot(), before);
+});
+test("reaction matter changes reject inaccurate positive product increments even without energy accounting", () => {
+    const reaction = new ChemicalReaction(respiration());
+    const extent = 1e-15;
+    const inventory = new ChemicalInventory({ glucose: extent, oxygen: 6 * extent, water: 4 });
+    const before = inventory.snapshot();
+
+    assert.throws(
+        () => reaction.applyMatter(inventory, extent),
+        error => error instanceof NumericalPrecisionError && /water/.test(error.message)
+    );
     assert.deepEqual(inventory.snapshot(), before);
 });
