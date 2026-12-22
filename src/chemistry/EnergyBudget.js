@@ -1,6 +1,7 @@
 import { ChemicalInventory } from "./ChemicalInventory.js";
 import { ChemicalReaction } from "./ChemicalReaction.js";
 import { ChemicalEnergyModel } from "./ChemicalEnergyModel.js";
+import { NumericalPrecisionError } from "./NumericalPrecisionError.js";
 
 export class EnergyBudget {
     #usable;
@@ -123,7 +124,7 @@ export class EnergyBudget {
         this.#validateEnergy(expenditure);
 
         if (processCost > 0 && expenditure === 0) {
-            throw new RangeError("Process cost exceeds numerical precision");
+            throw new NumericalPrecisionError("Process cost exceeds numerical precision");
         }
 
         if (expenditure > this.#usable) {
@@ -131,7 +132,7 @@ export class EnergyBudget {
         }
 
         if (expenditure > 0 && this.#usable - expenditure === this.#usable) {
-            throw new RangeError("Process cost exceeds numerical precision");
+            throw new NumericalPrecisionError("Process cost exceeds numerical precision");
         }
 
         const released = model.reactionEnergy(reaction) * extent;
@@ -150,13 +151,24 @@ export class EnergyBudget {
         this.#validateEnergy(updatedUsable);
         this.#validateEnergy(updatedDissipated);
 
-        if (
-            !Number.isFinite(energyLoss) ||
-            energyLoss <= 0 ||
-            (usableChange !== 0 && updatedUsable === this.#usable) ||
-            updatedDissipated === this.#dissipated
-        ) {
+        if (!Number.isFinite(energyLoss) || energyLoss <= 0) {
             throw new RangeError("Invalid reaction energy expenditure");
+        }
+
+        if ((usableChange !== 0 && updatedUsable === this.#usable) || updatedDissipated === this.#dissipated) {
+            throw new NumericalPrecisionError(
+                `Reaction energy expenditure exceeds numerical precision: ${JSON.stringify({
+                    reaction: reaction.id,
+                    extent,
+                    released,
+                    usableChange,
+                    energyLoss,
+                    previousUsable: this.#usable,
+                    updatedUsable,
+                    previousDissipated: this.#dissipated,
+                    updatedDissipated
+                })}`
+            );
         }
 
         const before = inventory.snapshot();
@@ -183,6 +195,14 @@ export class EnergyBudget {
 
         this.#usable = updatedUsable;
         this.#dissipated = updatedDissipated;
+    }
+
+    clone() {
+        const budget = new EnergyBudget(this.#usable);
+
+        budget.#dissipated = this.#dissipated;
+
+        return budget;
     }
 
     snapshot() {

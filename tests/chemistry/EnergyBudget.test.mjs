@@ -448,3 +448,21 @@ test("zero-energy transfers leave both budgets unchanged", () => {
     assert.equal(source.usable, 100);
     assert.equal(target.usable, 20);
 });
+
+test("cloned energy budgets preserve independent expenditure histories", () => {
+    const original = new EnergyBudget(100);
+
+    original.spend(25);
+
+    const cloned = original.clone();
+
+    assert.notEqual(cloned, original);
+    assert.deepEqual(cloned.snapshot(), original.snapshot());
+
+    cloned.spend(15);
+
+    assert.equal(original.usable, 75);
+    assert.equal(original.dissipated, 25);
+    assert.equal(cloned.usable, 60);
+    assert.equal(cloned.dissipated, 40);
+});

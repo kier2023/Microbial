@@ -1,5 +1,6 @@
 import { COMPOUNDS, COMPOUND_IDS } from "./Compounds.js";
 import { ELEMENT_SYMBOLS } from "./Elements.js";
+import { NumericalPrecisionError } from "./NumericalPrecisionError.js";
 
 export class ChemicalInventory {
     #quantities;
@@ -99,7 +100,20 @@ export class ChemicalInventory {
             this.#validateQuantity(received);
 
             if (remaining === sourceQuantity || received === targetQuantity) {
-                throw new RangeError("Transfer exceeds numerical precision");
+                throw new NumericalPrecisionError(
+                    `Transfer exceeds numerical precision: ${JSON.stringify({
+                        compoundId,
+                        quantity,
+                        sourceQuantity,
+                        targetQuantity,
+                        remaining,
+                        received,
+                        actualWithdrawal: sourceQuantity - remaining,
+                        actualReceipt: received - targetQuantity,
+                        sourceUnchanged: remaining === sourceQuantity,
+                        targetUnchanged: received === targetQuantity
+                    })}`
+                );
             }
 
             sourceUpdated[compoundId] = remaining;
@@ -125,7 +139,7 @@ export class ChemicalInventory {
             this.#validateQuantity(quantity);
 
             if (change !== 0 && quantity === updated[compoundId]) {
-                throw new RangeError("Chemical change exceeds numerical precision");
+                throw new NumericalPrecisionError("Chemical change exceeds numerical precision");
             }
 
             updated[compoundId] = quantity;

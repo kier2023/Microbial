@@ -2,6 +2,7 @@ import { ChemicalInventory } from "../chemistry/ChemicalInventory.js";
 import { EnergyBudget } from "../chemistry/EnergyBudget.js";
 import { MetabolicProfile } from "../chemistry/MetabolicProfile.js";
 import { REACTIONS } from "../chemistry/Reactions.js";
+import { NumericalPrecisionError } from "../chemistry/NumericalPrecisionError.js";
 
 export class OrganismChemistry {
     #reserve;
@@ -218,6 +219,8 @@ export class OrganismChemistry {
             this.#reserve.snapshot()
         );
 
+        const previewBudget = this.#budget.clone();
+
         const withdrawals = {};
 
         for (const [compoundId, coefficient] of Object.entries(reactants)) {
@@ -227,20 +230,35 @@ export class OrganismChemistry {
             );
         }
 
-        previewSource.transferManyTo(
-            previewReserve,
-            withdrawals
-        );
+        try {
+            previewSource.transferManyTo(
+                previewReserve,
+                withdrawals
+            );
 
-        execute(previewReserve, this.#budget, extent);
+            execute(
+                previewReserve,
+                previewBudget,
+                extent
+            );
+        } catch (error) {
+            if (error instanceof NumericalPrecisionError) {
+                return 0;
+            }
+
+            throw error;
+        }
 
         source.applyChanges(
             Object.fromEntries(
-                Object.entries(withdrawals).map(([compoundId, quantity]) => [compoundId, -quantity])
+                Object.entries(withdrawals).map(
+                    ([compoundId, quantity]) => [compoundId, -quantity]
+                )
             )
         );
 
         this.#reserve = previewReserve;
+        this.#budget = previewBudget;
 
         return extent;
     }

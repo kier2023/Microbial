@@ -275,3 +275,94 @@ test("terminated organisms cannot resume biological activity", () => {
 
     assert.equal(source.get("glucose"), 10);
 });
+
+test("numerically unrepresentable respiration preserves matter and energy", () => {
+    const model = new ChemicalEnergyModel({
+        glucose: 100,
+        oxygen: 0,
+        water: 0,
+        carbonDioxide: 0,
+        ammonia: 0,
+        lacticAcid: 45,
+        aceticAcid: 30,
+        biomass: 12
+    });
+
+    const profile = new MetabolicProfile({
+        energyModel: model,
+        respirationEfficiency: 0.8,
+        biosynthesisEfficiency: 0.8,
+        biosynthesisCostPerUnit: 1
+    });
+
+    const organism = new OrganismChemistry(profile);
+
+    const source = new ChemicalInventory({
+        glucose: 6.776263578034403e-21,
+        oxygen: 3.6635148851547124
+    });
+
+    const matterBefore = source.snapshot();
+    const organismBefore = organism.snapshot();
+    const extent = organism.respireFrom(source, 0.005);
+
+    assert.equal(extent, 0);
+    assert.deepEqual(source.snapshot(), matterBefore);
+    assert.deepEqual(organism.snapshot(), organismBefore);
+});
+
+test("respiration defers when energy dissipation cannot be represented", () => {
+    const model = new ChemicalEnergyModel({
+        glucose: 100,
+        oxygen: 0,
+        water: 0,
+        carbonDioxide: 0,
+        ammonia: 0,
+        lacticAcid: 45,
+        aceticAcid: 30,
+        biomass: 12
+    });
+
+    const profile = new MetabolicProfile({
+        energyModel: model,
+        respirationEfficiency: 0.8,
+        biosynthesisEfficiency: 0.8,
+        biosynthesisCostPerUnit: 1
+    });
+
+    const organism = new OrganismChemistry(profile);
+
+    const initialSource = new ChemicalInventory({
+        glucose: 10,
+        oxygen: 60
+    });
+
+    organism.respireFrom(initialSource, 10);
+    organism.spendEnergy(560);
+
+    const source = new ChemicalInventory({
+        glucose: 1.0353759530588892e-15,
+        oxygen: 3.6635148851547124
+    });
+
+    const sourceBefore = source.snapshot();
+    const organismBefore = organism.snapshot();
+
+    assert.equal(
+        organism.respireFrom(source, 0.005),
+        0
+    );
+
+    assert.deepEqual(source.snapshot(), sourceBefore);
+    assert.deepEqual(organism.snapshot(), organismBefore);
+
+    const replenishment = new ChemicalInventory({
+        glucose: 1,
+        oxygen: 6
+    });
+
+    assert.equal(
+        organism.respireFrom(replenishment, 1),
+        1
+    );
+});
