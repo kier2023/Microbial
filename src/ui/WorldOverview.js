@@ -1,17 +1,69 @@
+import { CONFIG } from "../config.js";
+import { ChemicalWorld } from "../engine/ChemicalWorld.js";
+import { chemicalWorldStatisticsMarkup } from "./components/WorldOverview.js";
+
+function formatEnergy(value) {
+    return value.toLocaleString("en-GB", {
+        maximumFractionDigits: 2
+    });
+}
+
+export function getChemicalOverviewValues(world, observation) {
+    const highestLivingGeneration = world.organisms.reduce(
+        (highest, organism) => Math.max(highest, organism.generation),
+        0
+    );
+
+    return {
+        day: Math.floor(world.tick / CONFIG.world.ticksPerDay) + 1,
+        population: world.population,
+        "active-population": world.activePopulation,
+        "dormant-population": world.dormantPopulation,
+        generation: highestLivingGeneration,
+        necromass: world.necromassCount,
+        births: world.totalBirths,
+        deaths: world.totalDeaths,
+        mutations: world.totalMutations,
+        tick: world.tick.toLocaleString("en-GB"),
+        "chemical-energy": formatEnergy(observation.energy.chemical),
+        "usable-energy": formatEnergy(observation.energy.usable),
+        "dissipated-energy": formatEnergy(observation.energy.dissipated),
+        "total-energy": formatEnergy(observation.energy.total)
+    };
+}
+
 export class WorldOverview {
-    constructor() {
+    constructor(world = null) {
+        this.isChemical = world instanceof ChemicalWorld;
+
+        if (this.isChemical) {
+            document.getElementById("world-statistics").innerHTML =
+                chemicalWorldStatisticsMarkup;
+        }
+
         const ids = [
             "day",
             "population",
             "active-population",
             "dormant-population",
             "generation",
-            "food",
             "births",
             "deaths",
             "mutations",
             "tick"
         ];
+
+        if (this.isChemical) {
+            ids.push(
+                "necromass",
+                "chemical-energy",
+                "usable-energy",
+                "dissipated-energy",
+                "total-energy"
+            );
+        } else {
+            ids.push("food");
+        }
 
         this.elements = Object.fromEntries(
             ids.map(id => [id, document.getElementById(id)])
@@ -25,7 +77,7 @@ export class WorldOverview {
         const population = world.population;
         const dormantPopulation = world.dormantPopulation;
 
-        const values = {
+        const values = this.isChemical? getChemicalOverviewValues(world, simulation.latestObservation) : {
             day: world.day,
             population,
             "active-population": population - dormantPopulation,

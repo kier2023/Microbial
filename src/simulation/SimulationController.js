@@ -11,6 +11,7 @@ export class SimulationController {
 
         this.#createWorld = createWorld;
         this.world = this.#createWorld();
+        this.latestObservation = this.world.observe?.() ?? null;
         this.paused = false;
         this.speed = 1;
         this.tickAccumulator = 0;
@@ -44,6 +45,7 @@ export class SimulationController {
 
     restart() {
         this.world = this.#createWorld();
+        this.latestObservation = this.world.observe?.() ?? null;
         this.paused = false;
         this.tickAccumulator = 0;
     }
@@ -53,7 +55,7 @@ export class SimulationController {
             return false;
         }
 
-        this.world.step();
+        this.latestObservation = this.world.step() ?? null;
 
         return true;
     }
@@ -78,7 +80,7 @@ export class SimulationController {
                 break;
             }
 
-            this.world.step();
+            this.latestObservation = this.world.step() ?? null;
         }
 
         return true;

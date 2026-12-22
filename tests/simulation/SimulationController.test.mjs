@@ -105,3 +105,28 @@ test("simulation controllers reject invalid world factories", () => {
         });
     }, TypeError);
 });
+
+test("chemical simulations retain their latest accounting observation", () => {
+    const simulation = createSimulation();
+
+    assert.deepEqual(
+        simulation.latestObservation,
+        simulation.world.observe()
+    );
+
+    simulation.advanceInterval();
+
+    assert.deepEqual(
+        simulation.latestObservation,
+        simulation.world.observe()
+    );
+
+    simulation.restart();
+
+    assert.equal(simulation.world.tick, 0);
+
+    assert.deepEqual(
+        simulation.latestObservation,
+        simulation.world.observe()
+    );
+});

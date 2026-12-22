@@ -16,7 +16,7 @@ const simulation = new SimulationController({
     isSuspended: () => dialog.isOpen
 });
 
-const overview = new WorldOverview();
+const overview = new WorldOverview(simulation.world);
 const ecosystem = new EcosystemView(simulation);
 const analytics = new Analytics();
 const lineages = new LineageExplorer(ecosystem.ancestry);

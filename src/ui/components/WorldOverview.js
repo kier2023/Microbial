@@ -1,7 +1,7 @@
 export const worldOverviewMarkup = `<section class="panel">
     <h2>World overview</h2>
 
-    <div class="statistics">
+    <div id="world-statistics" class="statistics">
         <div class="stat">
             <span>Day</span>
             <strong id="day">1</strong>
@@ -52,3 +52,29 @@ export const worldOverviewMarkup = `<section class="panel">
         </div>
     </div>
 </section>`;
+
+const chemicalStatistics = [
+    ["day", "Day"],
+    ["population", "Population"],
+    ["active-population", "Active organisms"],
+    ["dormant-population", "Dormant organisms"],
+    ["generation", "Highest living generation"],
+    ["necromass", "Necromass"],
+    ["births", "Births"],
+    ["deaths", "Deaths"],
+    ["mutations", "Mutations"],
+    ["tick", "Tick"],
+    ["chemical-energy", "Chemical energy"],
+    ["usable-energy", "Usable energy"],
+    ["dissipated-energy", "Dissipated energy"],
+    ["total-energy", "Total energy"]
+];
+
+export const chemicalWorldStatisticsMarkup = chemicalStatistics.map(
+    ([id, label]) => `
+        <div class="stat">
+            <span>${label}</span>
+            <strong id="${id}">0</strong>
+        </div>
+    `
+).join("");
