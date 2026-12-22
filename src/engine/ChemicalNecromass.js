@@ -4,7 +4,7 @@ export class ChemicalNecromass {
     #inventory;
     #progress = 0;
 
-    constructor({ inventory, x, y, deathTick, duration }) {
+    constructor({ inventory, x, y, deathTick, duration, origin = null }) {
         if (!(inventory instanceof ChemicalInventory)) {
             throw new TypeError("Chemical inventory expected");
         }
@@ -25,6 +25,7 @@ export class ChemicalNecromass {
         this.y = y;
         this.deathTick = deathTick;
         this.duration = duration;
+        this.origin = origin === null ? null : Object.freeze({ ...origin });
         this.#inventory = new ChemicalInventory();
 
         inventory.transferManyTo(
@@ -45,6 +46,18 @@ export class ChemicalNecromass {
 
     get decomposed() {
         return this.#progress >= 1;
+    }
+
+    snapshot() {
+        return Object.freeze({
+            x: this.x,
+            y: this.y,
+            deathTick: this.deathTick,
+            duration: this.duration,
+            origin: this.origin,
+            decompositionProgress: this.#progress,
+            compounds: this.#inventory.snapshot()
+        });
     }
 
     decompose(target, tick) {

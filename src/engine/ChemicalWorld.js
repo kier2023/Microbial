@@ -192,6 +192,14 @@ export class ChemicalWorld {
         Object.freeze(this);
     }
 
+    get width() {
+        return this.environment.width;
+    }
+
+    get height() {
+        return this.environment.height;
+    }
+
     get tick() {
         return this.#tick;
     }
@@ -254,6 +262,12 @@ export class ChemicalWorld {
 
     get necromassCount() {
         return this.#necromass.length;
+    }
+
+    get necromass() {
+        return Object.freeze(
+            this.#necromass.map(remains => remains.snapshot())
+        );
     }
 
     get environmentalDissipatedEnergy() {
@@ -507,6 +521,12 @@ export class ChemicalWorld {
     }
 
     #recordDeath(organism) {
+        const origin = {
+            organismId: organism.id,
+            structuralBiomass: organism.chemistry.structuralBiomass,
+            hue: organism.genome?.get("hue") ?? null
+        };
+
         const remains = organism.chemistry.releaseRemains();
 
         const necromass = new ChemicalNecromass({
@@ -514,7 +534,8 @@ export class ChemicalWorld {
             x: organism.x,
             y: organism.y,
             deathTick: this.#tick,
-            duration: this.decompositionDuration
+            duration: this.decompositionDuration,
+            origin
         });
 
         this.#necromass.push(necromass);

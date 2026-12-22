@@ -1039,3 +1039,54 @@ test("biomass oxidation conserves individual elements and accounted energy", () 
         );
     }
 });
+
+test("chemical worlds expose their environmental dimensions", () => {
+    const world = createWorld();
+
+    assert.equal(world.width, world.environment.width);
+    assert.equal(world.height, world.environment.height);
+});
+
+test("chemical necromass preserves the identity of its originating organism", () => {
+    const world = createWorld();
+
+    const organism = world.organisms[0];
+
+    for (let tick = 0; tick < 4; tick++) {
+        world.step();
+    }
+
+    assert.equal(world.extinct, true);
+    assert.equal(world.necromass.length, 1);
+
+    const remains = world.necromass[0];
+
+    assert.equal(remains.origin.organismId, organism.id);
+    assert.equal(remains.origin.structuralBiomass, 2);
+    assert.equal(remains.x, organism.x);
+    assert.equal(remains.y, organism.y);
+    assert.equal(remains.deathTick, 4);
+    assert.equal(remains.decompositionProgress, 0);
+});
+
+test("chemical necromass observations remain immutable during decomposition", () => {
+    const world = createWorld();
+
+    for (let tick = 0; tick < 4; tick++) {
+        world.step();
+    }
+
+    const snapshot = world.necromass;
+    const original = JSON.stringify(snapshot);
+
+    assert.ok(Object.isFrozen(snapshot));
+    assert.ok(Object.isFrozen(snapshot[0]));
+    assert.ok(Object.isFrozen(snapshot[0].origin));
+    assert.ok(Object.isFrozen(snapshot[0].compounds));
+
+    world.step();
+
+    assert.equal(JSON.stringify(snapshot), original);
+    assert.equal(world.necromass[0].decompositionProgress, 0.25);
+    assert.ok(world.necromass[0].compounds.biomass < 2);
+});
