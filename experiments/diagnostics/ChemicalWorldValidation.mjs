@@ -1,10 +1,7 @@
 import assert from "node:assert/strict";
 import { performance } from "node:perf_hooks";
 
-import { ChemicalWorld } from "../../src/engine/ChemicalWorld.js";
-import { ChemicalGenetics } from "../../src/engine/ChemicalGenetics.js";
-import { ChemicalEnergyModel } from "../../src/chemistry/ChemicalEnergyModel.js";
-import { MetabolicProfile } from "../../src/chemistry/MetabolicProfile.js";
+import { createChemicalWorld } from "../../src/engine/ChemicalWorldFactory.js";
 import { createSeededRandom } from "../../tests/helpers/random.mjs";
 
 const WIDTH = 1600;
@@ -22,94 +19,74 @@ if (!Number.isSafeInteger(days) || days <= 0) {
 }
 
 function createWorld() {
-    const energyModel = new ChemicalEnergyModel({
-        glucose: 100,
-        oxygen: 0,
-        water: 0,
-        carbonDioxide: 0,
-        ammonia: 0,
-        lacticAcid: 45,
-        aceticAcid: 30,
-        biomass: 12
-    });
-
-    const profile = new MetabolicProfile({
-        energyModel,
-        respirationEfficiency: 0.8,
-        biosynthesisEfficiency: 0.8,
-        biosynthesisCostPerUnit: 1
-    });
-
-    const genetics = new ChemicalGenetics({
-        mutationChance: 0.1,
-        mutationStrength: 0.15,
-        traits: {
-            size: { min: 2, max: 5 },
-            speed: { min: 0.5, max: 3 },
-            metabolism: { min: 0.12, max: 0.24 },
-            perception: { min: 30, max: 150 },
-            lifespan: { min: 3000, max: 12000 }
-        }
-    });
-
-    const founders = Array.from(
-        { length: FOUNDERS },
-        () => {
-            const genome = genetics.random();
-
-            return {
-                x: Math.random() * WIDTH,
-                y: Math.random() * HEIGHT,
-                biomass: genome.get("size"),
-                respirationExtent: 0.25,
-                genome: genome.traits
-            };
-        }
-    );
-
-    return new ChemicalWorld({
-        genesis: {
-            width: WIDTH,
-            height: HEIGHT,
-            cellSize: CELL_SIZE,
-            initialCompounds: {
-                glucose: 8000,
-                oxygen: 50000,
-                ammonia: 3200,
-                biomass: 300
+    return createChemicalWorld({
+        width: WIDTH,
+        height: HEIGHT,
+        cellSize: CELL_SIZE,
+        foundingPopulation: FOUNDERS,
+        founderRespirationExtent: 0.25,
+        initialCompounds: {
+            glucose: 8000,
+            oxygen: 50000,
+            ammonia: 3200,
+            biomass: 300
+        },
+        energyValues: {
+            glucose: 100,
+            oxygen: 0,
+            water: 0,
+            carbonDioxide: 0,
+            ammonia: 0,
+            lacticAcid: 45,
+            aceticAcid: 30,
+            biomass: 12
+        },
+        metabolism: {
+            respirationEfficiency: 0.8,
+            biosynthesisEfficiency: 0.8,
+            biosynthesisCostPerUnit: 1
+        },
+        genetics: {
+            mutationChance: 0.1,
+            mutationStrength: 0.15,
+            traits: {
+                size: { min: 2, max: 5 },
+                speed: { min: 0.5, max: 3 },
+                metabolism: { min: 0.12, max: 0.24 },
+                perception: { min: 30, max: 150 },
+                lifespan: { min: 3000, max: 12000 }
+            }
+        },
+        worldOptions: {
+            maintenanceCost: 0.2,
+            lifespan: 6000,
+            decompositionDuration: 300,
+            respirationExtentPerTick: 0.005,
+            biosynthesisExtentPerTick: 0.00025,
+            excretionFraction: 1,
+            biomassOxidationExtentPerTick: 0.0001,
+            diffusionInterval: 10,
+            diffusionRates: {
+                glucose: 0.12,
+                oxygen: 0.2,
+                ammonia: 0.1,
+                carbonDioxide: 0.1,
+                water: 0.1
             },
-            profile,
-            founders
-        },
-        genetics,
-        maintenanceCost: 0.2,
-        lifespan: 6000,
-        decompositionDuration: 300,
-        respirationExtentPerTick: 0.005,
-        biosynthesisExtentPerTick: 0.00025,
-        excretionFraction: 1,
-        biomassOxidationExtentPerTick: 0.0001,
-        diffusionInterval: 10,
-        diffusionRates: {
-            glucose: 0.12,
-            oxygen: 0.2,
-            ammonia: 0.1,
-            carbonDioxide: 0.1,
-            water: 0.1
-        },
-        reproduction: {
-            biomass: 2,
-            energy: 8
-        },
-        movement: {
-            speed: 1,
-            energyPerDistance: 0.01
-        },
-        dormancy: {
-            energyThreshold: 2,
-            metabolicMultiplier: 0.1,
-            sensingInterval: 30,
-            minimumRespirationExtent: 0.0025
+            reproduction: {
+                biomass: 2,
+                energy: 8
+            },
+            movement: {
+                speed: 1,
+                energyPerDistance: 0.01
+            },
+            dormancy: {
+                energyThreshold: 2,
+                metabolicMultiplier: 0.1,
+                sensingInterval: 30,
+                minimumRespirationExtent: 0.0025
+            }
         }
     });
 }
