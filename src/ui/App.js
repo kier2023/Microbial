@@ -8,8 +8,9 @@ import { restartDialogMarkup } from "./components/RestartDialog.js";
 import { lineagesMarkup } from "./components/Lineages.js";
 import { chronicleMarkup } from "./components/Chronicle.js";
 import { environmentControlsMarkup } from "./components/EnvironmentControls.js";
+import { chemicalAnalyticsMarkup } from "./components/ChemicalAnalytics.js";
 
-export function mountApp() {
+export function mountApp({ chemical = false } = {}) {
     const app = document.getElementById("app");
 
     app.innerHTML = `
@@ -29,7 +30,7 @@ export function mountApp() {
             ${footerMarkup}
         </div>
 
-        ${analyticsMarkup}
+        ${chemical ? chemicalAnalyticsMarkup : analyticsMarkup}
         ${lineagesMarkup}
         ${chronicleMarkup}
         ${restartDialogMarkup}
