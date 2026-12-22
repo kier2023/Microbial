@@ -3,6 +3,10 @@ import { findOrganismAtPointer } from "./OrganismSelection.js";
 import { SpecimenInspector } from "./SpecimenInspector.js";
 import { AncestryExplorer } from "./AncestryExplorer.js";
 import { EnvironmentalHeatmap } from "../rendering/EnvironmentalHeatmap.js";
+import { ChemicalWorld } from "../engine/ChemicalWorld.js";
+import { drawChemicalWorld } from "../rendering/ChemicalRenderer.js";
+import { ChemicalHeatmap } from "../rendering/ChemicalHeatmap.js";
+import { chemicalEnvironmentOptionsMarkup, chemicalEnvironmentLegendMarkup } from "./components/EnvironmentControls.js";
 
 export class EcosystemView {
     constructor(simulation) {
@@ -16,13 +20,18 @@ export class EcosystemView {
         this.selectedOrganism = null;
         this.worldRenderState = null;
 
-        this.heatmap = new EnvironmentalHeatmap();
+        this.isChemical = simulation.world instanceof ChemicalWorld;
+        this.heatmap = this.isChemical ? new ChemicalHeatmap() : new EnvironmentalHeatmap();
 
         this.environmentModeControl = document.getElementById("environment-mode");
         this.environmentLegends = document.getElementById("environment-legends");
         this.nutrientLegend = document.getElementById("nutrient-legend");
         this.wasteLegend = document.getElementById("waste-legend");
         this.toxinLegend = document.getElementById("toxin-legend");
+
+        if (this.isChemical) {
+            this.environmentModeControl.innerHTML = chemicalEnvironmentOptionsMarkup;
+        }
 
         this.environmentMode = this.environmentModeControl.value;
 
@@ -84,6 +93,14 @@ export class EcosystemView {
         const mode = this.environmentMode;
 
         this.environmentLegends.hidden = mode === "ecosystem";
+
+        if (this.isChemical) {
+            this.environmentLegends.innerHTML =
+                chemicalEnvironmentLegendMarkup(mode);
+
+            return;
+        }
+
         this.nutrientLegend.hidden = mode !== "nutrients" && mode !== "combined";
         this.wasteLegend.hidden = mode !== "waste" && mode !== "combined";
         this.toxinLegend.hidden = mode !== "toxins" && mode !== "combined";
@@ -110,12 +127,21 @@ export class EcosystemView {
             this.environmentMode
         );
 
-        drawWorld(
-            this.ctx,
-            world,
-            this.selectedOrganism,
-            environmentalLayer
-        );
+        if (this.isChemical) {
+            drawChemicalWorld(
+                this.ctx,
+                world,
+                this.selectedOrganism?.id ?? null,
+                environmentalLayer
+            );
+        } else {
+            drawWorld(
+                this.ctx,
+                world,
+                this.selectedOrganism,
+                environmentalLayer
+            );
+        }
 
         this.worldRenderState = state;
     }
