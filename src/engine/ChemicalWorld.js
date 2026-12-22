@@ -5,6 +5,7 @@ import { COMPOUNDS } from "../chemistry/Compounds.js";
 import { REACTIONS } from "../chemistry/Reactions.js";
 import { ChemicalGenetics } from "./ChemicalGenetics.js";
 import { EnergyBudget } from "../chemistry/EnergyBudget.js";
+import { ChemicalWorldHistory } from "./ChemicalWorldHistory.js";
 
 export class ChemicalWorld {
     #tick = 0;
@@ -188,6 +189,9 @@ export class ChemicalWorld {
             sensingInterval: dormancy.sensingInterval,
             minimumRespirationExtent: dormancy.minimumRespirationExtent
         });
+
+        this.history = new ChemicalWorldHistory();
+        this.history.record(this, this.observe());
 
         Object.freeze(this);
     }
@@ -661,6 +665,7 @@ export class ChemicalWorld {
         const observation = this.observe();
 
         assertChemicalConservation(this.initial, observation);
+        this.history.record(this, observation);
 
         return observation;
     }
