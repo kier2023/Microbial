@@ -29,22 +29,24 @@ export const chemicalAnalyticsMarkup = `
         `).join("")}
     </div>
 
-    <div class="trait-options">
-        <label for="analytics-compound">Chemical compound</label>
+    <div class="trait-options chemical-analytics-options">
+        <label for="analytics-compound">
+            Chemical compound
+            <select id="analytics-compound" class="analysis-select">
+                ${COMPOUND_IDS.map(id => `
+                    <option value="${id}">${COMPOUNDS[id].name}</option>
+                `).join("")}
+            </select>
+        </label>
 
-        <select id="analytics-compound">
-            ${COMPOUND_IDS.map(id => `
-                <option value="${id}">${COMPOUNDS[id].name}</option>
-            `).join("")}
-        </select>
-
-        <label for="analytics-trait">Genetic trait</label>
-
-        <select id="analytics-trait">
-            ${Object.entries(CHEMICAL_TRAITS).map(([id, label]) => `
-                <option value="${id}">${label}</option>
-            `).join("")}
-        </select>
+        <label for="analytics-trait">
+            Genetic trait
+            <select id="analytics-trait" class="analysis-select">
+                ${Object.entries(CHEMICAL_TRAITS).map(([id, label]) => `
+                    <option value="${id}">${label}</option>
+                `).join("")}
+            </select>
+        </label>
     </div>
 
     <div class="chart-grid">

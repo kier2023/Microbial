@@ -72,7 +72,7 @@ const chemicalStatistics = [
 
 export const chemicalWorldStatisticsMarkup = chemicalStatistics.map(
     ([id, label]) => `
-        <div class="stat">
+        <div class="stat${id.endsWith("-energy") ? " stat-energy" : ""}">
             <span>${label}</span>
             <strong id="${id}">0</strong>
         </div>

@@ -5,7 +5,11 @@ const BIOLOGICAL_TRAITS = Object.freeze([
     "size",
     "metabolism",
     "perception",
-    "lifespan"
+    "lifespan",
+    "bodyRatio",
+    "eyeCount",
+    "spikeCount",
+    "tailLength"
 ]);
 
 function relativeError(expected, observed) {

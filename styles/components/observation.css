@@ -109,6 +109,11 @@
     font-variant-numeric: tabular-nums;
 }
 
+.stat-energy strong {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
 .footer {
     padding: 0 24px 24px;
     color: var(--muted);

@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { chemicalAnalyticsMarkup } from "../../src/ui/components/ChemicalAnalytics.js";
 
 import { CHEMICAL_CHARTS, buildChemicalCharts, buildChemicalSummary } from "../../src/ui/ChemicalAnalytics.js";
 import { CHEMICAL_CONFIG } from "../../src/config.js";
@@ -87,5 +88,21 @@ test("chemical analytics distinguish missing measurements from zero", () => {
         for (const series of chart.series) {
             assert.deepEqual(series.points, []);
         }
+    }
+});
+test("chemical analytics observe inherited morphology without inventing extinct values", () => {
+    const snapshots = createHistory();
+    for (const trait of ["bodyRatio", "eyeCount", "spikeCount", "tailLength"]) {
+        const points = buildChemicalCharts(snapshots, "glucose", trait)["chemical-genetics-chart"].series[0].points;
+
+        assert.ok(Number.isFinite(points[0].y));
+        assert.equal(points.at(-1).y, null);
+    }
+});
+
+test("chemical analytics selectors use the shared interface styling and associated labels", () => {
+    for (const id of ["analytics-compound", "analytics-trait"]) {
+        assert.ok(chemicalAnalyticsMarkup.includes(`<label for="${id}">`));
+        assert.ok(chemicalAnalyticsMarkup.includes(`<select id="${id}" class="analysis-select">`));
     }
 });

@@ -1,52 +1,38 @@
-import { drawSelection } from "./Renderer.js";
+import { drawOrganism, drawSelection } from "./Renderer.js";
 
-function drawCell(ctx, {
-    x,
-    y,
-    size,
-    hue,
-    dormant = false,
-    deceased = false
-}) {
-    const saturation = deceased ? 15 : dormant ? 30 : 65;
-    const colour = hue ?? 150;
+// Display scale only: the chemical model still accounts for actual structural biomass.
+const DISPLAY_SCALE = 1.5;
 
-    ctx.save();
-    ctx.translate(x, y);
-
-    // Translucent cell body and membrane 
-    ctx.beginPath();
-    ctx.arc(0, 0, size, 0, Math.PI * 2);
-
-    ctx.fillStyle = `hsla(${colour}, ${saturation}%, 45%, 0.45)`;
-    ctx.fill();
-
-    ctx.strokeStyle = `hsl(${colour}, ${saturation}%, 60%)`;
-    ctx.lineWidth = Math.max(0.5, size * 0.1);
-    ctx.stroke();
-
-    // Physiological dormancy indicator
-    if (dormant && !deceased) {
-        ctx.beginPath();
-        ctx.arc(0, 0, size * 1.85, 0, Math.PI * 2);
-
-        ctx.strokeStyle = "#d6b46c";
-        ctx.lineWidth = Math.max(0.5, size * 0.12);
-        ctx.setLineDash([size * 0.35, size * 0.25]);
-        ctx.stroke();
-    }
-
-    ctx.restore();
+export function chemicalDisplaySize(biomass) {
+    return biomass * DISPLAY_SCALE;
 }
 
-export function drawChemicalOrganism(ctx, organism) {
-    drawCell(ctx, {
+const DEFAULT_MORPHOLOGY = Object.freeze({
+    bodyRatio: 1,
+    eyeCount: 1,
+    spikeCount: 0,
+    tailLength: 1,
+    hue: 150
+});
+
+function anatomyGenome(genome) {
+    return {
+        get(trait) {
+            return genome?.get(trait) ?? DEFAULT_MORPHOLOGY[trait];
+        }
+    };
+}
+
+export function drawChemicalOrganism(ctx, organism, tick = 0) {
+    drawOrganism(ctx, {
+        id: organism.id,
         x: organism.x,
         y: organism.y,
-        size: organism.chemistry.structure.biomass,
-        hue: organism.genome?.get("hue") ?? null,
+        direction: organism.direction ?? 0,
+        size: chemicalDisplaySize(organism.chemistry.structure.biomass),
+        genome: anatomyGenome(organism.genome),
         dormant: organism.dormant
-    });
+    }, tick);
 }
 
 export function drawChemicalNecromass(ctx, remains) {
@@ -54,17 +40,21 @@ export function drawChemicalNecromass(ctx, remains) {
         return;
     }
 
+    const origin = remains.origin;
+
     ctx.save();
+    ctx.globalAlpha *= 1 - remains.decompositionProgress;
 
-    ctx.globalAlpha *= 0.75 * (1 - remains.decompositionProgress);
-
-    drawCell(ctx, {
+    drawOrganism(ctx, {
+        id: origin.organismId,
         x: remains.x,
         y: remains.y,
-        size: remains.origin.structuralBiomass,
-        hue: remains.origin.hue,
-        deceased: true
-    });
+        direction: origin.direction ?? 0,
+        size: chemicalDisplaySize(origin.structuralBiomass),
+        genome: anatomyGenome({
+            get: trait => origin.genome?.[trait] ?? (trait === "hue" ? origin.hue : undefined)
+        })
+    }, remains.deathTick ?? 0, true);
 
     ctx.restore();
 }
@@ -75,17 +65,8 @@ export function drawChemicalWorld(ctx, world, selectedOrganismId = null, environ
 
     if (environmentalLayer) {
         ctx.save();
-
         ctx.imageSmoothingEnabled = false;
-
-        ctx.drawImage(
-            environmentalLayer,
-            0,
-            0,
-            world.width,
-            world.height
-        );
-
+        ctx.drawImage(environmentalLayer, 0, 0, world.width, world.height);
         ctx.restore();
     }
 
@@ -96,20 +77,18 @@ export function drawChemicalWorld(ctx, world, selectedOrganismId = null, environ
     const organisms = world.organisms;
 
     for (const organism of organisms) {
-        drawChemicalOrganism(ctx, organism);
+        drawChemicalOrganism(ctx, organism, world.tick);
     }
 
     if (selectedOrganismId !== null) {
-        const selected = organisms.find(
-            organism => organism.id === selectedOrganismId
-        );
+        const selected = organisms.find(organism => organism.id === selectedOrganismId);
 
         if (selected) {
             drawSelection(ctx, {
                 id: selected.id,
                 x: selected.x,
                 y: selected.y,
-                size: selected.chemistry.structure.biomass,
+                size: chemicalDisplaySize(selected.chemistry.structure.biomass),
                 dormant: selected.dormant,
                 alive: true
             });

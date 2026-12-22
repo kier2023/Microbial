@@ -2,7 +2,20 @@ import { CONFIG } from "../config.js";
 import { ChemicalWorld } from "../engine/ChemicalWorld.js";
 import { chemicalWorldStatisticsMarkup } from "./components/WorldOverview.js";
 
-function formatEnergy(value) {
+const ENERGY_FIELDS = Object.freeze({
+    "chemical-energy": "chemical",
+    "usable-energy": "usable",
+    "dissipated-energy": "dissipated",
+    "total-energy": "total"
+});
+
+export function formatEnergy(value) {
+    for (const [scale, suffix] of [[1e9, "b"], [1e6, "m"], [1e3, "k"]]) {
+        if (value >= scale) {
+            return (value / scale).toFixed(2) + suffix;
+        }
+    }
+
     return value.toLocaleString("en-GB", {
         maximumFractionDigits: 2
     });
@@ -87,7 +100,17 @@ export class WorldOverview {
 
         for (const [key, value] of Object.entries(values)) {
             const element = this.elements[key];
-            const text = String(value);
+            const text = this.isChemical && typeof value === "number"
+                ? value.toLocaleString("en-GB")
+                : String(value);
+
+            if (this.isChemical && Object.hasOwn(ENERGY_FIELDS, key)) {
+                const exact = String(simulation.latestObservation.energy[ENERGY_FIELDS[key]]);
+
+                if (element.title !== exact) {
+                    element.title = exact;
+                }
+            }
 
             if (element.textContent !== text) {
                 element.textContent = text;

@@ -95,6 +95,25 @@
     margin-bottom: 20px;
 }
 
+.chemical-analytics-options {
+    gap: 16px;
+    margin-bottom: 0;
+}
+
+.chemical-analytics-options label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(100%, 220px);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.analysis-select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
 .trait-options button {
     padding: 8px 14px;
     background: var(--surface-elevated);

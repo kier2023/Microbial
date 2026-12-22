@@ -1,5 +1,5 @@
 import { SpecimenInspector } from "./SpecimenInspector.js";
-import { drawChemicalOrganism } from "../rendering/ChemicalRenderer.js";
+import { drawChemicalOrganism, chemicalDisplaySize } from "../rendering/ChemicalRenderer.js";
 import { COMPOUNDS, COMPOUND_IDS } from "../chemistry/Compounds.js";
 import { CONFIG } from "../config.js";
 
@@ -21,6 +21,10 @@ const GENOME_LABELS = {
     metabolism: "Metabolism",
     perception: "Perception",
     lifespan: "Lifespan",
+    bodyRatio: "Body ratio",
+    eyeCount: "Eye count",
+    spikeCount: "Spike count",
+    tailLength: "Flagellum length",
     hue: "Hue"
 };
 
@@ -119,6 +123,8 @@ export class ChemicalSpecimenInspector extends SpecimenInspector {
             return;
         }
 
+        this.previewTick = world.tick;
+
         this.writeFields(
             this.biologyFields,
             getChemicalSpecimenValues(this.organism, world)
@@ -162,14 +168,17 @@ export class ChemicalSpecimenInspector extends SpecimenInspector {
         }
 
         const organism = this.organism;
-        const size = organism.chemistry.structure.biomass;
+        const size = chemicalDisplaySize(organism.chemistry.structure.biomass);
+        const tick = organism.dormant ? 0 : this.previewTick ?? 0;
+        const tailLength = (organism.genome?.get("tailLength") ?? 1) * size;
         const width = this.canvas.width;
         const height = this.canvas.height;
         const state = [
             organism.id,
             size,
             organism.dormant,
-            organism.genome?.get("hue"),
+            organism.genome,
+            tick,
             width,
             height
         ];
@@ -178,18 +187,19 @@ export class ChemicalSpecimenInspector extends SpecimenInspector {
             return;
         }
 
-        const scale = Math.min(width, height) / (size * 6);
+        const scale = Math.min(width / (size * 5 + tailLength), height / (size * 5));
 
         this.ctx.clearRect(0, 0, width, height);
         this.ctx.save();
-        this.ctx.translate(width / 2, height / 2);
+        this.ctx.translate(width / 2 + tailLength * scale / 2, height / 2);
         this.ctx.scale(scale, scale);
 
         drawChemicalOrganism(this.ctx, {
             ...organism,
             x: 0,
-            y: 0
-        });
+            y: 0,
+            direction: 0
+        }, tick);
 
         this.ctx.restore();
 

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
+import { CHEMICAL_CONFIG } from "../../src/config.js";
 import { ChemicalGenetics } from "../../src/engine/ChemicalGenetics.js";
 
 function createGenetics(mutationChance = 0) {
@@ -126,4 +127,62 @@ test("random chemical genomes respect configured genetic ranges", (t) => {
     assert.equal(genome.get("speed"), 5.5);
     assert.equal(genome.get("lifespan"), 550);
     assert.equal(genome.get("hue"), 180);
+});
+test("chemical morphology uses inherited traits with the original anatomical ranges", (t) => {
+    t.mock.method(Math, "random", () => 0.5);
+
+    const genetics = new ChemicalGenetics({
+        ...CHEMICAL_CONFIG.genetics,
+        mutationChance: 0
+    });
+
+    const founder = genetics.random();
+    const offspring = genetics.reproduce(founder);
+
+    assert.equal(founder.get("bodyRatio"), 1);
+    assert.equal(founder.get("eyeCount"), 3);
+    assert.equal(founder.get("spikeCount"), 4);
+    assert.equal(founder.get("tailLength"), 1.375);
+    assert.deepEqual(offspring.genome.traits, founder.traits);
+    assert.deepEqual(offspring.mutations, []);
+});
+
+test("chemical morphology mutations are recorded and preserve parental anatomy", (t) => {
+    t.mock.method(Math, "random", () => 0.75);
+
+    const genetics = new ChemicalGenetics({
+        ...CHEMICAL_CONFIG.genetics,
+        mutationChance: 1
+    });
+
+    const parent = genetics.createFounder({
+        ...genetics.random().traits,
+        bodyRatio: 1,
+        eyeCount: 2,
+        spikeCount: 4,
+        tailLength: 1
+    });
+    const { genome, mutations } = genetics.reproduce(parent);
+
+    for (const trait of ["bodyRatio", "eyeCount", "spikeCount", "tailLength"]) {
+        assert.ok(mutations.some(mutation => mutation.trait === trait));
+        assert.notEqual(genome.get(trait), parent.get(trait));
+    }
+
+    assert.equal(parent.get("eyeCount"), 2);
+    assert.equal(parent.get("spikeCount"), 4);
+    assert.equal(genome.get("eyeCount"), 3);
+    assert.equal(genome.get("spikeCount"), 5);
+});
+
+test("chemical morphology validates anatomical boundaries and integer counts", (t) => {
+    t.mock.method(Math, "random", () => 0);
+
+    const genetics = new ChemicalGenetics(CHEMICAL_CONFIG.genetics);
+    const traits = genetics.random().traits;
+
+    assert.equal(traits.spikeCount, 0);
+    for (const invalid of [{ eyeCount: 0 }, { eyeCount: 2.5 }, { spikeCount: -1 }, { tailLength: 0 }, { bodyRatio: Infinity }]) {
+        assert.throws(() => genetics.createFounder({ ...traits, ...invalid }), RangeError);
+    }
 });

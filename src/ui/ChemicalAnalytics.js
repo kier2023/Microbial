@@ -7,7 +7,11 @@ export const CHEMICAL_TRAITS = Object.freeze({
     size: "Size",
     metabolism: "Metabolism",
     perception: "Perception",
-    lifespan: "Lifespan"
+    lifespan: "Lifespan",
+    bodyRatio: "Body ratio",
+    eyeCount: "Eye count",
+    spikeCount: "Spike count",
+    tailLength: "Flagellum length"
 });
 
 export const CHEMICAL_CHARTS = Object.freeze({

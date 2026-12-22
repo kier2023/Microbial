@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import { ChemicalWorld } from "../../src/engine/ChemicalWorld.js";
 import { ChemicalEnergyModel } from "../../src/chemistry/ChemicalEnergyModel.js";
 import { MetabolicProfile } from "../../src/chemistry/MetabolicProfile.js";
+import { CHEMICAL_CONFIG } from "../../src/config.js";
+import { createChemicalWorld } from "../../src/engine/ChemicalWorldFactory.js";
 import { ChemicalGenetics } from "../../src/engine/ChemicalGenetics.js";
 
 function createWorld(overrides = {}, additionalCompounds = {}, founderGenome = null) {
@@ -1191,4 +1193,41 @@ test("chemical dormancy records reactivation and age-related mortality", () => {
 
     assert.equal(world.genealogy.get(1).deathCause, "old age");
     assert.equal(world.chronicle.get("first-death").data.deathCause, "old age");
+});
+
+test("chemical movement updates anatomical orientation only when movement occurs", () => {
+    const world = createWorld({ movement: { speed: 20, energyPerDistance: 0.5 } });
+    const source = world.environment.inventoryAt(10, 10);
+    const target = world.environment.inventoryAt(10, 30);
+    source.transferManyTo(target, { glucose: 0.5, oxygen: 3 });
+
+    world.step();
+
+    assert.equal(world.organisms[0].x, 10);
+    assert.equal(world.organisms[0].y, 30);
+    assert.equal(world.organisms[0].direction, Math.PI / 2);
+});
+
+test("chemical mortality retains the founder's anatomical genome and orientation", () => {
+    const world = createChemicalWorld({
+        ...CHEMICAL_CONFIG,
+        width: 40,
+        height: 40,
+        foundingPopulation: 1,
+        genetics: {
+            ...CHEMICAL_CONFIG.genetics,
+            traits: {
+                ...CHEMICAL_CONFIG.genetics.traits,
+                lifespan: { min: 1, max: 1 }
+            }
+        }
+    });
+    const founder = world.organisms[0];
+    world.step();
+
+    assert.equal(world.extinct, true);
+    assert.deepEqual(world.necromass[0].origin.genome, founder.genome.traits);
+    assert.ok(Object.isFrozen(world.necromass[0].origin.genome));
+    assert.equal(world.necromass[0].origin.direction, founder.direction);
+    assert.deepEqual(world.genealogy.get(1).genome, founder.genome.traits);
 });

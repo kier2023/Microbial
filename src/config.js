@@ -126,7 +126,11 @@ export const CHEMICAL_CONFIG = {
             speed: { min: 0.5, max: 3 },
             metabolism: { min: 0.12, max: 0.24 },
             perception: { min: 30, max: 150 },
-            lifespan: { min: 3000, max: 12000 }
+            lifespan: { min: 3000, max: 12000 },
+            bodyRatio: { ...CONFIG.genetics.traits.bodyRatio },
+            eyeCount: { ...CONFIG.genetics.traits.eyeCount },
+            spikeCount: { ...CONFIG.genetics.traits.spikeCount },
+            tailLength: { ...CONFIG.genetics.traits.tailLength }
         }
     },
 

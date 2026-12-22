@@ -31,6 +31,10 @@ function createContext() {
         "beginPath",
         "translate",
         "arc",
+        "ellipse",
+        "rotate",
+        "quadraticCurveTo",
+        "closePath",
         "fill",
         "fillRect",
         "drawImage",
@@ -53,8 +57,9 @@ function createOrganism(dormant = false) {
         x: 20,
         y: 30,
         dormant,
+        direction: Math.PI / 2,
         genome: {
-            get: trait => trait === "hue" ? 120 : undefined
+            get: trait => ({ hue: 120, bodyRatio: 0.8, eyeCount: 3, spikeCount: 5, tailLength: 2 })[trait]
         },
         chemistry: {
             structure: {
@@ -70,7 +75,7 @@ test("chemical organism rendering uses structural biomass", () => {
     drawChemicalOrganism(ctx, createOrganism());
 
     assert.ok(calls.some(call =>
-        call[0] === "arc" && call[3] === 3
+        call[0] === "ellipse" && call[3] === 3 * 1.5 * 1.25 && call[4] === 3 * 1.5 * 0.8
     ));
 
     assert.ok(calls.some(call =>
@@ -146,4 +151,49 @@ test("chemical rendering ignores unavailable selected organisms", () => {
         calls.some(call => call[0] === "fillText"),
         false
     );
+});
+test("chemical anatomy renders genetically defined flagellum, spikes, body and eyes", () => {
+    const { ctx, calls } = createContext();
+
+    drawChemicalOrganism(ctx, createOrganism(), 10);
+
+    assert.deepEqual(calls.find(call => call[0] === "rotate"), ["rotate", Math.PI / 2]);
+    assert.equal(calls.filter(call => call[0] === "closePath").length, 5);
+    assert.equal(calls.filter(call => call[0] === "arc").length, 6);
+    assert.equal(calls.filter(call => call[0] === "ellipse").length, 2);
+    const flagellum = calls.find(call => call[0] === "quadraticCurveTo");
+    assert.equal(flagellum[3], -(3 * 1.5 * 1.25 + 3 * 1.5 * 2));
+    assert.notEqual(flagellum[2], 0);
+});
+
+test("dormant flagella stop waving while active flagella respond to biological time", () => {
+    function wave(dormant, tick) {
+        const { ctx, calls } = createContext();
+        drawChemicalOrganism(ctx, createOrganism(dormant), tick);
+        return calls.find(call => call[0] === "quadraticCurveTo");
+    }
+
+    assert.notDeepEqual(wave(false, 1), wave(false, 2));
+    assert.deepEqual(wave(true, 1), wave(true, 2));
+});
+
+test("chemical necromass preserves the original anatomy and orientation", () => {
+    const { ctx, calls } = createContext();
+
+    drawChemicalNecromass(ctx, {
+        x: 20,
+        y: 30,
+        deathTick: 20,
+        decompositionProgress: 0.5,
+        origin: {
+            organismId: 1,
+            structuralBiomass: 3,
+            direction: 2,
+            genome: { hue: 120, eyeCount: 2, spikeCount: 4, tailLength: 2, bodyRatio: 0.8 }
+        }
+    });
+
+    assert.deepEqual(calls.find(call => call[0] === "rotate"), ["rotate", 2]);
+    assert.equal(calls.filter(call => call[0] === "arc").length, 4);
+    assert.equal(calls.filter(call => call[0] === "closePath").length, 4);
 });

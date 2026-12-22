@@ -172,6 +172,7 @@ export class ChemicalWorld {
                     generation: 1,
                     x: founder.x,
                     y: founder.y,
+                    direction: (genome?.get("hue") ?? 0) * Math.PI / 180,
                     birthTick: 0,
                     genome,
                     mutations: Object.freeze([]),
@@ -489,7 +490,8 @@ export class ChemicalWorld {
         return Object.freeze({
             ...organism,
             x: organism.x + dx * fraction,
-            y: organism.y + dy * fraction
+            y: organism.y + dy * fraction,
+            direction: Math.atan2(dy, dx)
         });
     }
 
@@ -540,6 +542,7 @@ export class ChemicalWorld {
             generation: parent.generation + 1,
             x: parent.x,
             y: parent.y,
+            direction: parent.direction,
             birthTick: this.#tick,
             genome,
             mutations,
@@ -570,7 +573,9 @@ export class ChemicalWorld {
         const origin = {
             organismId: organism.id,
             structuralBiomass: organism.chemistry.structuralBiomass,
-            hue: organism.genome?.get("hue") ?? null
+            hue: organism.genome?.get("hue") ?? null,
+            genome: organism.genome?.traits ?? null,
+            direction: organism.direction
         };
 
         const remains = organism.chemistry.releaseRemains();

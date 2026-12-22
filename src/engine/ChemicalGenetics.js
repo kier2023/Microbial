@@ -8,6 +8,15 @@ const TRAIT_IDS = Object.freeze([
     "lifespan"
 ]);
 
+const MORPHOLOGY_TRAITS = Object.freeze([
+    "bodyRatio",
+    "eyeCount",
+    "spikeCount",
+    "tailLength"
+]);
+
+const INTEGER_TRAITS = new Set(["lifespan", "eyeCount", "spikeCount"]);
+
 export class ChemicalGenetics {
     #configuration;
 
@@ -25,24 +34,25 @@ export class ChemicalGenetics {
         }
 
         for (const name of Object.keys(traits)) {
-            if (!TRAIT_IDS.includes(name)) {
+            if (!TRAIT_IDS.includes(name) && !MORPHOLOGY_TRAITS.includes(name)) {
                 throw new RangeError(`Unknown chemical genetic trait: ${name}`);
             }
         }
 
         const ranges = {};
 
-        for (const name of TRAIT_IDS) {
+        for (const name of [...TRAIT_IDS, ...MORPHOLOGY_TRAITS.filter(name => Object.hasOwn(traits, name))]) {
             const range = traits[name];
+            const minimum = name === "spikeCount" ? 0 : Number.MIN_VALUE;
 
-            if (!range || !Number.isFinite(range.min) || !Number.isFinite(range.max) || range.min <= 0 || range.max < range.min) {
+            if (!range || !Number.isFinite(range.min) || !Number.isFinite(range.max) || range.min < minimum || range.max < range.min) {
                 throw new RangeError(`Invalid genetic range: ${name}`);
             }
 
-            const integer = name === "lifespan";
+            const integer = INTEGER_TRAITS.has(name);
 
             if (integer && (!Number.isSafeInteger(range.min) || !Number.isSafeInteger(range.max))) {
-                throw new RangeError("Lifespan requires integer boundaries");
+                throw new RangeError(`Integer boundaries required for ${name}`);
             }
 
             ranges[name] = Object.freeze({
@@ -67,12 +77,12 @@ export class ChemicalGenetics {
         }
 
         for (const name of Object.keys(traits)) {
-            if (name !== "hue" && !TRAIT_IDS.includes(name)) {
+            if (name !== "hue" && !Object.hasOwn(this.#configuration.traits, name)) {
                 throw new RangeError(`Unknown founding trait: ${name}`);
             }
         }
 
-        for (const name of TRAIT_IDS) {
+        for (const name of Object.keys(this.#configuration.traits)) {
             const value = traits[name];
             const range = this.#configuration.traits[name];
 
