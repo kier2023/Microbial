@@ -31,7 +31,9 @@ function describeEvent(event) {
             return {
                 category: "Origins",
                 title: "The beginning of life",
-                description: `${number(data.founders)} founding organisms emerge into a new ecosystem containing ${number(data.food)} food resources.`
+                description: data.chemical
+                    ? `${number(data.founders)} founding organisms emerge into an ecosystem with finite chemical reserves.`
+                    : `${number(data.founders)} founding organisms emerge into a new ecosystem containing ${number(data.food)} food resources.`
             };
 
         case "first-reproduction":
@@ -59,7 +61,7 @@ function describeEvent(event) {
             return {
                 category: "Physiological event",
                 title: "The first reawakening",
-                description: `Organism #${data.organismId} of Lineage #${data.lineageId} becomes the first dormant organism to return to active physiology following detection of available food.`
+                description: `Organism #${data.organismId} of Lineage #${data.lineageId} becomes the first dormant organism to return to active physiology following detection of available resources.`
             };
 
         case "first-death":
@@ -104,7 +106,7 @@ function describeEvent(event) {
             return {
                 category: "Terminal event",
                 title: "The end of life",
-                description: `The final living organism has died. The ecosystem's history concludes with ${number(data.births)} recorded lives, ${number(data.deaths)} deaths and ${number(data.mutations)} genetic mutations.`
+                description: `The final living organism has died. At extinction, the ecosystem has ${number(data.births)} recorded lives, ${number(data.deaths)} deaths and ${number(data.mutations)} genetic mutations.`
             };
 
         default:

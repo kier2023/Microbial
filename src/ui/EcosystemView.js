@@ -91,22 +91,21 @@ export class EcosystemView {
         const world = this.simulation.world;
 
         if (this.isChemical) {
-            if (!this.selectedOrganism) {
-                return;
+            if (this.selectedOrganism) {
+                const current = world.organisms.find(
+                    organism => organism.id === this.selectedOrganism.id
+                );
+
+                this.selectedOrganism = current ?? null;
+
+                if (current) {
+                    this.inspector.refresh(current, world);
+                } else {
+                    this.inspector.select(null, world);
+                }
             }
 
-            const current = world.organisms.find(
-                organism => organism.id === this.selectedOrganism.id
-            );
-
-            if (!current) {
-                this.clearSelection();
-                return;
-            }
-
-            this.selectedOrganism = current;
-            this.inspector.refresh(current, world);
-
+            this.ancestry.update(world);
             return;
         }
 

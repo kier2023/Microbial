@@ -6,6 +6,8 @@ import { REACTIONS } from "../chemistry/Reactions.js";
 import { ChemicalGenetics } from "./ChemicalGenetics.js";
 import { EnergyBudget } from "../chemistry/EnergyBudget.js";
 import { ChemicalWorldHistory } from "./ChemicalWorldHistory.js";
+import { Genealogy } from "./Genealogy.js";
+import { WorldChronicle } from "./WorldChronicle.js";
 
 export class ChemicalWorld {
     #tick = 0;
@@ -190,6 +192,20 @@ export class ChemicalWorld {
             minimumRespirationExtent: dormancy.minimumRespirationExtent
         });
 
+        this.genealogy = new Genealogy();
+        this.chronicle = new WorldChronicle();
+
+        for (const organism of this.#organisms) {
+            this.#archiveBirth(organism);
+        }
+
+        this.chronicle.initialiseLineages(this.genealogy.getAll());
+        this.chronicle.record({
+            type: "genesis",
+            tick: 0,
+            data: { founders: this.population, chemical: true }
+        });
+
         this.history = new ChemicalWorldHistory();
         this.history.record(this, this.observe());
 
@@ -218,6 +234,13 @@ export class ChemicalWorld {
 
     get totalMutations() {
         return this.#totalMutations;
+    }
+
+    get highestGeneration() {
+        return this.genealogy.getAllLineageStats().reduce(
+            (highest, lineage) => Math.max(highest, lineage.highestGeneration),
+            0
+        );
     }
 
     get dormantPopulation() {
@@ -345,6 +368,7 @@ export class ChemicalWorld {
         }
 
         this.#totalDormancyEntries++;
+        this.chronicle.observeDormancy(organism, this.#tick);
 
         return Object.freeze({
             ...organism,
@@ -382,6 +406,7 @@ export class ChemicalWorld {
 
         if (elapsed > 0 && elapsed % this.dormancy.sensingInterval === 0 && this.#canRespire(organism)) {
             this.#totalReactivations++;
+            this.chronicle.observeReactivation(organism, this.#tick);
 
             return Object.freeze({
                 ...organism,
@@ -508,7 +533,7 @@ export class ChemicalWorld {
 
         this.#totalMutations += mutations.length;
 
-        return Object.freeze({
+        const offspring = Object.freeze({
             id: this.#nextOrganismId++,
             parentId: parent.id,
             lineageId: parent.lineageId,
@@ -522,9 +547,26 @@ export class ChemicalWorld {
             dormant: false,
             dormantSince: null,
         });
+        this.#archiveBirth(offspring);
+
+        return offspring;
+    }
+
+    #archiveBirth(organism) {
+        const record = this.genealogy.recordBirth({
+            id: organism.id,
+            parentId: organism.parentId,
+            lineageId: organism.lineageId,
+            generation: organism.generation,
+            alive: true,
+            genome: organism.genome ?? { traits: {} }
+        }, organism.birthTick, organism.mutations);
+
+        this.chronicle.observeBirth(record);
     }
 
     #recordDeath(organism) {
+        const deathCause = organism.chemistry.usableEnergy <= 0 ? "starvation" : "old age";
         const origin = {
             organismId: organism.id,
             structuralBiomass: organism.chemistry.structuralBiomass,
@@ -545,6 +587,15 @@ export class ChemicalWorld {
         this.#necromass.push(necromass);
         this.#archivedDissipatedEnergy += remains.dissipatedEnergy;
         this.#totalDeaths++;
+
+        const record = this.genealogy.recordDeath({
+            id: organism.id,
+            alive: false,
+            deathCause,
+            age: this.#tick - organism.birthTick
+        }, this.#tick);
+
+        this.chronicle.observeDeath(record);
 
         if (organism.dormant) {
             this.#totalDormantDeaths++;
@@ -665,6 +716,11 @@ export class ChemicalWorld {
         const observation = this.observe();
 
         assertChemicalConservation(this.initial, observation);
+        if (!this.chronicle.get("complete-extinction") && this.totalBirths > 0) {
+            this.chronicle.observeLineageMilestones(this.#tick);
+            this.chronicle.observeWorld(this.#tick, this.totalBirths, this.totalDeaths, this.totalMutations);
+        }
+
         this.history.record(this, observation);
 
         return observation;

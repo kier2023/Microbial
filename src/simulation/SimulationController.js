@@ -4,7 +4,7 @@ import { World } from "../engine/World.js";
 export class SimulationController {
     #createWorld;
 
-    constructor({isSuspended = () => false, createWorld = () => new World()} = {}) {
+    constructor({isSuspended = () => false, createWorld = () => new World(), advanceAfterExtinction = false} = {}) {
         if (typeof createWorld !== "function") {
             throw new TypeError("World factory must be a function");
         }
@@ -18,15 +18,20 @@ export class SimulationController {
         this.timer = null;
 
         this.isSuspended = isSuspended;
+        this.advanceAfterExtinction = advanceAfterExtinction;
     }
 
     get suspended() {
         return this.isSuspended();
     }
 
+    get finished() {
+        return this.world.extinct && !this.advanceAfterExtinction;
+    }
+
     get canAdvance() {
         return this.paused
-            && !this.world.extinct
+            && !this.finished
             && !this.suspended;
     }
 
@@ -36,7 +41,7 @@ export class SimulationController {
     }
 
     togglePause() {
-        if (this.world.extinct || this.suspended) {
+        if (this.finished || this.suspended) {
             return;
         }
 
@@ -61,7 +66,7 @@ export class SimulationController {
     }
 
     advanceInterval() {
-        if (this.paused || this.world.extinct || this.suspended) {
+        if (this.paused || this.finished || this.suspended) {
             return false;
         }
 
@@ -76,7 +81,7 @@ export class SimulationController {
         }
 
         for (let i = 0; i < steps; i++) {
-            if (this.world.extinct) {
+            if (this.finished) {
                 break;
             }
 

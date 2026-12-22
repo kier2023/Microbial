@@ -7,18 +7,26 @@ import { EcosystemView } from "./ui/EcosystemView.js";
 import { Analytics } from "./ui/Analytics.js";
 import { LineageExplorer } from "./ui/LineageExplorer.js";
 import { Chronicle } from "./ui/Chronicle.js";
+import { CHEMICAL_CONFIG } from "./config.js";
+import { createChemicalWorld } from "./engine/ChemicalWorldFactory.js";
+import { ChemicalAnalytics } from "./ui/ChemicalAnalytics.js";
 
-mountApp();
+// Keep the chemical engine opt-in until visual review is complete.
+const USE_CHEMICAL_ENGINE = false;
+
+mountApp({ chemical: USE_CHEMICAL_ENGINE });
 
 const dialog = new ConfirmationDialog();
 
 const simulation = new SimulationController({
-    isSuspended: () => dialog.isOpen
+    isSuspended: () => dialog.isOpen,
+    createWorld: USE_CHEMICAL_ENGINE ? () => createChemicalWorld(CHEMICAL_CONFIG) : undefined,
+    advanceAfterExtinction: USE_CHEMICAL_ENGINE
 });
 
 const overview = new WorldOverview(simulation.world);
 const ecosystem = new EcosystemView(simulation);
-const analytics = new Analytics();
+const analytics = USE_CHEMICAL_ENGINE ? new ChemicalAnalytics() : new Analytics();
 const lineages = new LineageExplorer(ecosystem.ancestry);
 const chronicle = new Chronicle();
 

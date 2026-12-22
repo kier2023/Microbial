@@ -58,7 +58,7 @@ const chemicalStatistics = [
     ["population", "Population"],
     ["active-population", "Active organisms"],
     ["dormant-population", "Dormant organisms"],
-    ["generation", "Highest living generation"],
+    ["generation", "Highest generation"],
     ["necromass", "Necromass"],
     ["births", "Births"],
     ["deaths", "Deaths"],

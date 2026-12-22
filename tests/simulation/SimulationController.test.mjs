@@ -130,3 +130,62 @@ test("chemical simulations retain their latest accounting observation", () => {
         simulation.world.observe()
     );
 });
+test("chemical simulations can continue environmental activity after extinction", () => {
+    const simulation = createSimulation({
+        advanceAfterExtinction: true,
+        createWorld: () => createChemicalWorld({
+            ...CHEMICAL_CONFIG,
+            width: 40,
+            height: 40,
+            foundingPopulation: 1,
+            genetics: {
+                ...CHEMICAL_CONFIG.genetics,
+                traits: {
+                    ...CHEMICAL_CONFIG.genetics.traits,
+                    lifespan: { min: 2, max: 2 }
+                }
+            },
+            worldOptions: {
+                ...CHEMICAL_CONFIG.worldOptions,
+                decompositionDuration: 2
+            }
+        })
+    });
+
+    simulation.advanceInterval();
+    simulation.advanceInterval();
+
+    assert.equal(simulation.world.extinct, true);
+    assert.equal(simulation.finished, false);
+    assert.equal(simulation.world.necromassCount, 1);
+
+    simulation.togglePause();
+    assert.equal(simulation.canAdvance, true);
+    assert.equal(simulation.advanceInterval(), false);
+    assert.equal(simulation.advanceOneTick(), true);
+    simulation.togglePause();
+    assert.equal(simulation.advanceInterval(), true);
+    assert.equal(simulation.world.necromassCount, 0);
+});
+
+test("simulation controllers still stop at extinction unless explicitly configured", () => {
+    const simulation = new SimulationController({
+        createWorld: () => ({
+            tick: 0,
+            extinct: false,
+            step() {
+                this.tick++;
+                this.extinct = true;
+            }
+        })
+    });
+
+    simulation.setSpeed(10);
+    simulation.advanceInterval();
+
+    assert.equal(simulation.world.tick, 1);
+    assert.equal(simulation.finished, true);
+    assert.equal(simulation.advanceInterval(), false);
+    simulation.togglePause();
+    assert.equal(simulation.canAdvance, false);
+});

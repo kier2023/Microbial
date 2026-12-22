@@ -1090,3 +1090,105 @@ test("chemical necromass observations remain immutable during decomposition", ()
     assert.equal(world.necromass[0].decompositionProgress, 0.25);
     assert.ok(world.necromass[0].compounds.biomass < 2);
 });
+test("chemical genesis archives immutable founding genomes and lineage statistics", () => {
+    const world = createGeneticWorld();
+    const founder = world.genealogy.get(1);
+
+    assert.equal(world.genealogy.size, world.totalBirths);
+    assert.equal(founder.birthTick, 0);
+    assert.equal(founder.alive, true);
+    assert.deepEqual(founder.genome, world.organisms[0].genome.traits);
+    assert.ok(Object.isFrozen(founder.genome));
+    assert.equal(world.genealogy.getLineageStats(1).living, 1);
+    assert.equal(world.highestGeneration, 1);
+    assert.equal(world.chronicle.get("genesis").data.chemical, true);
+});
+
+test("chemical reproduction archives inherited genomes and actual mutations", (t) => {
+    t.mock.method(Math, "random", () => 0.75);
+
+    const world = createGeneticWorld({
+        biosynthesisExtentPerTick: 0.1,
+        reproduction: { biomass: 2, energy: 10 }
+    }, {}, 1);
+
+    world.step();
+
+    const offspring = world.genealogy.get(2);
+
+    assert.deepEqual(offspring.genome, world.organisms[1].genome.traits);
+    assert.deepEqual(offspring.mutations, world.organisms[1].mutations);
+    assert.equal(world.genealogy.getParent(2).id, 1);
+    assert.deepEqual(world.genealogy.getChildren(1), [offspring]);
+    assert.equal(world.genealogy.getLineageStats(1).totalMutations, 6);
+    assert.equal(world.highestGeneration, 2);
+    assert.equal(world.chronicle.get("first-reproduction").data.organismId, 2);
+    assert.equal(world.chronicle.get("first-mutation").data.mutationCount, 6);
+});
+
+test("failed chemical reproduction does not create historical organisms or events", (t) => {
+    t.mock.method(Math, "random", () => 0.75);
+
+    const world = createGeneticWorld({
+        biosynthesisExtentPerTick: 0.05,
+        reproduction: { biomass: 2, energy: 10 }
+    }, {}, 1);
+
+    world.step();
+
+    assert.equal(world.genealogy.size, 1);
+    assert.equal(world.genealogy.getLineageStats(1).totalBorn, 1);
+    assert.equal(world.chronicle.get("first-reproduction"), null);
+    assert.equal(world.chronicle.get("first-mutation"), null);
+});
+
+test("chemical mortality preserves historical records as environmental time continues", () => {
+    const world = createWorld();
+    const living = world.genealogy.get(1);
+
+    for (let tick = 0; tick < 4; tick++) {
+        world.step();
+    }
+
+    const deceased = world.genealogy.get(1);
+
+    assert.equal(living.alive, true);
+    assert.equal(deceased.alive, false);
+    assert.equal(deceased.deathCause, "starvation");
+    assert.equal(deceased.ageAtDeath, 4);
+    assert.equal(deceased.deathTick, 4);
+    assert.equal(world.genealogy.getLineageStats(1).extinctionTick, 4);
+    assert.equal(world.highestGeneration, 1);
+    assert.equal(world.chronicle.get("complete-extinction").tick, 4);
+
+    const events = world.chronicle.getAll();
+
+    for (let tick = 4; tick < 3000; tick++) {
+        world.step();
+    }
+
+    assert.equal(world.necromassCount, 0);
+    assert.deepEqual(world.chronicle.getAll(), events);
+    assert.equal(world.genealogy.get(1), deceased);
+    assert.equal(world.history.latest.tick, 3000);
+});
+
+test("chemical dormancy records reactivation and age-related mortality", () => {
+    const world = createDormantChemicalWorld({ lifespan: 5 });
+
+    world.step();
+    world.environment.inventoryAt(30, 10).transferTo(
+        world.environment.inventoryAt(10, 10), "oxygen", 6
+    );
+    world.step();
+    world.step();
+
+    assert.equal(world.chronicle.get("first-dormancy").tick, 1);
+    assert.equal(world.chronicle.get("first-reactivation").tick, 3);
+
+    world.step();
+    world.step();
+
+    assert.equal(world.genealogy.get(1).deathCause, "old age");
+    assert.equal(world.chronicle.get("first-death").data.deathCause, "old age");
+});

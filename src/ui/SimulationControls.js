@@ -45,7 +45,7 @@ export class SimulationControls {
     update() {
         const pauseText = this.simulation.paused ? "Resume simulation" : "Pause simulation";
 
-        const pauseDisabled = this.simulation.world.extinct;
+        const pauseDisabled = this.simulation.finished;
         const stepDisabled = !this.simulation.canAdvance;
 
         if (this.pauseButton.textContent !== pauseText) {

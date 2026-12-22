@@ -83,8 +83,6 @@ export class ChemicalSpecimenInspector extends SpecimenInspector {
             "specimen-toxicology"
         ).style.display = "none";
 
-        this.ancestryButton.disabled = true;
-        this.ancestryButton.style.display = "none";
     }
 
     writeFields(fields, values) {

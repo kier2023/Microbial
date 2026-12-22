@@ -9,17 +9,12 @@ function formatEnergy(value) {
 }
 
 export function getChemicalOverviewValues(world, observation) {
-    const highestLivingGeneration = world.organisms.reduce(
-        (highest, organism) => Math.max(highest, organism.generation),
-        0
-    );
-
     return {
         day: Math.floor(world.tick / CONFIG.world.ticksPerDay) + 1,
         population: world.population,
         "active-population": world.activePopulation,
         "dormant-population": world.dormantPopulation,
-        generation: highestLivingGeneration,
+        generation: world.highestGeneration,
         necromass: world.necromassCount,
         births: world.totalBirths,
         deaths: world.totalDeaths,
@@ -104,7 +99,11 @@ export class WorldOverview {
         const labels = {
             active: "Ecosystem active",
             paused: "Simulation paused",
-            extinct: "Extinction"
+            extinct: simulation.advanceAfterExtinction
+                ? simulation.paused || simulation.suspended
+                    ? "Extinction — simulation paused"
+                    : "Extinction — environmental activity continuing"
+                : "Extinction"
         };
 
         if (this.status.textContent !== labels[state]) {
