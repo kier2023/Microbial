@@ -2,9 +2,15 @@ import { CONFIG } from "../config.js";
 import { World } from "../engine/World.js";
 
 export class SimulationController {
-    constructor({ isSuspended = () => false } = {}) {
-        this.world = new World();
+    #createWorld;
 
+    constructor({isSuspended = () => false, createWorld = () => new World()} = {}) {
+        if (typeof createWorld !== "function") {
+            throw new TypeError("World factory must be a function");
+        }
+
+        this.#createWorld = createWorld;
+        this.world = this.#createWorld();
         this.paused = false;
         this.speed = 1;
         this.tickAccumulator = 0;
@@ -37,7 +43,7 @@ export class SimulationController {
     }
 
     restart() {
-        this.world = new World();
+        this.world = this.#createWorld();
         this.paused = false;
         this.tickAccumulator = 0;
     }
