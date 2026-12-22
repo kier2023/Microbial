@@ -7,20 +7,20 @@ import { ChemicalWorld } from "../engine/ChemicalWorld.js";
 import { drawChemicalWorld } from "../rendering/ChemicalRenderer.js";
 import { ChemicalHeatmap } from "../rendering/ChemicalHeatmap.js";
 import { chemicalEnvironmentOptionsMarkup, chemicalEnvironmentLegendMarkup } from "./components/EnvironmentControls.js";
+import { ChemicalSpecimenInspector } from "./ChemicalSpecimenInspector.js";
 
 export class EcosystemView {
     constructor(simulation) {
         this.simulation = simulation;
+        this.isChemical = simulation.world instanceof ChemicalWorld;
 
         this.canvas = document.getElementById("world");
         this.ctx = this.canvas.getContext("2d");
 
-        this.inspector = new SpecimenInspector();
+        this.inspector = this.isChemical ? new ChemicalSpecimenInspector() : new SpecimenInspector();
         this.ancestry = new AncestryExplorer();
         this.selectedOrganism = null;
         this.worldRenderState = null;
-
-        this.isChemical = simulation.world instanceof ChemicalWorld;
         this.heatmap = this.isChemical ? new ChemicalHeatmap() : new EnvironmentalHeatmap();
 
         this.environmentModeControl = document.getElementById("environment-mode");
@@ -77,7 +77,10 @@ export class EcosystemView {
 
         this.selectedOrganism = organism;
 
-        this.inspector.select(organism, this.simulation.world.environment);
+        this.inspector.select(
+            organism,
+            this.isChemical ? this.simulation.world : this.simulation.world.environment
+        );
     }
 
     clearSelection() {
@@ -85,8 +88,30 @@ export class EcosystemView {
     }
 
     updateBiology() {
-        this.inspector.updateBiology(this.simulation.world.environment);
-        this.ancestry.update(this.simulation.world);
+        const world = this.simulation.world;
+
+        if (this.isChemical) {
+            if (!this.selectedOrganism) {
+                return;
+            }
+
+            const current = world.organisms.find(
+                organism => organism.id === this.selectedOrganism.id
+            );
+
+            if (!current) {
+                this.clearSelection();
+                return;
+            }
+
+            this.selectedOrganism = current;
+            this.inspector.refresh(current, world);
+
+            return;
+        }
+
+        this.inspector.updateBiology(world.environment);
+        this.ancestry.update(world);
     }
 
     updateEnvironmentLegend() {

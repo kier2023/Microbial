@@ -26,9 +26,9 @@ export const specimenInspectorMarkup = `<div id="specimen-overlay" class="specim
             <h2>Biological profile</h2>
             <div id="specimen-biology"></div>
 
-            <h2>Toxicology</h2>
+            <h2 id="specimen-toxicology-heading">Toxicology</h2>
 
-            <div class="specimen-toxicology">
+            <div id="specimen-toxicology" class="specimen-toxicology">
                 <div class="specimen-stat">
                     <span>Genetic toxicity</span>
                     <strong id="specimen-toxicity"></strong>
@@ -63,6 +63,12 @@ export const specimenInspectorMarkup = `<div id="specimen-overlay" class="specim
             >
                 Explore ancestry
             </button>
+
+            <details id="specimen-chemistry-disclosure"
+                class="genome-disclosure" hidden>
+                <summary>Intracellular compounds</summary>
+                <div id="specimen-chemistry"></div>
+            </details>
 
             <details class="genome-disclosure">
                 <summary>Genome analysis</summary>

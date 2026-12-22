@@ -1,3 +1,5 @@
+import { ChemicalWorld } from "../engine/ChemicalWorld.js";
+
 export function findOrganismAtPointer(event, canvas, world) {
     const bounds = canvas.getBoundingClientRect();
 
@@ -10,8 +12,10 @@ export function findOrganismAtPointer(event, canvas, world) {
     let nearest = null;
     let nearestDistance = Infinity;
 
+    const isChemical = world instanceof ChemicalWorld;
+
     for (const organism of world.organisms) {
-        if (!organism.alive) {
+        if (!isChemical && !organism.alive) {
             continue;
         }
 
@@ -23,10 +27,8 @@ export function findOrganismAtPointer(event, canvas, world) {
             pointerY - y
         );
 
-        const selectionRadius = Math.max(
-            8,
-            organism.size * 1.8 * Math.max(scaleX, scaleY)
-        );
+        const size = isChemical ? organism.chemistry.structure.biomass : organism.size;
+        const selectionRadius = Math.max(8, size * 1.8 * Math.max(scaleX, scaleY));
 
         if (distance <= selectionRadius && distance < nearestDistance) {
             nearest = organism;
